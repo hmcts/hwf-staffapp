@@ -552,7 +552,8 @@ module Views
       def final_applicant_pays(row)
         pp_outcome = row['pp_outcome']
         return row['fee'] if pp_outcome.present? && pp_outcome != 'part'
-        # No remission means the full fee, whatever amount_to_pay holds - see CHANGELOG.md
+        # The final decision wins over amount_to_pay: full pays nothing, none pays the fee - see CHANGELOG.md
+        return 0.0 if row['decision'] == 'full'
         return row['fee'] if row['decision'] == 'none'
 
         row['ec_amount_to_pay'] || row['amount_to_pay'] || 0

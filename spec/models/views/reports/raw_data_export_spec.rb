@@ -891,5 +891,25 @@ RSpec.describe Views::Reports::RawDataExport do
         expect(row['Applicant pays']).to eq('0.0')
       end
     end
+
+    context 'when a manager overrode the decision to full' do
+      before { application.update(decision: 'full', decision_type: 'override', decision_cost: 300, amount_to_pay: 300) }
+
+      it 'shows the applicant pays nothing and the fee as the departmental cost' do
+        expect(row['Applicant pays']).to eq('0.0')
+        expect(row['Departmental cost']).to eq('300.0')
+      end
+    end
+
+    context 'when a manager overrode a failed evidence check to full' do
+      before do
+        application.update(decision: 'full', decision_type: 'override', decision_cost: 300)
+        create(:evidence_check_incorrect, application: application, amount_to_pay: 300)
+      end
+
+      it 'shows the applicant pays nothing' do
+        expect(row['Applicant pays']).to eq('0.0')
+      end
+    end
   end
 end

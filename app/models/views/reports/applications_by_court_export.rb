@@ -83,11 +83,13 @@ module Views
         applications.children as children,
         applications.children_age_band as age_band_under_14,
         applications.children_age_band as age_band_14_plus,
-        CASE WHEN applications.decision = 'none' THEN details.fee
+        CASE WHEN applications.decision = 'full' THEN 0
+             WHEN applications.decision = 'none' THEN details.fee
              WHEN ec.id IS NULL THEN COALESCE(applications.amount_to_pay, 0)
         ELSE COALESCE(ec.amount_to_pay, 0) END as final_amount_to_pay,
         details.fee - COALESCE(applications.amount_to_pay, 0) as estimated_cost,
-        CASE WHEN applications.decision = 'none' THEN 0
+        CASE WHEN applications.decision = 'full' THEN details.fee
+             WHEN applications.decision = 'none' THEN 0
              WHEN ec.id IS NULL THEN details.fee - COALESCE(applications.amount_to_pay, 0)
         ELSE details.fee - COALESCE(ec.amount_to_pay, 0)
           END as departmental_cost,
