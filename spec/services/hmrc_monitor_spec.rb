@@ -3,16 +3,16 @@ require 'rails_helper'
 describe HmrcMonitor do
   subject(:service) { described_class.new }
 
+  let(:evidence_check) { create(:evidence_check, application: create(:application)) }
+
+  def create_checks(count, error_response)
+    create_list(:hmrc_check, count, evidence_check: evidence_check, error_response: error_response)
+  end
+
   it { is_expected.to be_a described_class }
 
   describe '#state' do
     subject { service.state }
-
-    let(:evidence_check) { create(:evidence_check, application: create(:application)) }
-
-    def create_checks(count, error_response)
-      create_list(:hmrc_check, count, evidence_check: evidence_check, error_response: error_response)
-    end
 
     context 'when there are no hmrc checks' do
       it { is_expected.to eql 'online' }
@@ -110,16 +110,14 @@ describe HmrcMonitor do
   end
 
   describe '#offline?' do
-    let(:evidence_check) { create(:evidence_check, application: create(:application)) }
-
     it 'is true when the state is offline' do
-      create_list(:hmrc_check, 20, evidence_check: evidence_check, error_response: 'API: SERVER_ERROR - Service unavailable')
+      create_checks(20, 'API: SERVER_ERROR - Service unavailable')
       expect(service.offline?).to be true
     end
 
     it 'is false when the state is warning' do
-      create_list(:hmrc_check, 15, evidence_check: evidence_check, error_response: nil)
-      create_list(:hmrc_check, 5, evidence_check: evidence_check, error_response: 'API: SERVER_ERROR - Service unavailable')
+      create_checks(15, nil)
+      create_checks(5, 'API: SERVER_ERROR - Service unavailable')
       expect(service.offline?).to be false
     end
 
