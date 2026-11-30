@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-11-30 (rst-8571-applycant-pays-export)
+
+- A failed benefit check now saves the full fee as the amount to pay (it kept the column default 0), and the raw data, Power BI and applications-by-court exports show the full fee as "Applicant pays" (and 0 departmental cost) for any none decision, so older applications export correctly without a backfill; estimate columns unchanged.
+
 ## 2026-11-27 (rst-8829-hmrc-frequency)
 
 - The HMRC monitor works out online, warning and offline from the last 20 HMRC checks instead of 10.

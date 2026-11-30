@@ -58,6 +58,23 @@ RSpec.describe ApplicationCalculation do
           it { expect(application).to have_received(:update).with({ application_type: "benefit", outcome: "full" }) }
           it { expect(online_benefit_check.reload).to eq(application.last_benefit_check) }
         end
+
+        context 'and the online benefit check said no' do
+          let(:application) { create(:application, saving: saving, benefits: true, online_application: online_application, amount_to_pay: 0) }
+          let(:saving) { build(:saving, passed: true) }
+          let(:online_application) { create(:online_application) }
+
+          before do
+            create(:benefit_check, :no_result, applicationable: online_application)
+            service.run
+            application.reload
+          end
+
+          it 'sets outcome to none and the full fee as the amount to pay' do
+            expect(application.outcome).to eq('none')
+            expect(application.amount_to_pay).to eq(application.detail.fee)
+          end
+        end
       end
 
       context 'when the user claims they are not on benefits' do

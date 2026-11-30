@@ -343,6 +343,8 @@ module Views
 
       def final_amount_to_pay(row)
         return row['fee'] if row['pp_outcome'].present? && row['pp_outcome'] != 'part'
+        # No remission means the full fee, whatever amount_to_pay holds - see CHANGELOG.md
+        return row['fee'] if row['decision'] == 'none'
         ec_amount = row['evidence_check_amount_to_pay']
         ec_amount || row['amount_to_pay'] || 0
       end

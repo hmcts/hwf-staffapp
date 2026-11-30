@@ -97,7 +97,10 @@ RSpec.shared_examples 'runs benefit check record' do
 
       it 'sets type of application to benefit' do
         expect(application.application_type).to eql('benefit')
-        expect(application.amount_to_pay).to eq(1000)
+      end
+
+      it 'sets the full fee as the amount to pay' do
+        expect(application.amount_to_pay).to eq(application.detail.fee)
       end
     end
   end
@@ -254,6 +257,11 @@ RSpec.describe BenefitCheckRunner do
           run
           expect(application.reload.outcome).to eql('none')
         end
+
+        it 'sets the full fee as the amount to pay' do
+          run
+          expect(application.reload.amount_to_pay).to eq(application.detail.fee)
+        end
       end
     end
 
@@ -271,6 +279,25 @@ RSpec.describe BenefitCheckRunner do
       it 'sets outcome to last banefit check' do
         run
         expect(application.reload.outcome).to eql('full')
+      end
+
+      context 'when the last benefit check said no' do
+        let(:existing_benefit_check) do
+          create(:benefit_check,
+                 :no_result,
+                 applicationable: application,
+                 last_name: applicant.last_name,
+                 date_of_birth: applicant.date_of_birth,
+                 ni_number: applicant.ni_number,
+                 date_to_check: detail.date_received)
+        end
+
+        it 'sets outcome to none and the full fee as the amount to pay' do
+          run
+          application.reload
+          expect(application.outcome).to eql('none')
+          expect(application.amount_to_pay).to eq(application.detail.fee)
+        end
       end
     end
 
