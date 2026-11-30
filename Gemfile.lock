@@ -528,7 +528,7 @@ GEM
       rubocop (~> 1.89)
       rubocop-rspec (~> 3.5)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.0)
+    rubyzip (3.7.1)
     sdoc (2.6.5)
       rdoc (>= 5.0)
     securerandom (0.4.1)
