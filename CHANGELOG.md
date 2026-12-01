@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-01 (rst-8911-letter-updates)
 
-- Benefits-not-received letters 10, 11, 12 and 22 retitled "(while DWP checker down)" and reworded to ask for bank statements and wage slips while DWP is unavailable; temporary, a follow-up ticket restores the current text.
+- Benefits-not-received letters 10, 11, 12 and 22 retitled "(while DWP checker down)" and reworded to ask for bank statements and wage slips while DWP is unavailable; the confirmation page now also shows them when DWP was set offline and staff recorded no paper evidence (no DWP check exists then); wording is temporary, a follow-up ticket restores the current text.
 
 ## 2026-11-30 (gem-updates-v78)
 
