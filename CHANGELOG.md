@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-01 (rst-8911-letter-updates)
+
+- Benefits-not-received letters 10, 11, 12 and 22 retitled "(while DWP checker down)" and reworded to ask for bank statements and wage slips while DWP is unavailable; the confirmation page now also shows them when DWP was set offline and staff recorded no paper evidence (no DWP check exists then); wording is temporary, a follow-up ticket restores the current text.
+
 ## 2026-11-30 (gem-updates-v78)
 
 - Security and routine gem/npm updates; puma security fix and bug-fix patches applied under 7 days old (puma kept on 8.0.x), other fresh releases left for the next run, rotp and httparty held by the hwf_hmrc_api/hwf-dwp-api pins.

@@ -118,6 +118,34 @@ RSpec.describe ResultHelper do
       let(:benefits_valid) { false }
       it { expect(helper.display_benefit_failed_letter?(application)).to be true }
     end
+
+    context 'when DWP was offline and no benefit check was made' do
+      let(:benefit_override) { nil }
+
+      before do
+        allow(application).to receive_messages(benefit_checks: [], benefit_override: benefit_override)
+      end
+
+      context 'and staff recorded no paper evidence' do
+        let(:benefit_override) { instance_double(BenefitOverride, correct: false) }
+        it { expect(helper.display_benefit_failed_letter?(application)).to be true }
+      end
+
+      context 'and staff accepted paper evidence' do
+        let(:benefit_override) { instance_double(BenefitOverride, correct: true) }
+        it { expect(helper.display_benefit_failed_letter?(application)).to be false }
+      end
+
+      context 'and no paper evidence answer was recorded' do
+        it { expect(helper.display_benefit_failed_letter?(application)).to be false }
+      end
+
+      context 'and the application is not benefit based' do
+        let(:benefits) { false }
+        let(:benefit_override) { instance_double(BenefitOverride, correct: false) }
+        it { expect(helper.display_benefit_failed_letter?(application)).to be false }
+      end
+    end
   end
 
   describe '#display_income_failed_letter' do
