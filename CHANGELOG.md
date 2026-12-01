@@ -8,6 +8,9 @@ with entries grouped by branch and date rather than release version.
 ## 2026-11-30 (rst-8571-applycant-pays-export)
 
 - A failed benefit check now saves the full fee as the amount to pay (it kept the column default 0) and a manager override clears it; the raw data, Power BI and applications-by-court exports take "Applicant pays" from the final decision (none pays the fee, full pays nothing, by-court departmental cost to match), so older applications export correctly without a backfill; estimate columns unchanged.
+## 2026-11-30 (gem-updates-v78)
+
+- Security and routine gem/npm updates; puma security fix and bug-fix patches applied under 7 days old (puma kept on 8.0.x), other fresh releases left for the next run, rotp and httparty held by the hwf_hmrc_api/hwf-dwp-api pins.
 
 ## 2026-11-27 (rst-8829-hmrc-frequency)
 
