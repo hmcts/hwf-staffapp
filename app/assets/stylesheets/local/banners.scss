@@ -45,3 +45,8 @@
   color: $govuk-error-colour;
   background: $error-background;
 }
+
+// Let the banner text use the whole banner instead of GOV.UK's two-thirds cap
+.app-notification-banner--full-width .govuk-notification-banner__content > * {
+  max-width: none;
+}
