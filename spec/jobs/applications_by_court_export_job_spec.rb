@@ -49,18 +49,22 @@ RSpec.describe ApplicationsByCourtExportJob do
     context 'when the export raises' do
       let(:boom) { StandardError.new('boom') }
 
-      let(:sentry_scope) { instance_double(Sentry::Scope, set_tags: true).as_null_object }
+      let(:reported_tags) { {} }
 
+      # Sentry's own ActiveJob wrapper also uses with_scope, so only capture_message is stubbed
       before do
         allow(export).to receive(:to_zip).and_raise(boom)
-        allow(Sentry).to receive(:with_scope).and_yield(sentry_scope)
-        allow(Sentry).to receive(:capture_message)
+        allow(Sentry).to receive(:capture_message) { reported_tags.merge!(Sentry.get_current_scope.tags) }
         allow(Rails.logger).to receive(:debug)
         described_class.perform_now(from: '1', to: '2', user_id: user.id)
       end
 
       it 'reports the error to Sentry' do
         expect(Sentry).to have_received(:capture_message).with('boom')
+      end
+
+      it 'tags the report with the export task' do
+        expect(reported_tags).to include(task: 'ApplicationsByCourt')
       end
 
       it 'does not send an email notification' do
