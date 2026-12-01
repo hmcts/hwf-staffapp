@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-01 (gem-updates-v79)
+
+- Micro security update: cross-spawn (Jest-only, Windows-only command injection) moved to the first fixed release, applied under 7 days old.
+
 ## 2026-11-30 (gem-updates-v78)
 
 - Security and routine gem/npm updates; puma security fix and bug-fix patches applied under 7 days old (puma kept on 8.0.x), other fresh releases left for the next run, rotp and httparty held by the hwf_hmrc_api/hwf-dwp-api pins.
