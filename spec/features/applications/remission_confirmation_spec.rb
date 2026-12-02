@@ -103,7 +103,7 @@ RSpec.feature 'Confirmation page for remission' do
       shared_examples 'the benefits not received letters' do
         scenario 'on issue: the applicant letter is shown' do
           expect(letter).to have_text("Your reference: #{application.reference}")
-          expect(letter).to have_text("We've received your Help with Fees application. Unfortunately, we are temporarily unable to check")
+          expect(letter).to have_text("We've received your Help with Fees application. Unfortunately, you are not eligible for help with paying the fee.")
           expect(letter).to have_text('Pay the court fee')
         end
 
@@ -112,7 +112,7 @@ RSpec.feature 'Confirmation page for remission' do
 
           scenario 'the refund applicant letter is shown' do
             expect(letter).to have_text("Your reference: #{application.reference}")
-            expect(letter).to have_text('We have received your refund Help with Fees application. Unfortunately, we are temporarily unable to check')
+            expect(letter).to have_text('We have received your refund Help with Fees application. Unfortunately, you are not eligible for a refund of the fee paid.')
             expect(letter).to have_no_text('no remission has been granted')
           end
         end
@@ -122,7 +122,7 @@ RSpec.feature 'Confirmation page for remission' do
 
           scenario 'on issue: the representative letter is shown' do
             expect(letter).to have_text("regarding #{application.applicant.full_name}")
-            expect(letter).to have_text("We've received your Help with Fees application. Unfortunately, we are temporarily unable to check")
+            expect(letter).to have_text("We've received your Help with Fees application. Unfortunately, the applicant is not eligible for help with paying the fee.")
             expect(letter).to have_text('The applicant needs to pay')
           end
         end
@@ -133,7 +133,7 @@ RSpec.feature 'Confirmation page for remission' do
 
           scenario 'the refund representative letter is shown' do
             expect(letter).to have_text("regarding #{application.applicant.full_name}")
-            expect(letter).to have_text("We've received your refund Help with Fees application. Unfortunately, we are temporarily unable to check")
+            expect(letter).to have_text('We have received your refund Help with Fees application. Unfortunately, the applicant is not eligible for a refund of the fee paid.')
             expect(letter).to have_no_text('no remission has been granted')
           end
         end
