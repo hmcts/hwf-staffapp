@@ -18,9 +18,9 @@ ul.govuk-list.govuk-list--bullet
   li = link_to 'Letter 7: Part payment - received, but not correct', '#part-payment-received-but-not-correct', class: 'govuk-link'
   li = link_to 'Letter 8: Application rejected because savings threshold exceeded', '#application-rejected-because-savings-threshold-exceeded', class: 'govuk-link'
   li = link_to 'Letter 9: Application rejected because income threshold exceeded', '#application-rejected-because-income-threshold-exceeded', class: 'govuk-link'
-  li = link_to 'Letter 10: Application rejected because benefits not received-on issue (while DWP checker down)', '#application-rejected-because-benefits-not-received-on-issue', class: 'govuk-link'
-  li = link_to 'Letter 11: Application rejected because benefits not received-refund (while DWP checker down)', '#application-rejected-because-benefits-not-received-refund', class: 'govuk-link'
-  li = link_to 'Letter 12: Application rejected because benefits not received-refund-representation (while DWP checker down)', '#application-rejected-because-benefits-not-received-refund-representation', class: 'govuk-link'
+  li = link_to 'Letter 10: Application rejected because benefits not received-on issue', '#application-rejected-because-benefits-not-received-on-issue', class: 'govuk-link'
+  li = link_to 'Letter 11: Application rejected because benefits not received-refund', '#application-rejected-because-benefits-not-received-refund', class: 'govuk-link'
+  li = link_to 'Letter 12: Application rejected because benefits not received-refund-representation', '#application-rejected-because-benefits-not-received-refund-representation', class: 'govuk-link'
   li = link_to 'Letter 13: Application is not eligible for refund', '#application-is-not-eligible-for-refund', class: 'govuk-link'
   li = link_to 'Letter 14: Application is eligible for partial refund', '#application-is-eligible-for-partial-refund', class: 'govuk-link'
   li = link_to 'Letter 15: Application is eligible for full refund', '#application-is-eligible-for-full-refund', class: 'govuk-link'
@@ -30,7 +30,7 @@ ul.govuk-list.govuk-list--bullet
   li = link_to 'Letter 19: Part payment - received, but not correct-representation', '#part-payment-received-but-not-correct-representation', class: 'govuk-link'
   li = link_to 'Letter 20: Application rejected because savings threshold exceeded-representation', '#application-rejected-because-savings-threshold-exceeded-representation', class: 'govuk-link'
   li = link_to 'Letter 21: Application rejected because income threshold exceeded-representation', '#application-rejected-because-income-threshold-exceeded-representation', class: 'govuk-link'
-  li = link_to 'Letter 22: Application rejected because benefits not received-on issue-representation (while DWP checker down)', '#application-rejected-because-benefits-not-received-on-issue-representation', class: 'govuk-link'
+  li = link_to 'Letter 22: Application rejected because benefits not received-on issue-representation', '#application-rejected-because-benefits-not-received-on-issue-representation', class: 'govuk-link'
   li = link_to 'Letter 23: Application is not eligible for refund-representation', '#application-is-not-eligible-for-refund-representation', class: 'govuk-link'
   li = link_to 'Letter 24: Application is eligible for partial refund-representation', '#application-is-eligible-for-partial-refund-representation', class: 'govuk-link'
   li = link_to 'Letter 25: Application is eligible for full refund-representation', '#application-is-eligible-for-full-refund-representation', class: 'govuk-link'
@@ -160,7 +160,7 @@ h2.govuk-heading-m id="application-rejected-because-income-threshold-exceeded" A
           full_name: '{AUTO: APPLICANTS NAME}',
           user_name: '{AUTO: CURRENT USERS NAME}')
 
-h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-issue" Application rejected because benefits not received-on issue (while DWP checker down)
+h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-issue" Application rejected because benefits not received-on issue
 .confirmation-letter
   - if Settings.dwp_api_enabled
     = t('new_letters.reject.dwp_reject_no_benefits_html',
@@ -180,7 +180,7 @@ h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-iss
             date_for_part_payment: '{AUTO: DATE FOR PAYMENT}')
 
 
-h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund" Application rejected because benefits not received-refund (while DWP checker down)
+h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund" Application rejected because benefits not received-refund
 .confirmation-letter
   - if Settings.dwp_api_enabled
     = t('new_letters.reject.dwp_reject_no_benefits_refund_html',
@@ -199,7 +199,7 @@ h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund
             amount_to_pay: '£{AUTO: AMOUNT TO PAY}',
             date_for_part_payment: '{AUTO: DATE FOR PAYMENT}')
 
-h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund-representation" Application rejected because benefits not received-refund-representation (while DWP checker down)
+h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund-representation" Application rejected because benefits not received-refund-representation
 .confirmation-letter
   - if Settings.dwp_api_enabled
     = t('new_letters.reject.dwp_reject_no_benefits_refund_representation_html',
@@ -318,7 +318,7 @@ h2.govuk-heading-m id="application-rejected-because-income-threshold-exceeded-re
       greeting: '{AUTO: THIRD PARTY NAME} regarding {AUTO: APPLICANTS NAME}',
       user_name: '{AUTO: CURRENT USERS NAME}')
 
-h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-issue-representation" Application rejected because benefits not received-on issue-representation (while DWP checker down)
+h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-issue-representation" Application rejected because benefits not received-on issue-representation
 .confirmation-letter
   - if Settings.dwp_api_enabled
     = t('new_letters.reject.dwp_reject_no_benefits_representation_html',

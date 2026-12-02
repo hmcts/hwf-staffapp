@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-02 (rst-8911-revert-letter-text)
+
+- Benefits-not-received letters 10, 11, 12 and 22 back to their original title and wording, ready for when DWP is restored; the offline confirmation-page fix from rst-8911-letter-updates stays.
+
 ## 2026-12-01 (rst-8911-letter-updates)
 
 - Benefits-not-received letters 10, 11, 12 and 22 retitled "(while DWP checker down)" and reworded to ask for bank statements and wage slips while DWP is unavailable; the confirmation page now also shows them when DWP was set offline and staff recorded no paper evidence (no DWP check exists then); wording is temporary, a follow-up ticket restores the current text.
