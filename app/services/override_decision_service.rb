@@ -17,7 +17,8 @@ class OverrideDecisionService
     @application.update(
       decision: 'full',
       decision_type: 'override',
-      decision_cost: @application.detail.fee
+      decision_cost: @application.detail.fee,
+      amount_to_pay: nil
     )
   end
 end

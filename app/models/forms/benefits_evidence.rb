@@ -27,8 +27,9 @@ module Forms
       evidence ? 'full' : 'none'
     end
 
+    # No remission means the applicant pays the full fee - see CHANGELOG.md
     def amount_to_pay
-      outcome == 'full' ? nil : @object.application.amount_to_pay
+      outcome == 'full' ? nil : @object.application.detail.fee
     end
   end
 end

@@ -14,13 +14,11 @@ class BenefitCheckRunner < BaseBenefitCheckRunner
 
   def run
     if allow_benefit_check_call?
-      log_benefit_call
-      BenefitCheckService.new(benefit_check)
-      @application.update(application_type: 'benefit', outcome: benefit_check.outcome, amount_to_pay: amount_to_pay)
+      run_benefit_check
     elsif load_previous_check?
-      @application.update(outcome: previous_check.outcome)
+      @application.update(outcome: previous_check.outcome, amount_to_pay: amount_to_pay(previous_check.outcome))
     elsif @application.outcome.blank?
-      @application.update(outcome: 'none')
+      @application.update(outcome: 'none', amount_to_pay: @application.detail.fee)
     end
   end
 
@@ -29,6 +27,12 @@ class BenefitCheckRunner < BaseBenefitCheckRunner
   end
 
   private
+
+  def run_benefit_check
+    log_benefit_call
+    BenefitCheckService.new(benefit_check)
+    @application.update(application_type: 'benefit', outcome: benefit_check.outcome, amount_to_pay: amount_to_pay)
+  end
 
   def applicant
     @application.applicant
@@ -83,8 +87,9 @@ class BenefitCheckRunner < BaseBenefitCheckRunner
     @application.outcome.blank? && previous_check.present? && !previous_check.outcome.nil?
   end
 
-  def amount_to_pay
-    benefit_check.outcome == 'full' ? nil : @application.amount_to_pay
+  # No remission means the applicant pays the full fee - see CHANGELOG.md
+  def amount_to_pay(outcome = benefit_check.outcome)
+    outcome == 'full' ? nil : @application.detail.fee
   end
 
   def log_benefit_call
