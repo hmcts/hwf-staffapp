@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-03 (gem-updates-v80)
+
+- Security and routine gem/npm updates; crass and cross-spawn security fixes and bug-fix patches applied under 7 days old, puma kept on 8.0.x, playwright 1.65.2 held by Yarn's release-age check, httparty 0.25 (security fixes) held by the hwf_hmrc_api/hwf-dwp-api pins.
+
 ## 2026-11-30 (rst-8571-applycant-pays-export)
 
 - A failed benefit check now saves the full fee as the amount to pay (it kept the column default 0) and a manager override clears it; the raw data, Power BI and applications-by-court exports take "Applicant pays" from the final decision (none pays the fee, full pays nothing, by-court departmental cost to match), so older applications export correctly without a backfill; estimate columns unchanged.
