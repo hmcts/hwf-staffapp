@@ -184,7 +184,8 @@ en-GB:
       dwp_reject_no_benefits_html: |
         <p>Dear %{greeting}</p>
         <p><strong>Your reference: %{reference}</strong></p>
-        <p>We've received your Help with Fees application. Unfortunately, we are temporarily unable to check the below benefits automatically with the Department for Work and Pensions (DWP):</p>
+        <p>We've received your Help with Fees application. Unfortunately, you are not eligible for help with paying the fee. This is because we cannot find a Department for Work and Pensions (DWP) record of you receiving any of the benefits that make you automatically eligible for Help with Fees.</p>
+        <p>You will get automatic help with your fee if you're receiving any of these benefits:</p>
         <ul class="govuk-list govuk-list--bullet">
           <li><strong>income-based</strong> Jobseeker's Allowance (JSA)</li>
           <li><strong>income-related</strong> Employment and Support Allowance (ESA)</li>
@@ -192,7 +193,7 @@ en-GB:
           <li>Universal Credit (<strong>and you earn less than £6,000 over the last 12 months</strong>)</li>
           <li>Pension Credit (<strong>guarantee credit</strong>)</li>
         </ul>
-        <p>If you receive one of the benefits listed above, please double check on your DWP paperwork or bank statement that you received these specific benefits and not similarly named ones (see 'Other benefits or low income' section). Please also double check that your personal details provided on your Help with Fees application are correct and match the details on your DWP paperwork.</p>
+        <p>Please double check that your personal details provided on your Help with Fees application are correct and match the details on your DWP paperwork. Please also double check on your DWP paperwork that you received these specific benefits and not similarly named ones (see 'Other benefits or low income' section).</p>
         <h3 class='govuk-heading-m'>What you can do next:</h3>
         <h3 class='govuk-heading-m'>Provide evidence of benefits</h3>
         <p>If you have checked your evidence which confirms that you were on one of the above passported benefits at the time you applied and a fee would have been payable, you should return your Help with Fees reference number or EX160 application along with proof of the benefits within <strong>14 days</strong>.</p>
@@ -202,8 +203,6 @@ en-GB:
         <p>Screenshots or photos of this information are acceptable, but they must be clear images and your name and address need to be visible. You must be clearly identifiable on everything you send.</p>
         <p>If the benefit is received jointly but is in your partner's name, evidence should also be provided that they share your address.</p>
         <p>Before sending, please check on your DWP paperwork that you received the specific benefits mentioned above and not similarly named ones (such as contribution-based Jobseeker's Allowance or new-style JSA, contribution-based Employment and Support Allowance and Pension Credit (savings credit). If you receive Universal Credit, please check that your annual earnings before tax and National Insurance are less than £6,000. If they are more than £6,000, please refer to the 'low income and other benefits' section below.</p>
-        <p>If you're unable to access your benefit account or provide a benefit statement because of a temporary DWP issue, please provide bank statements for all your accounts covering the last month. These should show any benefit payments and wages you received.</p>
-        <p>If you're employed, please also provide wage slips for the last calendar month to confirm that your annual income is less than £6,000.</p>
         <p>If you think you have declared your benefit status incorrectly, and you still believe you are eligible for Help with Fees, you should reapply on the basis of income, including all benefit payments as income, unless they are explicitly excluded.</p>
         <p>Remember, you must write your Help with Fees reference number on any letters/emails that you send. Here is your reference number: <strong>%{reference}</strong></p>
         <h3 class='govuk-heading-m'>Apply under low income and other benefits</h3>
@@ -269,7 +268,8 @@ en-GB:
       dwp_reject_no_benefits_refund_html: |
         <p>Dear %{greeting}</p>
         <p><strong>Your reference: %{reference}</strong></p>
-        <p>We have received your refund Help with Fees application. Unfortunately, we are temporarily unable to check the below benefits automatically with the Department for Work and Pensions (DWP):</p>
+        <p>We have received your refund Help with Fees application. Unfortunately, you are not eligible for a refund of the fee paid. This is because we cannot find a Department for Work and Pensions (DWP) record of you receiving any of the benefits that make you automatically eligible for Help with Fees.</p>
+        <p>You will get automatic help with your fee if you're receiving any of these benefits:</p>
         <ul class="govuk-list govuk-list--bullet">
           <li><strong>income-based</strong> Jobseeker's Allowance (JSA)</li>
           <li><strong>income-related</strong> Employment and Support Allowance (ESA)</li>
@@ -277,7 +277,7 @@ en-GB:
           <li>Universal Credit (<strong>and you earn less than £6,000 over the last 12 months</strong>)</li>
           <li>Pension Credit (<strong>guarantee credit</strong>)</li>
         </ul>
-        <p>If you receive one of the benefits listed above, please double check on your DWP paperwork or bank statement that you received these specific benefits and not similarly named ones (see 'Other benefits or low income' section). Please also double check that your personal details provided on your Help with Fees application are correct and match the details on your DWP paperwork.</p>
+        <p>Please double check that your personal details provided on your Help with Fees application are correct and match the details on your DWP paperwork. Please also double check on your DWP paperwork that you received these specific benefits and not similarly named ones (see 'Other benefits or low income' section).</p>
         <h3 class='govuk-heading-m'>What you can do next:</h3>
         <h3 class='govuk-heading-m'>Provide evidence of benefits</h3>
         <p>If you have checked your evidence which confirms that you were on one of these passported benefits at the time you paid the fee, you should return your Help with Fees reference number or EX160 application along with proof of the benefits within <strong>14 days</strong>.</p>
@@ -287,8 +287,6 @@ en-GB:
         <p>Screenshots or photos of this information are acceptable, but they must be clear images and your name and address need to be visible. You must be clearly identifiable on everything you send.</p>
         <p>If the benefit is received jointly but is in your partner's name, evidence should also be provided that they share your address. </p>
         <p>Before sending, please check on your DWP paperwork that you received the specific benefits mentioned above and not similarly named ones (such as contribution-based Jobseeker's Allowance or new-style JSA, contribution-based Employment and Support Allowance and Pension Credit (savings credit). If you receive Universal Credit, please check that your annual earnings before tax and National insurance are less than £6,000. If they are more than £6,000, please refer to the 'low income or other benefits' section below.</p>
-        <p>If you're unable to access your benefit account or provide a benefit statement because of a temporary DWP issue, please provide bank statements for all your accounts covering the last month. These should show any benefit payments and wages you received.</p>
-        <p>If you're employed, please also provide wage slips for the last calendar month to confirm that your annual income is less than £6,000.</p>
         <p>If you think you have declared your benefit status incorrectly, and you still believe you are eligible for Help with Fees, you should reapply on the basis of income, including all benefit payments as income, unless they are explicitly excluded.</p>
         <p>Remember, you must write your Help with Fees reference number on any letters/emails that you send. Here is your reference number: <strong>%{reference}</strong></p>
         <h3 class='govuk-heading-m'>Apply under low income or other benefits</h3>
@@ -345,7 +343,8 @@ en-GB:
       dwp_reject_no_benefits_refund_representation_html: |
         <p>Dear %{greeting}</p>
         <p><strong>Reference: %{reference}</strong></p>
-        <p>We've received your refund Help with Fees application. Unfortunately, we are temporarily unable to check the below benefits automatically with the Department for Work and Pensions (DWP) for the applicant:</p>
+        <p>We have received your refund Help with Fees application. Unfortunately, the applicant is not eligible for a refund of the fee paid. This is because we cannot find a Department for Work and Pensions (DWP) record of the applicant receiving any of the benefits that make them automatically eligible for Help with Fees.</p>
+        <p>They will get automatic help with the fee if they're receiving any of these benefits:</p>
         <ul class="govuk-list govuk-list--bullet">
           <li><strong>income-based</strong> Jobseeker's Allowance (JSA)</li>
           <li><strong>income-related</strong> Employment and Support Allowance (ESA)</li>
@@ -353,7 +352,7 @@ en-GB:
           <li>Universal Credit (<strong>and they earn less than £6,000 over the last 12 months</strong>)</li>
           <li>Pension Credit (<strong>guarantee credit</strong>)</li>
         </ul>
-        <p>If the applicant receives one of the benefits listed above, please double check on the applicant's DWP paperwork or bank statement that they received these specific benefits and not similarly named ones (see 'Other benefits or low income' section). Please also double check that the personal details provided on the Help with Fees application are correct and match the details of the DWP paperwork.</p>
+        <p>Please double check that the personal details provided on the Help with Fees application are correct and match the details on the DWP paperwork. Please also double check on the DWP paperwork that the applicant received these specific benefits and not similarly named ones (see 'low income or other benefits' below).</p>
         <h3 class='govuk-heading-m'>What you can do next:</h3>
         <h3 class='govuk-heading-m'>Provide evidence of benefits</h3>
         <p>If they have checked their evidence which confirms that they were on one of these passported benefits at the time they paid the fee you should return their Help with Fees reference number or EX160 application along with proof of the benefits within <strong>14 days</strong>.</p>
@@ -363,8 +362,6 @@ en-GB:
         <p>Screenshots or photos of this information are acceptable, but they must be clear images and the applicant's name and address need to be visible. The applicant must be clearly identifiable on everything you send.</p>        
         <p>If the benefit is received jointly but is in the name of the applicant's partner, evidence should also be provided that they share an address.</p>
         <p>Before sending, please check on the DWP paperwork that the applicant received the specific benefits mentioned above and not similarly named ones (such as contribution-based Jobseeker's Allowance or new-style JSA, contribution-based Employment and Support Allowance and Pension Credit (savings credit). If they receive Universal Credit, please check that their annual earnings before tax and National insurance are less than £6,000. If they are more than £6,000, please refer to the 'low income or other benefits' section below.</p>
-        <p>If the applicant is unable to access their benefit account or provide a benefit statement because of a temporary DWP issue, please provide bank statements for all their accounts covering the last month. These should show any benefit payments and wages they received.</p>
-        <p>If they're employed, please also provide wage slips for the last calendar month to confirm that their annual income is less than £6,000.</p>
         <p>If you think you have declared the applicant's benefit status incorrectly, and you still believe they are eligible for Help with Fees, you should reapply on the basis of income, including all benefit payments as income, unless they are explicitly excluded.</p>
         <p>Remember, you must write the Help with Fees reference number on any letters/emails that you send. Here is your reference number: <strong>%{reference}</strong></p>
         <h3 class='govuk-heading-m'>Apply under low income or other benefits</h3>
@@ -431,7 +428,8 @@ en-GB:
       dwp_reject_no_benefits_representation_html: |
         <p>Dear %{greeting}</p>
         <p><strong>Reference: %{reference}</strong></p>
-        <p>We've received your Help with Fees application. Unfortunately, we are temporarily unable to check the below benefits automatically with the Department for Work and Pensions (DWP) for the applicant:</p>
+        <p>We've received your Help with Fees application. Unfortunately, the applicant is not eligible for help with paying the fee. This is because we cannot find a Department for Work and Pensions (DWP) record of the applicant receiving any of the benefits that make them automatically eligible for Help with Fees.</p>
+        <p>The applicant will get automatic help with the fee if they're receiving any of these benefits:</p>
         <ul class="govuk-list govuk-list--bullet">
           <li><strong>income-based</strong> Jobseeker's Allowance (JSA)</li>
           <li><strong>income-related</strong> Employment and Support Allowance (ESA)</li>
@@ -439,7 +437,7 @@ en-GB:
           <li>Universal Credit (<strong>and they earn less than £6,000 over the last 12 months</strong>)</li>
           <li>Pension Credit (<strong>guarantee credit</strong>)</li>
         </ul>
-        <p>If the applicant receives one of the benefits listed above, please double check on the applicant's DWP paperwork or bank statement that they received these specific benefits and not similarly named ones (see 'Other benefits or low income' section). Please also double check that the personal details provided on the Help with Fees application are correct and match the details of the DWP paperwork.</p>
+        <p>Please double check that the personal details provided on the Help with Fees application are correct and match the details on the DWP paperwork. Please also double check on the DWP paperwork that the applicant received these specific benefits and not similarly named ones (see 'low income and other benefits' section).</p>
         <h3 class='govuk-heading-m'>What you can do next:</h3>
         <h3 class='govuk-heading-m'>Provide evidence of benefits</h3>
         <p>If they have checked their evidence which confirms that they were on one of these passported benefits at the time they applied and a fee would have been payable you should return their Help with Fees reference number or EX160 application along with proof of the benefits within <strong>14 days.</strong></p>
@@ -448,8 +446,6 @@ en-GB:
         <p>If the applicant is receiving Universal Credit and they have told us that they are earning less than £6,000 a year, please provide proof of this. Examples of proof can include your Universal Credit statements for the past 12 months, payslips or bank statements.</p>
         <p>Screenshots or photos of this information are acceptable, but they must be clear images and your name and address need to be visible. You must be clearly identifiable on everything you send. If the benefit is received jointly but is in the name of the applicant's partner, evidence should also be provided that they share an address.</p>
         <p>Before sending, please check on the DWP paperwork that the applicant receives the specific benefits mentioned above and not similarly named ones (such as contribution-based Jobseeker's Allowance or new-style JSA, contribution-based Employment and Support Allowance and Pension Credit (savings credit). If they receive Universal Credit, please check that their annual earnings before tax and National Insurance are less than £6,000. If they are more than £6,000, please refer to the 'low income or other benefits' section below.</p>
-        <p>If the applicant is unable to access their benefit account or provide a benefit statement because of a temporary DWP issue, please provide bank statements for all their accounts covering the last month. These should show any benefit payments and wages they received.</p>
-        <p>If they're employed, please also provide wage slips for the last calendar month to confirm that their annual income is less than £6,000.</p>
         <p>If you think you have declared the applicant's benefit status incorrectly, and you still believe they are eligible for Help with Fees, you should reapply on the basis of income, including all benefit payments as income, unless they are explicitly excluded.</p>
         <p>Remember, you must write the Help with Fees reference number on any letters/emails that you send. Here is your reference number: <strong>%{reference}</strong></p>
         <h3 class='govuk-heading-m'>Apply under low income or other benefits</h3>

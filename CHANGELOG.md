@@ -8,6 +8,10 @@ with entries grouped by branch and date rather than release version.
 ## 2026-11-30 (rst-8571-applycant-pays-export)
 
 - A failed benefit check now saves the full fee as the amount to pay (it kept the column default 0) and a manager override clears it; the raw data, Power BI and applications-by-court exports take "Applicant pays" from the final decision (none pays the fee, full pays nothing, by-court departmental cost to match), so older applications export correctly without a backfill; estimate columns unchanged.
+## 2026-12-02 (rst-8911-revert-letter-text)
+
+- Benefits-not-received letters 10, 11, 12 and 22 back to their original title and wording, ready for when DWP is restored; the offline confirmation-page fix from rst-8911-letter-updates stays.
+
 ## 2026-12-01 (rst-8812-guides-update)
 
 - Staff guides page replaces its guide tiles with one link to the HwF Knowledge Central page, so guidance changes no longer need a staff app release; in-form guidance links unchanged.

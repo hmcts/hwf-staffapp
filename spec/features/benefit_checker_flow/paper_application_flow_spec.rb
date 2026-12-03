@@ -156,13 +156,13 @@ RSpec.feature 'Benefit checker flow - paper application' do
       then_benefits_result_is('✗ Failed', processed: 'Failed')
     end
 
-    scenario 'DWP says No, no paper evidence: the letter says the DWP check is temporarily unavailable' do
+    scenario 'DWP says No, no paper evidence: the benefits not received letter is shown' do
       drive_to_benefits_question(ni_number: Settings.dwp_mock.ni_number_no.first)
       answer_on_benefits_yes
       answer_paper_evidence(provided: false)
       complete_from_summary
-      expect(page).to have_text('we are temporarily unable to check the below benefits automatically with the Department for Work and Pensions (DWP):')
-      expect(page).to have_text("If you're employed, please also provide wage slips for the last calendar month")
+      expect(page).to have_text('we cannot find a Department for Work and Pensions (DWP) record of you receiving any of the benefits')
+      expect(page).to have_no_text('we are temporarily unable to check')
     end
 
     scenario 'DWP says No, no paper evidence, then the NI number is corrected and DWP says Yes' do
