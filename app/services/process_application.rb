@@ -47,7 +47,7 @@ class ProcessApplication
     @benefit_override = BenefitOverride.find_or_initialize_by(application: application)
     return unless authorize @benefit_override, :create?
     @benefit_override.update(correct: online_application.benefits_override, completed_by: current_user)
-    application.update(outcome: 'full') if online_application.benefits_override
+    application.update(outcome: 'full', amount_to_pay: nil) if online_application.benefits_override
   end
 
   def manual_no_decision?
