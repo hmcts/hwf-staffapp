@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-04 (rst-8933-banner)
+
+- Online benefit applications with accepted paper evidence clear the amount to pay, so the refund banner shows the full fee instead of £0 (since rst-8571 a failed DWP check saves the full fee there).
+
 ## 2026-11-30 (rst-8571-applycant-pays-export)
 
 - A failed benefit check now saves the full fee as the amount to pay (it kept the column default 0) and a manager override clears it; the raw data, Power BI and applications-by-court exports take "Applicant pays" from the final decision (none pays the fee, full pays nothing, by-court departmental cost to match), so older applications export correctly without a backfill; estimate columns unchanged.
