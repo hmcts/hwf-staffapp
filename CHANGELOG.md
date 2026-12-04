@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-04 (rst-8933-banner)
 
-- Online benefit applications with accepted paper evidence clear the amount to pay, so the refund banner shows the full fee instead of £0 (since rst-8571 a failed DWP check saves the full fee there).
+- Online benefit applications with accepted paper evidence clear the amount to pay, so the refund banner shows the full fee instead of £0 (since rst-8571 a failed DWP check saves the full fee there); refunds granted on paper evidence now get the refund letter, not the "not eligible" one.
 
 ## 2026-11-30 (rst-8571-applycant-pays-export)
 

@@ -41,6 +41,8 @@ RSpec.feature 'Benefit checker flow - online application' do
     answer_online_evidence(provided: true)
     click_button 'Complete processing'
     expect(page).to have_text('The amount to be refunded should be £300')
+    expect(page).to have_text('Refer papers to the refund manager')
+    expect(page).to have_no_text('not eligible for a refund')
 
     visit processed_application_path(Application.last)
     expect(page).to have_text('The amount to be refunded should be £300')

@@ -37,7 +37,8 @@ module ResultHelper
   end
 
   def display_benefit_failed_letter?(application)
-    return false if application.benefits != true
+    # Accepted paper evidence wins over the DWP result - see CHANGELOG.md
+    return false if application.benefits != true || application.benefit_override&.correct
     checks = application.benefit_checks
     # No DWP check while DWP was offline: the paper evidence answer decides - see CHANGELOG.md
     return application.benefit_override&.correct == false if checks.blank?
