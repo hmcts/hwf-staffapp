@@ -8,6 +8,13 @@ with entries grouped by branch and date rather than release version.
 ## 2026-11-24 (rst-8877-dwp-errors)
 
 - DWP error code 2000 is retried up to 3 times, counts towards DWP down and shows on the "Process when DWP is back online" list; 2001 and 1007 fail straight away, don't count, aren't rerun, and with no paper evidence the application fails instead of being sent home (hwf-dwp-api mock citizens added for demo).
+## 2026-12-03 (gem-updates-v80)
+
+- Security and routine gem/npm updates; crass and cross-spawn security fixes and bug-fix patches applied under 7 days old, puma kept on 8.0.x, playwright 1.65.2 held by Yarn's release-age check, httparty 0.25 (security fixes) held by the hwf_hmrc_api/hwf-dwp-api pins.
+## 2026-12-04 (rst-8933-banner)
+
+- Online benefit applications with accepted paper evidence clear the amount to pay, so the refund banner shows the full fee instead of £0 (since rst-8571 a failed DWP check saves the full fee there); refunds granted on paper evidence now get the refund letter, not the "not eligible" one.
+
 ## 2026-11-30 (rst-8571-applycant-pays-export)
 
 - A failed benefit check now saves the full fee as the amount to pay (it kept the column default 0) and a manager override clears it; the raw data, Power BI and applications-by-court exports take "Applicant pays" from the final decision (none pays the fee, full pays nothing, by-court departmental cost to match), so older applications export correctly without a backfill; estimate columns unchanged.
