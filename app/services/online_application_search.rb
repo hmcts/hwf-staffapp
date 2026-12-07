@@ -81,8 +81,9 @@ class OnlineApplicationSearch
     'activemodel.errors.models.forms/search.attributes.reference'
   end
 
+  # Some applications have no office - see CHANGELOG.md
   def application_office
-    @application.office.name
+    @application.office&.name || I18n.t(:unknown_office, scope: scope)
   end
 
   def set_error_and_return_nil(i18n_key, i18n_params = {})
