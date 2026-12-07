@@ -95,7 +95,7 @@ RSpec.describe ResultHelper do
 
     before do
       RSpec::Mocks.configuration.allow_message_expectations_on_nil
-      allow(application).to receive_messages(benefits: benefits, benefit_checks: [benefit_check])
+      allow(application).to receive_messages(benefits: benefits, benefit_checks: [benefit_check], benefit_override: nil)
       allow(benefit_check).to receive(:benefits_valid?).and_return benefits_valid
     end
 
@@ -117,6 +117,18 @@ RSpec.describe ResultHelper do
     context 'application has invalid benefit check' do
       let(:benefits_valid) { false }
       it { expect(helper.display_benefit_failed_letter?(application)).to be true }
+
+      context 'and staff accepted paper evidence' do
+        before { allow(application).to receive(:benefit_override).and_return(instance_double(BenefitOverride, correct: true)) }
+
+        it { expect(helper.display_benefit_failed_letter?(application)).to be false }
+      end
+
+      context 'and staff recorded no paper evidence' do
+        before { allow(application).to receive(:benefit_override).and_return(instance_double(BenefitOverride, correct: false)) }
+
+        it { expect(helper.display_benefit_failed_letter?(application)).to be true }
+      end
     end
 
     context 'when DWP was offline and no benefit check was made' do

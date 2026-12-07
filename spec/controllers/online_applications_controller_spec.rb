@@ -448,7 +448,7 @@ RSpec.describe OnlineApplicationsController do
         end
 
         it 'update outcome of the application' do
-          expect(application).to have_received(:update).with(outcome: 'full')
+          expect(application).to have_received(:update).with(outcome: 'full', amount_to_pay: nil)
         end
       end
 
