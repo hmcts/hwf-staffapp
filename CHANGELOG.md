@@ -8,6 +8,31 @@ with entries grouped by branch and date rather than release version.
 ## 2026-11-24 (rst-8877-dwp-errors)
 
 - DWP error code 2000 is retried up to 3 times, counts towards DWP down and shows on the "Process when DWP is back online" list; 2001 and 1007 fail straight away, don't count, aren't rerun, and with no paper evidence the application fails instead of being sent home (hwf-dwp-api mock citizens added for demo).
+## 2026-11-30 (rst-8571-applycant-pays-export)
+
+- A failed benefit check now saves the full fee as the amount to pay (it kept the column default 0) and a manager override clears it; the raw data, Power BI and applications-by-court exports take "Applicant pays" from the final decision (none pays the fee, full pays nothing, by-court departmental cost to match), so older applications export correctly without a backfill; estimate columns unchanged.
+## 2026-12-02 (rst-8911-revert-letter-text)
+
+- Benefits-not-received letters 10, 11, 12 and 22 back to their original title and wording, ready for when DWP is restored; the offline confirmation-page fix from rst-8911-letter-updates stays.
+
+## 2026-12-01 (rst-8812-guides-update)
+
+- Staff guides page replaces its guide tiles with one link to the HwF Knowledge Central page, so guidance changes no longer need a staff app release; in-form guidance links unchanged.
+## 2026-12-01 (rst-8911-letter-updates)
+
+- Benefits-not-received letters 10, 11, 12 and 22 retitled "(while DWP checker down)" and reworded to ask for bank statements and wage slips while DWP is unavailable; the confirmation page now also shows them when DWP was set offline and staff recorded no paper evidence (no DWP check exists then); wording is temporary, a follow-up ticket restores the current text.
+
+## 2026-11-30 (gem-updates-v78)
+
+- Security and routine gem/npm updates; puma security fix and bug-fix patches applied under 7 days old (puma kept on 8.0.x), other fresh releases left for the next run, rotp and httparty held by the hwf_hmrc_api/hwf-dwp-api pins.
+
+## 2026-11-27 (rst-8829-hmrc-frequency)
+
+- The HMRC monitor works out online, warning and offline from the last 20 HMRC checks instead of 10.
+
+## 2026-11-26 (sentry-release-revision)
+
+- Sentry events carry the git commit as release (`staffapp@<sha>`, from a `REVISION` file the pipeline writes before the image build), replacing the never-set `APPVERSION` that left every release "unknown"; the CI test hook now runs `bundle check` first, because its `bundle install` raced the parallel image build over `vendor/bundle/.../bundler.lock`.
 
 ## 2026-11-19 (rst-8811-hmrc-paper-label)
 

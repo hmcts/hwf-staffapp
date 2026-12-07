@@ -343,6 +343,9 @@ module Views
 
       def final_amount_to_pay(row)
         return row['fee'] if row['pp_outcome'].present? && row['pp_outcome'] != 'part'
+        # The final decision wins over amount_to_pay: full pays nothing, none pays the fee - see CHANGELOG.md
+        return 0.0 if row['decision'] == 'full'
+        return row['fee'] if row['decision'] == 'none'
         ec_amount = row['evidence_check_amount_to_pay']
         ec_amount || row['amount_to_pay'] || 0
       end

@@ -945,6 +945,62 @@ RSpec.describe Views::Reports::PowerBiNewExport do
 
   private
 
+  describe 'applicant pays for a none decision' do
+    # amount_to_pay is the column default 0 on failed benefit applications, see CHANGELOG.md
+    let!(:application) do
+      create(:application_no_remission, :processed_state,
+             office: office, business_entity: business_entity, decision_date: Time.zone.now,
+             application_type: 'benefit', income: nil, amount_to_pay: 0, decision_cost: 0, fee: 300)
+    end
+
+    def row_for_application
+      report.export1
+      read_csv_from_zip.find { |r| r['Id'].to_i == application.id }
+    end
+
+    it 'shows the full fee as what the applicant pays' do
+      expect(row_for_application['Applicant pays']).to eq('300.0')
+    end
+
+    it 'leaves the estimate columns as stored' do
+      row = row_for_application
+      expect(row['Applicant pays estimate']).to eq('0.0')
+      expect(row['Departmental cost estimate']).to eq('300.0')
+    end
+
+    context 'when the application was granted on evidence after a none outcome' do
+      before do
+        application.update(decision: 'full', decision_type: 'evidence_check', decision_cost: 300)
+        create(:evidence_check_full_outcome, application: application, amount_to_pay: 0)
+      end
+
+      it 'shows what the evidence check decided' do
+        expect(row_for_application['Applicant pays']).to eq('0.0')
+      end
+    end
+
+    context 'when a manager overrode the decision to full' do
+      before { application.update(decision: 'full', decision_type: 'override', decision_cost: 300, amount_to_pay: 300) }
+
+      it 'shows the applicant pays nothing and the fee as the departmental cost' do
+        row = row_for_application
+        expect(row['Applicant pays']).to eq('0.0')
+        expect(row['Departmental cost']).to eq('300.0')
+      end
+    end
+
+    context 'when a manager overrode a failed evidence check to full' do
+      before do
+        application.update(decision: 'full', decision_type: 'override', decision_cost: 300)
+        create(:evidence_check_incorrect, application: application, amount_to_pay: 300)
+      end
+
+      it 'shows the applicant pays nothing' do
+        expect(row_for_application['Applicant pays']).to eq('0.0')
+      end
+    end
+  end
+
   def read_csv_from_zip
     csv_content = nil
     Zip::File.open(report.zipfile_path) do |zip_file|

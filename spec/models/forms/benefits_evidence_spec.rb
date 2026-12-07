@@ -66,7 +66,7 @@ RSpec.describe Forms::BenefitsEvidence do
 
         it 'does set application attributes' do
           expect(updated_application.outcome).to eq 'none'
-          expect(updated_application.amount_to_pay).to eq 1234
+          expect(updated_application.amount_to_pay).to eq updated_application.detail.fee
         end
 
         it 'does not persist the benefit_override' do

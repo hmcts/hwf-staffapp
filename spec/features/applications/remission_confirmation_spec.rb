@@ -83,5 +83,77 @@ RSpec.feature 'Confirmation page for remission' do
         end
       end
     end
+
+    context 'who failed on benefits' do
+      let(:refund) { false }
+      let(:with_representative) { false }
+      let(:application) do
+        traits = [:processed_state, :benefit_type]
+        traits << :refund if refund
+        create(:application, *traits, office: office, outcome: 'none', decision: 'none')
+      end
+      let(:letter) { find('.confirmation-letter') }
+
+      before do
+        create(:representative, application: application) if with_representative
+        record_benefits_result
+        visit_confirmation_page
+      end
+
+      shared_examples 'the benefits not received letters' do
+        scenario 'on issue: the applicant letter is shown' do
+          expect(letter).to have_text("Your reference: #{application.reference}")
+          expect(letter).to have_text("We've received your Help with Fees application. Unfortunately, you are not eligible for help with paying the fee.")
+          expect(letter).to have_text('Pay the court fee')
+        end
+
+        context 'with a refund' do
+          let(:refund) { true }
+
+          scenario 'the refund applicant letter is shown' do
+            expect(letter).to have_text("Your reference: #{application.reference}")
+            expect(letter).to have_text('We have received your refund Help with Fees application. Unfortunately, you are not eligible for a refund of the fee paid.')
+            expect(letter).to have_no_text('no remission has been granted')
+          end
+        end
+
+        context 'with a representative' do
+          let(:with_representative) { true }
+
+          scenario 'on issue: the representative letter is shown' do
+            expect(letter).to have_text("regarding #{application.applicant.full_name}")
+            expect(letter).to have_text("We've received your Help with Fees application. Unfortunately, the applicant is not eligible for help with paying the fee.")
+            expect(letter).to have_text('The applicant needs to pay')
+          end
+        end
+
+        context 'with a refund and a representative' do
+          let(:refund) { true }
+          let(:with_representative) { true }
+
+          scenario 'the refund representative letter is shown' do
+            expect(letter).to have_text("regarding #{application.applicant.full_name}")
+            expect(letter).to have_text('We have received your refund Help with Fees application. Unfortunately, the applicant is not eligible for a refund of the fee paid.')
+            expect(letter).to have_no_text('no remission has been granted')
+          end
+        end
+      end
+
+      context 'when DWP said No' do
+        def record_benefits_result
+          create(:benefit_check, :no_result, applicationable: application, benefits_valid: false)
+        end
+
+        it_behaves_like 'the benefits not received letters'
+      end
+
+      context 'when DWP was offline and there was no paper evidence' do
+        def record_benefits_result
+          create(:benefit_override, application: application, correct: false)
+        end
+
+        it_behaves_like 'the benefits not received letters'
+      end
+    end
   end
 end

@@ -155,7 +155,7 @@ RSpec.describe Views::Reports::RawDataExport do
         export = data.to_csv.split("\n")
         row = "#{id},#{office.name},#{reference}"
         matching_row = export.find { |line| line.include?(row) }
-        expect(matching_row).to include('NI number,1,N/A,N/A,false,No,none,No,0.0,N/A,paper,false,N/A,N/A,false,Medium,3500.0,N/A,N/A,true,JK123456A')
+        expect(matching_row).to include('NI number,1,N/A,N/A,false,No,none,No,410.0,N/A,paper,false,N/A,N/A,false,Medium,3500.0,N/A,N/A,true,JK123456A')
       end
     end
 
@@ -166,7 +166,7 @@ RSpec.describe Views::Reports::RawDataExport do
         export = data.to_csv.split("\n")
         row = "#{id},#{office.name},#{reference}"
         matching_row = export.find { |line| line.include?(row) }
-        expect(matching_row).to include('NI number,1,N/A,N/A,false,No,none,No,0.0,N/A,paper,false,N/A,N/A,false,Medium,3500.0,N/A,N/A,N/A,JK123456A')
+        expect(matching_row).to include('NI number,1,N/A,N/A,false,No,none,No,410.0,N/A,paper,false,N/A,N/A,false,Medium,3500.0,N/A,N/A,N/A,JK123456A')
       end
     end
 
@@ -854,6 +854,62 @@ RSpec.describe Views::Reports::RawDataExport do
       create(:benefit_check, applicationable: online_application, dwp_result: 'Yes', checker: 'dwp', benefit_types: 'pensions_credit', claim_status: 'active')
 
       expect(benefit_columns(application)).to eq(['Yes', 'N/A', 'N/A', 'pensions_credit', 'active', 'N/A'])
+    end
+  end
+
+  describe 'applicant pays for a none decision' do
+    subject(:row) { CSV.parse(data.to_csv, headers: true).find { |r| r['HwF reference number'] == application.reference } }
+
+    # amount_to_pay is the column default 0 on failed benefit applications, see CHANGELOG.md
+    let!(:application) do
+      create(:application_no_remission, :processed_state, shared_parameters.merge(
+                                                            application_type: 'benefit', income: nil, amount_to_pay: 0,
+                                                            decision_cost: 0, fee: 300
+                                                          ))
+    end
+
+    it 'shows the full fee as what the applicant pays' do
+      expect(row['Applicant pays']).to eq('300.0')
+    end
+
+    it 'shows no departmental cost' do
+      expect(row['Departmental cost']).to eq('0.0')
+    end
+
+    it 'leaves the estimate columns as stored' do
+      expect(row['Applicant pays estimate']).to eq('0.0')
+      expect(row['Departmental cost estimate']).to eq('300.0')
+    end
+
+    context 'when the application was granted on evidence after a none outcome' do
+      before do
+        application.update(decision: 'full', decision_type: 'evidence_check', decision_cost: 300)
+        create(:evidence_check_full_outcome, application: application, amount_to_pay: 0)
+      end
+
+      it 'shows what the evidence check decided' do
+        expect(row['Applicant pays']).to eq('0.0')
+      end
+    end
+
+    context 'when a manager overrode the decision to full' do
+      before { application.update(decision: 'full', decision_type: 'override', decision_cost: 300, amount_to_pay: 300) }
+
+      it 'shows the applicant pays nothing and the fee as the departmental cost' do
+        expect(row['Applicant pays']).to eq('0.0')
+        expect(row['Departmental cost']).to eq('300.0')
+      end
+    end
+
+    context 'when a manager overrode a failed evidence check to full' do
+      before do
+        application.update(decision: 'full', decision_type: 'override', decision_cost: 300)
+        create(:evidence_check_incorrect, application: application, amount_to_pay: 300)
+      end
+
+      it 'shows the applicant pays nothing' do
+        expect(row['Applicant pays']).to eq('0.0')
+      end
     end
   end
 end
