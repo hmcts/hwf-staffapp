@@ -8,6 +8,9 @@ with entries grouped by branch and date rather than release version.
 ## 2026-12-03 (gem-updates-v80)
 
 - Security and routine gem/npm updates; crass and cross-spawn security fixes and bug-fix patches applied under 7 days old, puma kept on 8.0.x, playwright 1.65.2 held by Yarn's release-age check, httparty 0.25 (security fixes) held by the hwf_hmrc_api/hwf-dwp-api pins.
+## 2026-12-04 (rst-8933-banner)
+
+- Online benefit applications with accepted paper evidence clear the amount to pay, so the refund banner shows the full fee instead of £0 (since rst-8571 a failed DWP check saves the full fee there); refunds granted on paper evidence now get the refund letter, not the "not eligible" one.
 
 ## 2026-11-30 (rst-8571-applycant-pays-export)
 

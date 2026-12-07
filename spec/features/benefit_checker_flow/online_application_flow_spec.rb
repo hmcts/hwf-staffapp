@@ -35,6 +35,19 @@ RSpec.feature 'Benefit checker flow - online application' do
     then_summary_page_is_displayed
   end
 
+  scenario 'DWP says No, paper evidence provided for a refund: the full fee is refunded' do
+    process_online_application(ni_number: Settings.dwp_mock.ni_number_no.first,
+                               refund: true, date_fee_paid: 1.month.ago.to_date)
+    answer_online_evidence(provided: true)
+    click_button 'Complete processing'
+    expect(page).to have_text('The amount to be refunded should be £300')
+    expect(page).to have_text('Refer papers to the refund manager')
+    expect(page).to have_no_text('not eligible for a refund')
+
+    visit processed_application_path(Application.last)
+    expect(page).to have_text('The amount to be refunded should be £300')
+  end
+
   # | any | Auto | yes | No | yes | no | none |
   scenario 'DWP says No, no paper evidence' do
     process_online_application(ni_number: Settings.dwp_mock.ni_number_no.first)
@@ -116,10 +129,10 @@ RSpec.feature 'Benefit checker flow - online application' do
 
   # Fills the application details form and submits; the benefit check runs on
   # submit and decides whether the Evidence of benefits page is shown.
-  def process_online_application(ni_number:)
+  def process_online_application(ni_number:, **attributes)
     online_application = create(:online_application, :with_reference, :benefits, :completed,
                                 ni_number: ni_number, jurisdiction: jurisdictions.first,
-                                calculation_scheme: calculation_scheme)
+                                calculation_scheme: calculation_scheme, **attributes)
     visit "/online_applications/#{online_application.id}/edit"
     fill_application_details
     click_button 'Next'

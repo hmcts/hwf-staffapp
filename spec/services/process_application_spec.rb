@@ -82,6 +82,21 @@ RSpec.describe ProcessApplication do
           end
         end
 
+        context 'when DWP says No but correct paper evidence was provided' do
+          let(:ni_number) { Settings.dwp_mock.ni_number_no.first }
+          let(:application) { build(:application, online_application: online_application, saving: Saving.new, ni_number: ni_number, office: user.office) }
+          let(:online_application) {
+            create(:online_application_with_all_details, benefits: benefits,
+                                                         calculation_scheme: scheme,
+                                                         benefits_override: true,
+                                                         dwp_manual_decision: true)
+          }
+
+          it 'grants full remission with nothing left to pay' do
+            expect(application.reload).to have_attributes(outcome: 'full', decision: 'full', amount_to_pay: nil)
+          end
+        end
+
         context 'Valid benefit check' do
           let(:remission_outcome) { 'full' }
 
