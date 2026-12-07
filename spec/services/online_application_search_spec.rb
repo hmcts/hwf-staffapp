@@ -98,6 +98,22 @@ RSpec.describe OnlineApplicationSearch do
       end
     end
 
+    context 'when an application has been processed but has no office' do
+      let(:reference) { existing_reference }
+      let(:application) { build_stubbed(:application, reference: online_application.reference, office: nil) }
+
+      before do
+        allow(Application).to receive(:find_by).with(reference: online_application.reference).and_return(application)
+        service.online
+      end
+
+      it { is_expected.to be_nil }
+
+      it 'sets the correct error message' do
+        expect(service.error_message).to eq 'This application has been processed by another office'
+      end
+    end
+
     context 'when the reference is not there' do
       let(:reference) { wrong_reference }
 

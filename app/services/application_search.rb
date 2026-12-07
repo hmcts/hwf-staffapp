@@ -89,7 +89,8 @@ class ApplicationSearch
 
   def processed_by_check(result)
     if result.present? && !allowed_to_view?(result)
-      @processed_by = result.order(created_at: :desc).last.office.name
+      # Some applications have no office - see CHANGELOG.md
+      @processed_by = result.order(created_at: :desc).last.office&.name || I18n.t(:unknown_office, scope: scope)
     end
     result
   end
