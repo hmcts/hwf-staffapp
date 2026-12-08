@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-11-24 (rst-8877-dwp-errors)
+
+- DWP error code 2000 is retried up to 3 times, counts towards DWP down and shows on the "Process when DWP is back online" list; 2001 and 1007 fail straight away, don't count, aren't rerun, and with no paper evidence the application fails instead of being sent home (hwf-dwp-api mock citizens added for demo).
 ## 2026-12-03 (gem-updates-v80)
 
 - Security and routine gem/npm updates; crass and cross-spawn security fixes and bug-fix patches applied under 7 days old, puma kept on 8.0.x, playwright 1.65.2 held by Yarn's release-age check, httparty 0.25 (security fixes) held by the hwf_hmrc_api/hwf-dwp-api pins.

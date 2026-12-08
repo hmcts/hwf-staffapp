@@ -57,6 +57,8 @@ namespace :test do
   task functional: :environment do
     ENV['RUN_SMOKE_TESTS'] = 'false'
     ENV['CUCUMBER_TIMING'] = 'true'
+    # port 3000 can be taken on the shared Jenkins agent
+    ENV['CAPYBARA_SERVER_PORT'] ||= 'random'
     passed = timed_step('Cucumber') do
       system "bundle exec cucumber features/ " \
              "--tags 'not @smoke and not @accessibility' " \
