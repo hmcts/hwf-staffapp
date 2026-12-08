@@ -69,6 +69,17 @@ RSpec.describe ApplicationSearch do
           end
         end
 
+        context 'staff user and the application has no office' do
+          let(:application) { create(:application, :processed_state, reference: reference, office: nil) }
+
+          it { expect(service_completed).to be_nil }
+
+          it 'return error about another office processing this application' do
+            service_completed
+            expect(service.error_message).to eq("This application has been processed by another office")
+          end
+        end
+
         context 'admin user' do
           let(:user) { create(:admin_user) }
           let(:office) { create(:office, name: 'ACDC Office') }
