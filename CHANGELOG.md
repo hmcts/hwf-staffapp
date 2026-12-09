@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-07 (gem-updates-v81)
+
+- Security and routine gem/npm updates; pg security fix and puma 8.1 applied under 7 days old, rexml 3.4.5 held (breaking XPath changes), httparty 0.25 still held by the hwf_hmrc_api/hwf-dwp-api pins.
 ## 2026-12-08 (rst-8817-dwp-throttling)
 
 - DWP status emails are throttled the same way as the HMRC ones (rst-8807), with their own schedule, and a "back online" email is sent on recovery.
