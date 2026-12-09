@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-07 (gem-updates-v81)
 
-- Security and routine gem/npm updates; pg security fix and puma 8.1 applied under 7 days old, rexml 3.4.5 held (breaking XPath changes), httparty 0.25 still held by the hwf_hmrc_api/hwf-dwp-api pins.
+- Security and routine gem/npm updates; pg security fix and puma 8.1 applied under 7 days old, rexml 3.4.5 held (breaking XPath changes), httparty 0.25 still held by the hwf_hmrc_api/hwf-dwp-api pins; the flaky "Edit banner" JS spec signs in through the form (a queued `login_as` could be used up by another request) and Warden test logins are reset after each spec.
 ## 2026-12-08 (rst-8817-dwp-throttling)
 
 - DWP status emails are throttled the same way as the HMRC ones (rst-8807), with their own schedule, and a "back online" email is sent on recovery.
