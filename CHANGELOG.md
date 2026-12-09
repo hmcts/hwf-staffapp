@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-08 (rst-8817-dwp-throttling)
+
+- DWP status emails are throttled the same way as the HMRC ones (rst-8807), with their own schedule, and a "back online" email is sent on recovery.
+
 ## 2026-12-08 (visual-proof)
 
 - Added a PROOF=1 Cucumber hook that records slowed-down Playwright videos per scenario, used by the hwf visual-proof skill to prove UI changes.

@@ -1,4 +1,4 @@
-# Where the status emails are up to for one monitored service ('hmrc', later 'dwp') - see CHANGELOG.md
+# Where the status emails are up to for one monitored service ('hmrc' or 'dwp') - see CHANGELOG.md
 class StatusNotification < ActiveRecord::Base
   validates :service, presence: true, uniqueness: true
 
