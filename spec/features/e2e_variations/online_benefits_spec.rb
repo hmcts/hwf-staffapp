@@ -91,4 +91,47 @@ RSpec.feature 'E2E variations: online application, benefits route' do
       end
     end
   end
+
+  context 'full outcome (DWP says no, paper evidence of benefits accepted)' do
+    scenario 'signed by the applicant: eligible, no letter' do
+      process_online_application(benefits: :dwp_no, paper_evidence_of_benefits: true, signed_by: :applicant)
+
+      expect(page).to have_text('Eligible for help with fees')
+      expect_no_letter
+    end
+
+    scenario 'signed by a representative: eligible, no letter' do
+      process_online_application(benefits: :dwp_no, paper_evidence_of_benefits: true, signed_by: :representative)
+
+      expect(page).to have_text('Eligible for help with fees')
+      expect_no_letter
+    end
+  end
+
+  context 'DWP check failed with a technical fault' do
+    context 'paper evidence of benefits accepted: full outcome' do
+      scenario 'signed by the applicant: eligible, no letter' do
+        process_online_application(benefits: :dwp_fault, paper_evidence_of_benefits: true, signed_by: :applicant)
+
+        expect(page).to have_text('Eligible for help with fees')
+        expect_no_letter
+      end
+    end
+
+    context 'no paper evidence of benefits: cannot be processed until DWP is back' do
+      scenario 'signed by the applicant: told to try again later' do
+        process_online_application(benefits: :dwp_fault, signed_by: :applicant)
+
+        expect(page).to have_text('Try again later when the DWP checker is available')
+        expect_no_letter
+      end
+
+      scenario 'signed by a representative: told to try again later' do
+        process_online_application(benefits: :dwp_fault, signed_by: :representative)
+
+        expect(page).to have_text('Try again later when the DWP checker is available')
+        expect_no_letter
+      end
+    end
+  end
 end

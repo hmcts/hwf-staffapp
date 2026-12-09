@@ -10,7 +10,9 @@ module E2eVariations
       fill_in 'online_application_fee', with: FEE
       first('input[id^="online_application_jurisdiction_id_"]').click
       click_button 'Next'
-      answer_no_online_benefits_evidence if form.benefits == :dwp_no
+      answer_online_benefits_evidence(form) if form.benefits && !form.dwp_said_yes?
+      return if form.dwp_down_without_evidence? # staff cannot complete processing
+
       click_button 'Complete processing'
     end
 
@@ -22,8 +24,8 @@ module E2eVariations
       click_button 'Look up'
     end
 
-    def answer_no_online_benefits_evidence
-      choose 'online_application_benefits_override_false'
+    def answer_online_benefits_evidence(form)
+      choose "online_application_benefits_override_#{form.paper_evidence_of_benefits}"
       click_button 'Next'
     end
 
@@ -45,18 +47,26 @@ module E2eVariations
         benefits: form.benefits.present?,
         income: form.income, income_period: 'last_month', income_kind: { applicant: ['wage'] },
         refund: form.refund, date_fee_paid: (10.days.ago.to_date.iso8601 if form.refund),
-        case_number: 'AB12', form_name: 'C100', ni_number: form.ni_number, date_of_birth: '1980-01-01',
+        case_number: 'AB12', form_name: 'C100', date_of_birth: '1980-01-01',
         title: 'Ms', first_name: first_name, last_name: last_name, address: '1 The Street', postcode: 'SW1A 1AA',
         email_contact: false, phone_contact: false, post_contact: true, feedback_opt_in: false,
         calculation_scheme: 'q4_23'
-      }.merge(online_signed_by(form))
+      }.merge(online_identity(form), online_signed_by(form))
+    end
+
+    # Without an NI number the applicant gives a Home Office reference, so the income evidence is on paper
+    def online_identity(form)
+      return { ni_number: form.ni_number } if form.ni_number
+
+      { ho_number: 'L1234567' }
     end
 
     def online_signed_by(form)
       return { statement_signed_by: 'applicant' } unless form.representative?
 
       first_name, last_name = REPRESENTATIVE_NAME.split
-      { statement_signed_by: 'legal_representative', applying_on_behalf: true,
+      { statement_signed_by: form.signed_by == :litigation_friend ? 'litigation_friend' : 'legal_representative',
+        applying_on_behalf: true,
         legal_representative_first_name: first_name, legal_representative_last_name: last_name,
         legal_representative_organisation_name: 'Law Ltd', legal_representative_position: 'solicitor' }
     end

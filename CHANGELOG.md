@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-09 (rst-8885-letter-template-fix)
 
-- The full refund letter on the confirmation page has an applicant version; the representative wording (full and part refund) only shows when the representative has a name, as online applications always save a blank representative; new `spec/features/e2e_variations` processes paper and online applications through the UI for every outcome, with letters that have no applicant version yet (or are still wrong for online applicants) kept pending.
+- The full refund letter on the confirmation page has an applicant version; the representative wording (full and part refund) only shows when the representative has a name, as online applications always save a blank representative; new `spec/features/e2e_variations` processes paper and online applications through the UI for every outcome, evidence check (HMRC stubbed and paper), part payment, DWP fault, override and discretion, with letters that have no applicant or representative version yet (or are still wrong for online applicants) kept pending.
 ## 2026-12-09 (jenkins-infrastructure-2.16.0)
 
 - Jenkins Infrastructure library 2.13.6 → 2.17.0.

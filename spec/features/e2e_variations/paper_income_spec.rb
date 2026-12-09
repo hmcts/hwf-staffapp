@@ -132,4 +132,33 @@ RSpec.feature 'E2E variations: paper application, income route' do
       end
     end
   end
+
+  context 'signed by a litigation friend' do
+    scenario 'full outcome, refund: representative full refund letter' do
+      process_paper_application(income: 1000, refund: true, signed_by: :litigation_friend)
+
+      expect(page).to have_text('The amount to be refunded should be £300')
+      expect_representative_letter(applicant_name,
+                                   says: "We have received the applicant's refund Help with Fees application.",
+                                   does_not_say: 'We have received your refund')
+    end
+
+    scenario 'none outcome, not a refund: representative over income letter' do
+      process_paper_application(income: 5000, signed_by: :litigation_friend)
+
+      expect(page).to have_text('Not eligible for help with fees')
+      expect_representative_letter(applicant_name,
+                                   says: 'The applicant needs to pay the full amount.',
+                                   does_not_say: 'You need to pay the full amount.')
+    end
+  end
+
+  context 'probate case' do
+    scenario 'full outcome, signed by the applicant: eligible, no letter' do
+      process_paper_application(income: 1000, probate: true, signed_by: :applicant)
+
+      expect(page).to have_text('Eligible for help with fees')
+      expect_no_letter
+    end
+  end
 end
