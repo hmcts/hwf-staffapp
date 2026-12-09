@@ -8,6 +8,10 @@ with entries grouped by branch and date rather than release version.
 ## 2026-12-09 (rst-8885-letter-template-fix)
 
 - The full refund letter on the confirmation page has an applicant version; the representative wording (full and part refund) only shows when the representative has a name, as online applications always save a blank representative.
+## 2026-12-09 (jenkins-infrastructure-2.16.0)
+
+- Jenkins Infrastructure library 2.13.6 → 2.17.0.
+
 ## 2026-12-08 (rst-8817-dwp-throttling)
 
 - DWP status emails are throttled the same way as the HMRC ones (rst-8807), with their own schedule, and a "back online" email is sent on recovery.
