@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-09 (jenkins-infrastructure-2.16.0)
 
-- Jenkins Infrastructure library 2.13.6 → 2.16.0, same as the public app.
+- Jenkins Infrastructure library 2.13.6 → 2.17.0.
 
 ## 2026-12-08 (rst-8817-dwp-throttling)
 
