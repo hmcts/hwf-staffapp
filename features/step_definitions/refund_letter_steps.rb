@@ -14,6 +14,13 @@ Given('I successfully sign in with a full refund application with a representati
   FactoryBot.create(:representative, application: @application)
 end
 
+# the online application builder saves a representative with blank names when there is none
+Given('I successfully sign in with a full refund online application without a representative') do
+  sign_in_with_full_refund_application
+  @application.update(online_application: FactoryBot.create(:online_application))
+  FactoryBot.create(:representative, application: @application, first_name: nil, last_name: nil, organisation: nil, position: nil)
+end
+
 When('I go to the confirmation page of that application') do
   visit application_confirmation_path(application_id: @application.id)
 end

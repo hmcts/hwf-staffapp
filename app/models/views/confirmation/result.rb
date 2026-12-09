@@ -21,6 +21,11 @@ module Views
         "#{representative.first_name} #{representative.last_name}".strip
       end
 
+      # online applications always have a representative record, blank when there is none - see CHANGELOG.md
+      def represented?
+        representative_full_name.present?
+      end
+
       def savings_passed?
         passed = @application.saving.passed
         return false if passed.nil?
