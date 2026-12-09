@@ -69,7 +69,7 @@ To set it up (if there is no record in DB) run this in rails console:
 ```BenefitCheckRerunJob.delay(cron: '*/10 * * * *').perform_now```
 
 ## Delayed jobs for DWP offline notification
-Runs every 5 minutes
+Runs every 5 minutes. Emails are throttled like the HMRC ones below and a "back online" email is sent on recovery - see CHANGELOG.md (rst-8817)
 ```DwpReportStatusJob.delay(cron: '*/5 * * * *').perform_now```
 
 ## Delayed jobs for HMRC offline notification
