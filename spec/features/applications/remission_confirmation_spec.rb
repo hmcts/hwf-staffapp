@@ -63,6 +63,37 @@ RSpec.feature 'Confirmation page for remission' do
       end
     end
 
+    context 'who has a full refund' do
+      let(:application) { create(:application_full_remission, :refund, office: office) }
+      let(:letter) { find('.confirmation-letter') }
+
+      context 'without a representative' do
+        before { visit_confirmation_page }
+
+        scenario 'the applicant letter is shown' do
+          expect(letter).to have_text("Dear #{application.applicant.full_name}")
+          expect(letter).to have_text('We have received your refund Help with Fees application.')
+          expect(letter).to have_no_text("the applicant's refund")
+          expect(letter).to have_no_text('regarding')
+        end
+      end
+
+      context 'with a representative' do
+        let(:representative) { create(:representative, application: application) }
+
+        before do
+          representative
+          visit_confirmation_page
+        end
+
+        scenario 'the representative letter is shown' do
+          expect(letter).to have_text("Dear #{representative.first_name} #{representative.last_name} regarding #{application.applicant.full_name}")
+          expect(letter).to have_text("We have received the applicant's refund Help with Fees application.")
+          expect(letter).to have_no_text('We have received your refund')
+        end
+      end
+    end
+
     context 'who has no remission' do
       let(:application) { create(:application_no_remission, office: office) }
       let(:no_remission_copy) do

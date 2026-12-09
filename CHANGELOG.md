@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-09 (rst-8885-letter-template-fix)
+
+- The full refund letter on the confirmation page has an applicant version; the representative wording only shows when there is a representative.
+
 ## 2026-12-08 (visual-proof)
 
 - Added a PROOF=1 Cucumber hook that records slowed-down Playwright videos per scenario, used by the hwf visual-proof skill to prove UI changes.

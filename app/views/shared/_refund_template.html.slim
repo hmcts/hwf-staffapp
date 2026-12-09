@@ -6,13 +6,22 @@
   p.govuk-body When refund procedure is complete, store Help with Fees paper work in a secure location.
   p: strong = link_to 'See the guides', guide_path, target: 'blank'
 
-  .confirmation-letter
-    = t('new_letters.refund.full_html',
-      reference: application.reference,
-      full_name: application.applicant.full_name,
-      legal_rep: @confirm.representative_full_name,
-      greeting:  greeting_condition(@confirm, application),
-      user_name: current_user.name)
+  - if @confirm.representative.present?
+    .confirmation-letter
+      = t('new_letters.refund.full_representative_html',
+        reference: application.reference,
+        full_name: application.applicant.full_name,
+        legal_rep: @confirm.representative_full_name,
+        greeting:  greeting_condition(@confirm, application),
+        user_name: current_user.name)
+  - else
+    .confirmation-letter
+      = t('new_letters.refund.full_html',
+        reference: application.reference,
+        full_name: application.applicant.full_name,
+        legal_rep: @confirm.representative_full_name,
+        greeting:  greeting_condition(@confirm, application),
+        user_name: current_user.name)
 
 - elsif outcome.eql?('part') && @confirm.representative.present?
   h2.govuk-heading-m Next steps
