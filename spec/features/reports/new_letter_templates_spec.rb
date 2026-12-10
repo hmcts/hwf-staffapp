@@ -58,6 +58,12 @@ RSpec.feature 'New scheme letter templates page' do
     end
   end
 
+  scenario 'shows the representative full refund letter' do
+    letter = letter_after('application-is-eligible-for-full-refund-representation')
+    expect(letter).to have_text("We have received the applicant's refund Help with Fees application.")
+    expect(letter).to have_no_text('We have received your refund')
+  end
+
   def letter_after(anchor)
     find(:xpath, "//h2[@id='#{anchor}']/following-sibling::div[contains(@class, 'confirmation-letter')][1]")
   end

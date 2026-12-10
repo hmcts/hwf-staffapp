@@ -471,6 +471,26 @@ RSpec.describe Views::Confirmation::Result do
     end
   end
 
+  describe '#represented?' do
+    subject(:represented) { view.represented? }
+
+    context 'when representative has a name' do
+      before { application.representative = build(:representative, first_name: 'John', last_name: 'Doe') }
+
+      it { is_expected.to be true }
+    end
+
+    context 'when representative has no name, as saved for online applications' do
+      before { application.representative = build(:representative, first_name: nil, last_name: nil) }
+
+      it { is_expected.to be false }
+    end
+
+    context 'when there is no representative' do
+      it { is_expected.to be false }
+    end
+  end
+
   describe '#amount_to_pay' do
     subject(:amount_to_pay) { view.amount_to_pay }
 

@@ -214,46 +214,56 @@ RSpec.describe ResultHelper do
   end
 
   describe '#income_failed_letter_key' do
-    let(:application) { build(:application, evidence_check: evidence, detail: detail) }
+    let(:application) { build(:application, evidence_check: evidence) }
     let(:evidence) { build(:evidence_check, income: 5000) }
+    let(:representative) { nil }
+
+    before { application.representative = representative }
     let(:applicant_letter) { 'new_letters.reject.reject_over_income_no_rep_html' }
     let(:representation_letter) { 'new_letters.reject.reject_over_income_html' }
 
-    context 'evidence checked and signed by the applicant' do
-      let(:detail) { build(:complete_detail, :applicant) }
+    context 'evidence checked, no representative' do
       it { expect(helper.income_failed_letter_key(application)).to eq applicant_letter }
     end
 
-    context 'evidence checked and signed by a legal representative' do
-      let(:detail) { build(:complete_detail, :legal_representative) }
+    context 'evidence checked, with a representative' do
+      let(:representative) { build(:representative) }
       it { expect(helper.income_failed_letter_key(application)).to eq representation_letter }
     end
 
-    context 'evidence checked and signed by a litigation friend' do
-      let(:detail) { build(:complete_detail, :litigation_friend) }
-      it { expect(helper.income_failed_letter_key(application)).to eq representation_letter }
-    end
-
-    context 'no evidence check, signed by the applicant' do
+    context 'no evidence check, no representative' do
       let(:evidence) { nil }
-      let(:detail) { build(:complete_detail, :applicant) }
+      it { expect(helper.income_failed_letter_key(application)).to eq applicant_letter }
+    end
+
+    context 'no evidence check, with a representative' do
+      let(:evidence) { nil }
+      let(:representative) { build(:representative) }
       it { expect(helper.income_failed_letter_key(application)).to eq representation_letter }
+    end
+
+    context 'online application without a representative (blank representative record)' do
+      let(:evidence) { nil }
+      let(:representative) { build(:representative, first_name: nil, last_name: nil) }
+      it { expect(helper.income_failed_letter_key(application)).to eq applicant_letter }
     end
   end
 
   describe '#income_failed_letter_income_type' do
     let(:application) do
       build(:application, evidence_check: build(:evidence_check, income: 5000), income_period: 'last_month',
-                          detail: build(:complete_detail, :post_ucd, statement_signed_by: signed_by))
+                          detail: build(:complete_detail, :post_ucd))
     end
 
+    before { application.representative = representative }
+
     context 'applicant letter' do
-      let(:signed_by) { 'applicant' }
+      let(:representative) { nil }
       it { expect(helper.income_failed_letter_income_type(application)).to eq 'Your total monthly income' }
     end
 
     context 'representation letter' do
-      let(:signed_by) { 'legal_representative' }
+      let(:representative) { build(:representative) }
       it { expect(helper.income_failed_letter_income_type(application)).to eq "The applicant's total monthly income" }
     end
   end

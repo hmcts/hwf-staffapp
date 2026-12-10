@@ -6,15 +6,24 @@
   p.govuk-body When refund procedure is complete, store Help with Fees paper work in a secure location.
   p: strong = link_to 'See the guides', guide_path, target: 'blank'
 
-  .confirmation-letter
-    = t('new_letters.refund.full_html',
-      reference: application.reference,
-      full_name: application.applicant.full_name,
-      legal_rep: @confirm.representative_full_name,
-      greeting:  greeting_condition(@confirm, application),
-      user_name: current_user.name)
+  - if @confirm.represented?
+    .confirmation-letter
+      = t('new_letters.refund.full_representative_html',
+        reference: application.reference,
+        full_name: application.applicant.full_name,
+        legal_rep: @confirm.representative_full_name,
+        greeting:  greeting_condition(@confirm, application),
+        user_name: current_user.name)
+  - else
+    .confirmation-letter
+      = t('new_letters.refund.full_html',
+        reference: application.reference,
+        full_name: application.applicant.full_name,
+        legal_rep: @confirm.representative_full_name,
+        greeting:  greeting_condition(@confirm, application),
+        user_name: current_user.name)
 
-- elsif outcome.eql?('part') && @confirm.representative.present?
+- elsif outcome.eql?('part') && @confirm.represented?
   h2.govuk-heading-m Next steps
   p.govuk-body Write the reference number on the top right corner of the paper form.
   p.govuk-body Write to the applicant using the letter on this page to inform them of the result.
@@ -68,7 +77,7 @@
   p: strong = link_to 'See the guides', guide_path, target: 'blank'
 
   .confirmation-letter
-    = t('new_letters.refund.not_eligible_html',
+    = t(@confirm.represented? ? 'new_letters.refund.not_eligible_html' : 'new_letters.refund.not_eligible_non_rep_html',
       reference: application.reference,
       full_name: application.applicant.full_name,
       legal_rep: @confirm.representative_full_name,

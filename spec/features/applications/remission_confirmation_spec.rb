@@ -63,6 +63,69 @@ RSpec.feature 'Confirmation page for remission' do
       end
     end
 
+    context 'who has a full refund' do
+      let(:application) { create(:application_full_remission, :refund, office: office) }
+      let(:letter) { find('.confirmation-letter') }
+
+      context 'without a representative' do
+        before { visit_confirmation_page }
+
+        scenario 'the applicant letter is shown' do
+          expect(letter).to have_text("Dear #{application.applicant.full_name}")
+          expect(letter).to have_text('We have received your refund Help with Fees application.')
+          expect(letter).to have_no_text("the applicant's refund")
+          expect(letter).to have_no_text('regarding')
+        end
+      end
+
+      context 'from an online application without a representative' do
+        # the online application builder always saves a representative, with blank names when there is none
+        before do
+          application.update(online_application: create(:online_application))
+          create(:representative, application: application, first_name: nil, last_name: nil, organisation: nil, position: nil)
+          visit_confirmation_page
+        end
+
+        scenario 'the applicant letter is shown' do
+          expect(letter).to have_text("Dear #{application.applicant.full_name}")
+          expect(letter).to have_text('We have received your refund Help with Fees application.')
+          expect(letter).to have_no_text("the applicant's refund")
+          expect(letter).to have_no_text('regarding')
+        end
+      end
+
+      context 'with a representative' do
+        let(:representative) { create(:representative, application: application) }
+
+        before do
+          representative
+          visit_confirmation_page
+        end
+
+        scenario 'the representative letter is shown' do
+          expect(letter).to have_text("Dear #{representative.first_name} #{representative.last_name} regarding #{application.applicant.full_name}")
+          expect(letter).to have_text("We have received the applicant's refund Help with Fees application.")
+          expect(letter).to have_no_text('We have received your refund')
+        end
+      end
+    end
+
+    context 'who has a part refund from an online application without a representative' do
+      let(:application) { create(:application_part_remission, :refund, office: office, online_application: create(:online_application)) }
+      let(:letter) { find('.confirmation-letter') }
+
+      before do
+        create(:representative, application: application, first_name: nil, last_name: nil, organisation: nil, position: nil)
+        visit_confirmation_page
+      end
+
+      scenario 'the applicant letter is shown' do
+        expect(letter).to have_text("Dear #{application.applicant.full_name}")
+        expect(letter).to have_text('We have received your refund Help with Fees application.')
+        expect(letter).to have_no_text('regarding')
+      end
+    end
+
     context 'who has no remission' do
       let(:application) { create(:application_no_remission, office: office) }
       let(:no_remission_copy) do
