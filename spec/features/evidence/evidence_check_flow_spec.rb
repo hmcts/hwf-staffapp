@@ -480,7 +480,9 @@ RSpec.feature 'Evidence check flow' do
         context 'signed by a litigation friend, original income zero' do
           let(:application) do
             create(:application_full_remission, user: user, office: office, state: state, income: 0,
-                                                detail_traits: [:litigation_friend])
+                                                detail_traits: [:litigation_friend]).tap do |app|
+              create(:representative, application: app)
+            end
           end
 
           it { expect(page).to have_text representation_letter_text }

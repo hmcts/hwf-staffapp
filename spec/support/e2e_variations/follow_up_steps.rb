@@ -54,6 +54,7 @@ module E2eVariations
     # reason: :not_arrived_or_late, :citizen_not_processing or :staff_error
     def return_application_waiting_for_evidence(reason)
       open_application_waiting_for_evidence
+      find('summary', text: "What to do if evidence hasn't arrived").click
       click_link 'Return application'
       choose "evidence_incorrect_reason_#{reason}"
       fill_in 'evidence_staff_error_details', with: 'Wrong fee entered' if reason == :staff_error
@@ -85,7 +86,18 @@ module E2eVariations
 
     def return_application_waiting_for_part_payment
       open_application_waiting_for_part_payment
+      find('summary', text: 'What to do when a part payment has not been received').click
       click_button 'Return application'
+    end
+
+    # A failed benefits application, later: staff record that the benefit evidence did not arrive
+    def record_benefit_evidence_not_received
+      allow(Settings).to receive(:dwp_api_enabled).and_return(true) # the form only shows with the DWP API on, as in production
+      visit root_path
+      click_link 'Processed applications'
+      within('main table tbody') { first('a').click } # the only application in this test
+      choose 'benefit_evidence_evidence_false'
+      click_button 'Save and Continue'
     end
 
     # On the complete page of a none outcome

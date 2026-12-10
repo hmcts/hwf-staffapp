@@ -60,9 +60,8 @@ RSpec.feature 'E2E variations: online application, part payment' do
       return_application_waiting_for_part_payment
 
       expect(page).to have_text('Processing complete')
-      pending 'no applicant version of this letter yet'
       expect_applicant_letter(applicant_name,
-                              says: "As we haven't received payment, we're unable to process the application.",
+                              says: "As we haven't received payment, we're unable to process your application.",
                               does_not_say: "We wrote to you about the applicant's Help with Fees application",
                               letter: :return)
     end

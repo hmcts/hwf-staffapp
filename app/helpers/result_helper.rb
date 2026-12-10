@@ -18,22 +18,18 @@ module ResultHelper
     application.income_max_threshold_exceeded
   end
 
+  # Applicant wording unless there is a representative with a name - see CHANGELOG.md
   def income_failed_letter_key(application)
-    if applicant_income_letter?(application)
-      'new_letters.reject.reject_over_income_no_rep_html'
-    else
+    if application.represented?
       'new_letters.reject.reject_over_income_html'
+    else
+      'new_letters.reject.reject_over_income_no_rep_html'
     end
   end
 
   def income_failed_letter_income_type(application)
-    owner = applicant_income_letter?(application) ? 'Your' : "The applicant's"
+    owner = application.represented? ? "The applicant's" : 'Your'
     income_duration_type(application, owner: owner)
-  end
-
-  # Applicant wording only after an evidence check, other routes unchanged - see CHANGELOG.md
-  def applicant_income_letter?(application)
-    application.evidence_check.present? && application.detail.statement_signed_by == 'applicant'
   end
 
   def display_benefit_failed_letter?(application)

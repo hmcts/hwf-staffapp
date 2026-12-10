@@ -4,6 +4,7 @@ require 'rails_helper'
 RSpec.feature 'E2E variations: paper application, benefits route' do
   include E2eVariations::CommonSteps
   include E2eVariations::PaperSteps
+  include E2eVariations::FollowUpSteps
   include E2eVariations::Expectations
 
   let(:applicant_name) { 'Anna Smith' }
@@ -129,6 +130,52 @@ RSpec.feature 'E2E variations: paper application, benefits route' do
 
         expect(page).to have_text('Try again later when the DWP checker is available')
         expect_no_letter
+      end
+    end
+  end
+
+  context 'none outcome (DWP says no), then benefit evidence not received on the processed application page' do
+    context 'not a refund' do
+      scenario 'signed by the applicant: applicant benefit evidence letter' do
+        process_paper_application(benefits: :dwp_no, signed_by: :applicant)
+        record_benefit_evidence_not_received
+
+        expect(page).to have_text('Evidence not received - the application is not eligible for help with fees')
+        expect_applicant_letter(applicant_name,
+                                says: "We've received your benefit evidence relating to your Help with Fees application.",
+                                does_not_say: "relating to your applicant's Help with Fees application")
+      end
+
+      scenario 'signed by a representative: representative benefit evidence letter' do
+        process_paper_application(benefits: :dwp_no, signed_by: :representative)
+        record_benefit_evidence_not_received
+
+        expect(page).to have_text('Evidence not received - the application is not eligible for help with fees')
+        expect_representative_letter(applicant_name,
+                                     says: "We've received the benefit evidence relating to your applicant's Help with Fees application.",
+                                     does_not_say: "We've received your benefit evidence")
+      end
+    end
+
+    context 'refund' do
+      scenario 'signed by the applicant: applicant benefit evidence refund letter' do
+        process_paper_application(benefits: :dwp_no, refund: true, signed_by: :applicant)
+        record_benefit_evidence_not_received
+
+        expect(page).to have_text('Evidence not received - the application is not eligible for help with fees')
+        expect_applicant_letter(applicant_name,
+                                says: 'We have received your benefit evidence relating to your refund Help with Fees application.',
+                                does_not_say: "relating to your applicant's refund Help with Fees application")
+      end
+
+      scenario 'signed by a representative: representative benefit evidence refund letter' do
+        process_paper_application(benefits: :dwp_no, refund: true, signed_by: :representative)
+        record_benefit_evidence_not_received
+
+        expect(page).to have_text('Evidence not received - the application is not eligible for help with fees')
+        expect_representative_letter(applicant_name,
+                                     says: "We have received the benefit evidence relating to your applicant's refund Help with Fees application.",
+                                     does_not_say: 'We have received your benefit evidence')
       end
     end
   end

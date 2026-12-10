@@ -54,9 +54,8 @@ RSpec.feature 'E2E variations: paper application, income route' do
         process_paper_application(income: 1700, signed_by: :applicant)
 
         expect(page).to have_text('The applicant must pay £140 towards the fee')
-        pending 'no applicant version of this letter yet'
         expect_applicant_letter(applicant_name,
-                                says: nil,
+                                says: "You're eligible to get some money taken off the full fee",
                                 does_not_say: 'The applicant is eligible to get some money taken off')
       end
 
@@ -96,7 +95,6 @@ RSpec.feature 'E2E variations: paper application, income route' do
         process_paper_application(income: 5000, signed_by: :applicant)
 
         expect(page).to have_text('Not eligible for help with fees')
-        pending 'applicant income letter is only used after an evidence check'
         expect_applicant_letter(applicant_name,
                                 says: 'You need to pay the full amount.',
                                 does_not_say: 'The applicant needs to pay the full amount.')
@@ -117,9 +115,8 @@ RSpec.feature 'E2E variations: paper application, income route' do
         process_paper_application(income: 5000, refund: true, signed_by: :applicant)
 
         expect(page).to have_text('Not eligible for help with fees')
-        pending 'no applicant version of this letter yet'
         expect_applicant_letter(applicant_name,
-                                says: nil,
+                                says: 'meaning that you are not eligible for a refund of the fee paid',
                                 does_not_say: 'meaning that the applicant is not eligible for a refund of the fee paid')
       end
 

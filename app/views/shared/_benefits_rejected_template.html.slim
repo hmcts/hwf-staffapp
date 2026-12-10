@@ -1,7 +1,7 @@
 - if display_benefit_evidence_not_eligible_letter?(@application)
   - if @application.detail.refund?
     .confirmation-letter
-      - letter_key = @application.representative.present? ? 'benefit_evidence_received_not_eligible_refund_rep_html' : 'benefit_evidence_received_not_eligible_refund_html'
+      - letter_key = @application.represented? ? 'benefit_evidence_received_not_eligible_refund_rep_html' : 'benefit_evidence_received_not_eligible_refund_html'
       = t("new_letters.new_letters.#{letter_key}",
               reference: @application.reference,
               full_name: @application.applicant.full_name,
@@ -10,7 +10,7 @@
 
   - else
     .confirmation-letter
-      - letter_key = @application.representative.present? ? 'benefit_evidence_received_not_eligible_issue_rep_html' : 'benefit_evidence_received_not_eligible_issue_html'
+      - letter_key = @application.represented? ? 'benefit_evidence_received_not_eligible_issue_rep_html' : 'benefit_evidence_received_not_eligible_issue_html'
       = t("new_letters.new_letters.#{letter_key}",
               reference: @application.reference,
               full_name: @application.applicant.full_name,

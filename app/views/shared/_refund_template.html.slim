@@ -77,7 +77,7 @@
   p: strong = link_to 'See the guides', guide_path, target: 'blank'
 
   .confirmation-letter
-    = t('new_letters.refund.not_eligible_html',
+    = t(@confirm.represented? ? 'new_letters.refund.not_eligible_html' : 'new_letters.refund.not_eligible_non_rep_html',
       reference: application.reference,
       full_name: application.applicant.full_name,
       legal_rep: @confirm.representative_full_name,

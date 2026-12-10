@@ -59,6 +59,7 @@ module E2eVariations
       fill_in 'user_email', with: user.email
       fill_in 'user_password', with: user.password
       click_button 'Sign in'
+      expect(page).to have_text('Find an application') # waits for the dashboard in a real browser
     end
 
     # rubocop:disable Metrics/ParameterLists

@@ -13,17 +13,12 @@ module Views
         @application = application
       end
 
-      delegate :representative, to: :@application
+      delegate :representative, :represented?, to: :@application
 
       def representative_full_name
         return if representative.blank?
 
         "#{representative.first_name} #{representative.last_name}".strip
-      end
-
-      # online applications always have a representative record, blank when there is none - see CHANGELOG.md
-      def represented?
-        representative_full_name.present?
       end
 
       def savings_passed?

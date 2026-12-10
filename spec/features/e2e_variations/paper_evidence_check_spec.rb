@@ -41,9 +41,8 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
         complete_hmrc_check
 
         expect(page).to have_text('The applicant must pay £140 towards the fee')
-        pending 'no applicant version of this letter yet'
         expect_applicant_letter(applicant_name,
-                                says: nil,
+                                says: "You're eligible to get some money taken off the full fee",
                                 does_not_say: 'The applicant is eligible to get some money taken off')
       end
 
@@ -125,9 +124,8 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
         accept_paper_evidence(income: 1700)
 
         expect(page).to have_text('The applicant must pay £140 towards the fee')
-        pending 'no applicant version of this letter yet'
         expect_applicant_letter(applicant_name,
-                                says: nil,
+                                says: "You're eligible to get some money taken off the full fee",
                                 does_not_say: 'The applicant is eligible to get some money taken off')
       end
 
@@ -170,7 +168,8 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
 
         expect(page).to have_text('Not eligible for help with fees')
         expect_applicant_letter(applicant_name,
-                                says: "There's a problem with the documents you sent")
+                                says: 'You have to pay the fee of',
+                                does_not_say: 'The applicant has to pay the fee of')
       end
 
       scenario 'signed by a representative: representative evidence problem letter' do
@@ -179,7 +178,8 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
 
         expect(page).to have_text('Not eligible for help with fees')
         expect_representative_letter(applicant_name,
-                                     says: "There's a problem with the documents you sent")
+                                     says: 'The applicant has to pay the fee of',
+                                     does_not_say: 'You have to pay the fee of')
       end
     end
 
@@ -191,7 +191,8 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
 
           expect(page).to have_text('Processing complete')
           expect_applicant_letter(applicant_name,
-                                  says: 'We wrote to you about your Help with Fees application',
+                                  says: "we're unable to process your application. You have to pay the full fee.",
+                                  does_not_say: 'The applicant will have to pay the full fee.',
                                   letter: :return)
         end
 
@@ -201,7 +202,8 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
 
           expect(page).to have_text('Processing complete')
           expect_representative_letter(applicant_name,
-                                       says: 'We wrote to you about your Help with Fees application',
+                                       says: 'The applicant will have to pay the full fee.',
+                                       does_not_say: 'You have to pay the full fee.',
                                        letter: :return)
         end
       end
@@ -212,9 +214,8 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
           return_application_waiting_for_evidence(:not_arrived_or_late)
 
           expect(page).to have_text('Processing complete')
-          pending 'no applicant version of this letter yet'
           expect_applicant_letter(applicant_name,
-                                  says: 'no refund will be issued',
+                                  says: "we're unable to process your application and no refund will be issued",
                                   does_not_say: 'We wrote to you about the applicant’s Help with Fees application',
                                   letter: :return)
         end

@@ -39,7 +39,7 @@
       p: strong = link_to 'See the guides', guide_path, target: 'blank'
 
       .confirmation-letter
-        = t('new_letters.evidence.evidence_incorrect_html',
+        = t(@confirm.represented? ? 'new_letters.evidence.evidence_incorrect_html' : 'new_letters.evidence.evidence_incorrect_non_rep_html',
                 reference: @application.reference,
                 full_name: @application.applicant.full_name,
                 legal_rep: @confirm.representative_full_name,
@@ -54,7 +54,7 @@
       p.govuk-body Store the application form in a secure location.
 
       p: strong = link_to 'See the guides', guide_path, target: 'blank'
-      - if @confirm.representative.present?
+      - if @confirm.represented?
         .confirmation-letter
           = t('new_letters.reject.dwp_reject_no_benefits_refund_representation_html',
                   greeting: greeting_condition(@confirm, @application),
@@ -84,7 +84,7 @@
 
       - if show_ucd_changes?(@application.detail.calculation_scheme)
         .confirmation-letter
-          = t('new_letters.part-payment.send_part_payment_html',
+          = t(@confirm.represented? ? 'new_letters.part-payment.send_part_payment_html' : 'new_letters.part-payment.send_part_payment_non_rep_html',
                   reference: @application.reference,
                   full_name: @application.applicant.full_name,
                   legal_rep: @confirm.representative_full_name,
@@ -130,7 +130,7 @@
         p: strong = link_to 'See the guides', guide_path, target: 'blank'
 
         .confirmation-letter
-          = t('new_letters.reject.reject_over_savings_html',
+          = t(@confirm.represented? ? 'new_letters.reject.reject_over_savings_html' : 'new_letters.reject.reject_over_savings_non_rep_html',
               reference: @application.reference,
               full_name: @application.applicant.full_name,
               legal_rep: @confirm.representative_full_name,
@@ -166,7 +166,7 @@
         p.govuk-body Store the application form in a secure location.
 
         p: strong = link_to 'See the guides', guide_path, target: 'blank'
-        -if @confirm.representative.present?
+        -if @confirm.represented?
           .confirmation-letter
             = t('new_letters.reject.dwp_reject_no_benefits_representation_html',
                     reference: @application.reference,
