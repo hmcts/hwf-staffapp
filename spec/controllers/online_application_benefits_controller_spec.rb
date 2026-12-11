@@ -77,10 +77,26 @@ RSpec.describe OnlineApplicationBenefitsController do
       end
 
       context 'and the stored benefit check has an error' do
-        let(:benefit_check) { instance_double(BenefitCheck, dwp_result: nil) }
+        let(:benefit_check) { instance_double(BenefitCheck, dwp_result: nil, dwp_outage_failure?: true) }
 
         it 'shows the failed check banner' do
           expect(response.body).to include('DWP evidence check has failed')
+        end
+
+        it 'shows the system error line and the before proceeding hint for an outage' do
+          expect(response.body).to include('This could be due to a system error')
+          expect(response.body).to include('BEFORE PROCEEDING FURTHER')
+        end
+      end
+
+      context 'and the stored benefit check failed without DWP being down' do
+        let(:benefit_check) { instance_double(BenefitCheck, dwp_result: 'No', dwp_outage_failure?: false) }
+
+        it 'titles the box with the WARNING, keeping the before proceeding hint' do
+          expect(response.body).not_to include('DWP evidence check has failed')
+          expect(response.body).to include('<strong>WARNING</strong>: The application has failed the DWP evidence check.')
+          expect(response.body).not_to include('This could be due to a system error')
+          expect(response.body).to include('BEFORE PROCEEDING FURTHER')
         end
       end
     end

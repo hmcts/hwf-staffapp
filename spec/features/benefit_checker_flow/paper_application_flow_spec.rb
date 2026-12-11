@@ -14,10 +14,14 @@ RSpec.feature 'Benefit checker flow - paper application' do
   let!(:office) { create(:office, jurisdictions: jurisdictions) }
   let!(:user) { create(:user, jurisdiction_id: jurisdictions.first.id, office: office) }
 
-  # hwf-dwp-api gem mock citizens error_code_2001_price and error_code_2000_quinn
+  # hwf-dwp-api gem mock citizens error_code_2001_price, error_code_1007_morton and error_code_2000_quinn
   let(:price) do
     { first_name: 'Dominic', last_name: 'Price', postcode: 'HR1 2PJ', ni_number: 'JC127808D',
       day_date_of_birth: 2, month_date_of_birth: 11, year_date_of_birth: 1993 }
+  end
+  let(:morton) do
+    { first_name: 'Leah', last_name: 'Morton', postcode: 'CV1 5RW', ni_number: 'JC127807C',
+      day_date_of_birth: 21, month_date_of_birth: 7, year_date_of_birth: 1977 }
   end
   let(:quinn) do
     { first_name: 'Martha', last_name: 'Quinn', postcode: 'BS1 4ST', ni_number: 'JC127805A',
@@ -52,6 +56,7 @@ RSpec.feature 'Benefit checker flow - paper application' do
   scenario 'DWP says No, no paper evidence' do
     drive_to_benefits_question(ni_number: Settings.dwp_mock.ni_number_no.first)
     answer_on_benefits_yes
+    then_evidence_page_explains_dwp_failure(outage: false)
     answer_paper_evidence(provided: false)
     then_summary_page_is_displayed
   end
@@ -68,6 +73,7 @@ RSpec.feature 'Benefit checker flow - paper application' do
   scenario 'DWP rejects the applicant data (InvalidRequest), no paper evidence' do
     drive_to_benefits_question(ni_number: Settings.dwp_mock.surname_dwp_error.first)
     answer_on_benefits_yes
+    then_evidence_page_explains_dwp_failure(outage: false)
     answer_paper_evidence(provided: false)
     then_summary_page_is_displayed
   end
@@ -78,6 +84,18 @@ RSpec.feature 'Benefit checker flow - paper application' do
     drive_gem_mock_citizen_to_benefits_question(price)
     answer_on_benefits_yes
     expect(BenefitCheck.last).to be_dwp_data_error
+    then_evidence_page_explains_dwp_failure(outage: false)
+    answer_paper_evidence(provided: false)
+    then_summary_page_is_displayed
+  end
+
+  # | any | Auto | yes | DWP data error (2001/1007) | yes | no | none | (fails, never pending)
+  scenario 'DWP data error (1007, gem mock citizen Morton), no paper evidence' do
+    use_dwp_gem_mock
+    drive_gem_mock_citizen_to_benefits_question(morton)
+    answer_on_benefits_yes
+    expect(BenefitCheck.last).to be_dwp_data_error
+    then_evidence_page_explains_dwp_failure(outage: false)
     answer_paper_evidence(provided: false)
     then_summary_page_is_displayed
   end
@@ -87,6 +105,7 @@ RSpec.feature 'Benefit checker flow - paper application' do
     use_dwp_gem_mock
     drive_gem_mock_citizen_to_benefits_question(quinn)
     answer_on_benefits_yes
+    then_evidence_page_explains_dwp_failure(outage: true)
     answer_paper_evidence(provided: false)
     then_user_is_sent_home_with_cannot_process_alert
     visit dwp_failed_applications_path
@@ -105,6 +124,7 @@ RSpec.feature 'Benefit checker flow - paper application' do
   scenario 'DWP outage error, no paper evidence' do
     drive_to_benefits_question(ni_number: Settings.dwp_mock.ni_number_dwp_error.first)
     answer_on_benefits_yes
+    then_evidence_page_explains_dwp_failure(outage: true)
     answer_paper_evidence(provided: false)
     then_user_is_sent_home_with_cannot_process_alert
   end
@@ -333,6 +353,24 @@ RSpec.feature 'Benefit checker flow - paper application' do
   def answer_on_benefits_yes
     choose 'application_benefits_true'
     click_button 'Next'
+  end
+
+  # A failure that isn't a DWP outage says the application failed, not "system error" - see CHANGELOG.md
+  def then_evidence_page_explains_dwp_failure(outage:)
+    expect(page).to have_text('BEFORE PROCEEDING FURTHER')
+    outage ? then_evidence_page_blames_a_system_error : then_evidence_page_says_the_application_failed
+  end
+
+  def then_evidence_page_blames_a_system_error
+    expect(page).to have_text('DWP evidence check has failed')
+    expect(page).to have_text('This could be due to a system error')
+    expect(page).to have_no_text('WARNING: The application has failed the DWP evidence check.')
+  end
+
+  def then_evidence_page_says_the_application_failed
+    expect(page).to have_text('WARNING: The application has failed the DWP evidence check.')
+    expect(page).to have_no_text('DWP evidence check has failed')
+    expect(page).to have_no_text('This could be due to a system error')
   end
 
   def answer_paper_evidence(provided:)

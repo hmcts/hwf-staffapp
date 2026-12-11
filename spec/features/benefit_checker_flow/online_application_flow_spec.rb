@@ -51,6 +51,7 @@ RSpec.feature 'Benefit checker flow - online application' do
   # | any | Auto | yes | No | yes | no | none |
   scenario 'DWP says No, no paper evidence' do
     process_online_application(ni_number: Settings.dwp_mock.ni_number_no.first)
+    then_evidence_page_explains_dwp_failure(outage: false)
     answer_online_evidence(provided: false)
     then_summary_page_is_displayed
   end
@@ -58,6 +59,7 @@ RSpec.feature 'Benefit checker flow - online application' do
   # | any | Auto | yes | InvalidRequest | yes | no | none | (rst-8513: not an outage, never blocks)
   scenario 'DWP rejects the applicant data (InvalidRequest), no paper evidence' do
     process_online_application(ni_number: Settings.dwp_mock.surname_dwp_error.first)
+    then_evidence_page_explains_dwp_failure(outage: false)
     answer_online_evidence(provided: false)
     then_summary_page_is_displayed
   end
@@ -68,8 +70,30 @@ RSpec.feature 'Benefit checker flow - online application' do
     process_online_application(ni_number: 'JC127807C', first_name: 'Leah', last_name: 'Morton',
                                date_of_birth: Date.new(1977, 7, 21), postcode: 'CV1 5RW')
     expect(BenefitCheck.last).to be_dwp_data_error
+    then_evidence_page_explains_dwp_failure(outage: false)
     answer_online_evidence(provided: false)
     then_summary_page_is_displayed
+  end
+
+  # | any | Auto | yes | DWP data error (2001/1007) | yes | no | none | (fails, never pending)
+  scenario 'DWP data error (2001, gem mock citizen Price), no paper evidence' do
+    use_dwp_gem_mock
+    process_online_application(ni_number: 'JC127808D', first_name: 'Dominic', last_name: 'Price',
+                               date_of_birth: Date.new(1993, 11, 2), postcode: 'HR1 2PJ')
+    expect(BenefitCheck.last).to be_dwp_data_error
+    then_evidence_page_explains_dwp_failure(outage: false)
+    answer_online_evidence(provided: false)
+    then_summary_page_is_displayed
+  end
+
+  # | any | Auto | yes | DWP error 2000 after retries | yes | no | redirect to homepage, pending list |
+  scenario 'DWP error 2000 (gem mock citizen Quinn), no paper evidence' do
+    use_dwp_gem_mock
+    process_online_application(ni_number: 'JC127805A', first_name: 'Martha', last_name: 'Quinn',
+                               date_of_birth: Date.new(1984, 3, 12), postcode: 'BS1 4ST')
+    then_evidence_page_explains_dwp_failure(outage: true)
+    answer_online_evidence(provided: false)
+    then_user_is_sent_home_with_cannot_process_alert
   end
 
   # | any | Auto | yes | outage error | yes | yes | full |
@@ -82,6 +106,7 @@ RSpec.feature 'Benefit checker flow - online application' do
   # | any | Auto | yes | outage error | yes | no | redirect to homepage |
   scenario 'DWP outage error, no paper evidence' do
     process_online_application(ni_number: Settings.dwp_mock.ni_number_dwp_error.first)
+    then_evidence_page_explains_dwp_failure(outage: true)
     answer_online_evidence(provided: false)
     then_user_is_sent_home_with_cannot_process_alert
   end
@@ -156,6 +181,23 @@ RSpec.feature 'Benefit checker flow - online application' do
     fill_in 'online_application_month_date_received', with: date_received.month
     fill_in 'online_application_year_date_received', with: date_received.year
     fill_in 'online_application_form_name', with: 'E45'
+  end
+
+  # A failure that isn't a DWP outage says the application failed - see CHANGELOG.md.
+  # After an outage the monitor turns offline, so the page shows the disabled banner instead.
+  def then_evidence_page_explains_dwp_failure(outage:)
+    expect(page).to have_text('BEFORE PROCEEDING FURTHER')
+    if outage
+      expect(page).to have_no_text('WARNING: The application has failed the DWP evidence check.')
+    else
+      then_evidence_page_says_the_application_failed
+    end
+  end
+
+  def then_evidence_page_says_the_application_failed
+    expect(page).to have_no_text('DWP evidence check has failed')
+    expect(page).to have_text('WARNING: The application has failed the DWP evidence check.')
+    expect(page).to have_no_text('This could be due to a system error')
   end
 
   def answer_online_evidence(provided:)

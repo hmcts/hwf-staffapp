@@ -64,7 +64,7 @@ RSpec.feature 'When benefits checker result is valid but not standard response' 
   scenario 'let user to override benefits page' do
     drive_to_the_benefits_page_undetermined
     expect(page).to have_xpath('//h1', text: 'Evidence of benefits')
-    expect(page).to have_text('This could be due to a system error and/or the applicant not being found from the details provided')
+    expect(page).to have_text('WARNING: The application has failed the DWP evidence check.')
     choose 'benefit_override_evidence_false'
     click_button 'Next'
     expect(page).to have_xpath('//h1', text: 'Check details')
