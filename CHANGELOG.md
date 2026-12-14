@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-11 (rst-8953-fee-status-date-received)
+
+- A refund with a fee paid date but no date received shows the date received error instead of a 500 (Sentry HWF-STAFF-PROD-E1).
+
 ## 2026-12-09 (jenkins-infrastructure-2.16.0)
 
 - Jenkins Infrastructure library 2.13.6 → 2.17.0.
