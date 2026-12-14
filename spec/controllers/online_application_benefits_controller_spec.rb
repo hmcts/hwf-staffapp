@@ -35,6 +35,9 @@ RSpec.describe OnlineApplicationBenefitsController do
     let(:form) { Forms::OnlineApplication.new(online_application) }
     let(:banner_heading) { 'DWP evidence check is disabled' }
     let(:banner_message) { 'You will only be able to process this application if you have supporting evidence' }
+    let(:standard_hint) do
+      'BEFORE PROCEEDING FURTHER: you <u>must check</u> whether you have already received supporting evidence'
+    end
     let(:benefit_check) { instance_double(BenefitCheck, dwp_result: 'Yes') }
     let(:benefit_check_runner) { instance_double(BenefitCheckRunner, can_run?: true) }
 
@@ -55,8 +58,9 @@ RSpec.describe OnlineApplicationBenefitsController do
         expect(response.body).to include(banner_message)
       end
 
-      it 'still shows the before proceeding hint below the banner' do
-        expect(response.body).to include('BEFORE PROCEEDING FURTHER')
+      it 'still shows the standard before proceeding hint below the banner, with no option hints' do
+        expect(response.body).to include(standard_hint)
+        expect(response.body).not_to include('govuk-radios__hint')
       end
 
       context 'and the stored benefit check has an error' do
@@ -83,9 +87,14 @@ RSpec.describe OnlineApplicationBenefitsController do
           expect(response.body).to include('DWP evidence check has failed')
         end
 
-        it 'shows the system error line and the before proceeding hint for an outage' do
+        it 'shows the system error line and the standard before proceeding hint for an outage' do
           expect(response.body).to include('This could be due to a system error')
-          expect(response.body).to include('BEFORE PROCEEDING FURTHER')
+          expect(response.body).to include(standard_hint)
+        end
+
+        it 'keeps the long Yes label with no option hints' do
+          expect(response.body).to include('Yes, by selecting this option, the applicant will be issued with a <b>full remission.</b>')
+          expect(response.body).not_to include('govuk-radios__hint')
         end
       end
 
@@ -96,7 +105,14 @@ RSpec.describe OnlineApplicationBenefitsController do
           expect(response.body).not_to include('DWP evidence check has failed')
           expect(response.body).to include('<strong>WARNING</strong>: The application has failed the DWP evidence check.')
           expect(response.body).not_to include('This could be due to a system error')
-          expect(response.body).to include('BEFORE PROCEEDING FURTHER')
+          expect(response.body).to include('BEFORE PROCEEDING FURTHER, you <u>must check</u> whether you already have ' \
+                                           'supporting evidence from the applicant to confirm they are receiving a ' \
+                                           'passported benefit?')
+        end
+
+        it 'explains the outcome under each option' do
+          expect(response.body).to include('By selecting this option, the applicant will fail and no remission will be granted')
+          expect(response.body).to include('By selecting this option, the applicant will be issued with a full remission')
         end
       end
     end

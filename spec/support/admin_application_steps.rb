@@ -140,7 +140,7 @@ end
 def fill_benefit_evidence(benefits_options)
   expect(page).to have_text 'Has the applicant provided the correct supporting evidence of benefits received for the period they have declared on their application?'
   if benefits_options[:paper_provided]
-    choose 'Yes, by selecting this option, the applicant will be issued with a full remission'
+    choose 'benefit_override_evidence_true'
   else
     choose 'benefit_override_evidence_false'
   end

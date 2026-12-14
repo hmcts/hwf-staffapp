@@ -9,15 +9,19 @@
     .govuk-grid-column-two-thirds
       h1.govuk-heading-xl.util_mb-small Evidence of benefits
 
+      - dwp_failed = error_message_partial(@application) == 'dwp_failed'
       - if error_message_partial(@application)
         .page-error.util_mb-medium.govuk-error-summary__body
-          - if error_message_partial(@application) == 'dwp_failed'
+          - if dwp_failed
             h2.govuk-heading-s = t('benefit_override.errors.dwp_failed_html')
           - else
             h2.govuk-heading-s DWP evidence check has failed
             = render(error_message_partial(@application))
         legend class= 'govuk-fieldset__legend govuk-!-font-weight-bold'
-          = t('evidence_override_hint_html', scope: @form.i18n_scope)
+          - if dwp_failed
+            = t('dwp_failed_evidence_override_hint_html', scope: @form.i18n_scope)
+          - else
+            = t('evidence_override_hint_html', scope: @form.i18n_scope)
 
       .govuk-form-group.group-level
         fieldset.govuk-fieldset
@@ -26,12 +30,22 @@
             span.govuk-error-message
               = f.label :evidence, @form.errors[:evidence].join(', '), class: 'error'
           .govuk-radios.govuk-radios--small id='application_benefit_override_evidence'
-            .govuk-radios__item
-              = f.radio_button :evidence, 'false', { class: 'govuk-radios__input show-hide-section' }
-              = f.label t('evidence_false', scope: @form.i18n_scope), for: 'benefit_override_evidence_false', class: 'govuk-label govuk-radios__label'
-            .govuk-radios__item
-              = f.radio_button :evidence, 'true', { class: 'govuk-radios__input show-hide-section', data: { section: 'evidence', show: 'true' } }
-              = f.label :evidence, t('evidence_true_html', scope: @form.i18n_scope), for: 'benefit_override_evidence_true', class: 'govuk-label govuk-radios__label'
+            - if dwp_failed
+              .govuk-radios__item
+                = f.radio_button :evidence, 'false', { class: 'govuk-radios__input show-hide-section', aria: { describedby: 'benefit_override_evidence_false_hint' } }
+                = f.label t('evidence_false', scope: @form.i18n_scope), for: 'benefit_override_evidence_false', class: 'govuk-label govuk-radios__label'
+                .govuk-hint.govuk-radios__hint id='benefit_override_evidence_false_hint' = t('evidence_false_hint', scope: @form.i18n_scope)
+              .govuk-radios__item
+                = f.radio_button :evidence, 'true', { class: 'govuk-radios__input show-hide-section', data: { section: 'evidence', show: 'true' }, aria: { describedby: 'benefit_override_evidence_true_hint' } }
+                = f.label :evidence, t('evidence_true', scope: @form.i18n_scope), for: 'benefit_override_evidence_true', class: 'govuk-label govuk-radios__label'
+                .govuk-hint.govuk-radios__hint id='benefit_override_evidence_true_hint' = t('evidence_true_hint', scope: @form.i18n_scope)
+            - else
+              .govuk-radios__item
+                = f.radio_button :evidence, 'false', { class: 'govuk-radios__input show-hide-section' }
+                = f.label t('evidence_false', scope: @form.i18n_scope), for: 'benefit_override_evidence_false', class: 'govuk-label govuk-radios__label'
+              .govuk-radios__item
+                = f.radio_button :evidence, 'true', { class: 'govuk-radios__input show-hide-section', data: { section: 'evidence', show: 'true' } }
+                = f.label :evidence, t('evidence_true_html', scope: @form.i18n_scope), for: 'benefit_override_evidence_true', class: 'govuk-label govuk-radios__label'
           - if show_dwp_retry_button?(@application)
             = link_to 'Retry benefit check', application_benefit_check_retry_path(@application), method: :post, class: 'govuk-button govuk-button--secondary'
 

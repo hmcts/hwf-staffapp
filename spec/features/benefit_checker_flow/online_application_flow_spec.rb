@@ -189,6 +189,7 @@ RSpec.feature 'Benefit checker flow - online application' do
     expect(page).to have_text('BEFORE PROCEEDING FURTHER')
     if outage
       expect(page).to have_no_text('WARNING: The application has failed the DWP evidence check.')
+      then_evidence_page_keeps_the_standard_wording
     else
       then_evidence_page_says_the_application_failed
     end
@@ -198,6 +199,14 @@ RSpec.feature 'Benefit checker flow - online application' do
     expect(page).to have_no_text('DWP evidence check has failed')
     expect(page).to have_text('WARNING: The application has failed the DWP evidence check.')
     expect(page).to have_no_text('This could be due to a system error')
+    expect(page).to have_text("BEFORE PROCEEDING FURTHER, you must check whether you already have supporting evidence")
+    then_each_answer_explains_its_outcome
+  end
+
+  def then_evidence_page_keeps_the_standard_wording
+    expect(page).to have_text("BEFORE PROCEEDING FURTHER: you must check whether you have already received supporting evidence")
+    expect(page).to have_css("label", text: "Yes, by selecting this option, the applicant will be issued with a full remission")
+    expect(page).to have_no_css(".govuk-radios__hint")
   end
 
   def answer_online_evidence(provided:)
@@ -227,6 +236,11 @@ RSpec.feature 'Benefit checker flow - online application' do
   def then_user_is_sent_home_with_cannot_process_alert
     expect(page).to have_xpath('//h1', text: 'Find an application')
     expect(page).to have_text('Processing benefit applications without paper evidence is not working at the moment')
+  end
+
+  def then_each_answer_explains_its_outcome
+    expect(page).to have_css(".govuk-radios__hint", text: "By selecting this option, the applicant will fail and no remission will be granted")
+    expect(page).to have_css(".govuk-radios__hint", text: "By selecting this option, the applicant will be issued with a full remission")
   end
 end
 # rubocop:enable RSpec/NoExpectationExample

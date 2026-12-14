@@ -8,7 +8,7 @@ class BenefitCheckerPage < BasePage
     element :dwp_down_warning, '.dwp-down'
     element :paper_evidence_warning, '.page-error', text: 'WARNING: The application has failed the DWP evidence check.'
     element :no, 'label', text: 'No'
-    element :yes, 'label', text: 'Yes, by selecting this option, the applicant will be issued with a full remission'
+    element :yes, 'label[for="benefit_override_evidence_true"], label[for="online_application_benefits_override_true"]'
     element :next, 'input[value="Next"]'
   end
 
