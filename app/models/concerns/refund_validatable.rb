@@ -10,14 +10,15 @@ module RefundValidatable
       date_received.is_a?(Time)) && discretion_applied.nil?
   end
 
+  # No date received means no refund limit to compare with - see CHANGELOG.md
   def validate_discretion?
-    return false if date_fee_paid.blank?
+    return false if date_fee_paid.blank? || max_refund_date.nil?
     refund && date_fee_paid < max_refund_date
   end
 
   # for pre UCD check in detail form
   def check_discretion
-    return if discretion_applied.nil?
+    return if discretion_applied.nil? || max_refund_date.nil?
     if refund && date_fee_paid > max_refund_date
       reset_discretion_values
     end

@@ -35,6 +35,10 @@ When('I fill in date received') do
   fee_status_page.fill_in_date_received
 end
 
+When('I fill in date received as {string} {string} {string}') do |day, month, year|
+  fee_status_page.fill_in_date_received_with(day, month, year)
+end
+
 When('I will in refund with range outside of the scope') do
   fee_status_page.content.find_by_id('application_refund_true', visible: :all).click
   fee_status_page.fill_in_date_payed(8.months)

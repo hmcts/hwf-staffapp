@@ -280,6 +280,18 @@ RSpec.describe Forms::Application::Detail do
 
       it { is_expected.to be_valid }
 
+      # HWF-STAFF-PROD-E1: the discretion check compared date_fee_paid with nil
+      context 'without a date received and discretion already chosen' do
+        let(:date_received) { nil }
+
+        before { refund.discretion_applied = true }
+
+        it 'shows the date received error instead of raising' do
+          expect { refund.valid? }.not_to raise_error
+          expect(refund.errors[:date_received]).to be_present
+        end
+      end
+
       describe 'when refund unchecked' do
         let(:date_fee_paid) { nil }
         let(:refund_status) { false }
