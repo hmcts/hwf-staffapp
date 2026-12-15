@@ -23,6 +23,12 @@ class FeeStatusPage < BasePage
     fill_in('Year', with: date_received.year)
   end
 
+  def fill_in_date_received_with(day, month, year)
+    fill_in('application_day_date_received', with: day)
+    fill_in('application_month_date_received', with: month)
+    fill_in('application_year_date_received', with: year)
+  end
+
   def fill_in_date_payed(months_ago)
     date_paid = Time.zone.today - months_ago
 

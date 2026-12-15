@@ -8,6 +8,14 @@ with entries grouped by branch and date rather than release version.
 ## 2026-12-15 (gem-updates-v81)
 
 - Security and routine gem/npm updates, including transitive npm fixes that `yarn npm audit` misses; trix, crass and debug security fixes and approved fresh releases (puma, rexml, webmock, prism) applied under 7 days old, faraday 2.16 held (options no longer Structs), httparty 0.25 (security fixes) still held by the hwf_hmrc_api/hwf-dwp-api pins; the flaky "Edit banner" JS spec signs in through the form (a queued `login_as` could be used up by another request) and Warden test logins are reset after each spec.
+## 2026-12-11 (rst-8953-fee-status-date-received)
+
+- A refund with a fee paid date but no date received shows the date received error instead of a 500 (Sentry HWF-STAFF-PROD-E1).
+
+## 2026-12-09 (jenkins-infrastructure-2.16.0)
+
+- Jenkins Infrastructure library 2.13.6 → 2.17.0.
+
 ## 2026-12-08 (rst-8817-dwp-throttling)
 
 - DWP status emails are throttled the same way as the HMRC ones (rst-8807), with their own schedule, and a "back online" email is sent on recovery.
