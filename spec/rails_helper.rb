@@ -125,5 +125,7 @@ RSpec.configure do |config|
 
   config.after(:each) do
     DatabaseCleaner.clean
+    # drop login_as callbacks a spec queued but never used, so they can't log in a later spec
+    Warden.test_reset!
   end
 end
