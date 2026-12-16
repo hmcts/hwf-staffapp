@@ -8,6 +8,9 @@ with entries grouped by branch and date rather than release version.
 ## 2026-12-15 (gem-updates-v81)
 
 - Security and routine gem/npm updates, including transitive npm fixes that `yarn npm audit` misses; trix, crass and debug security fixes and approved fresh releases (puma, rexml, webmock, prism) applied under 7 days old, faraday 2.16 held (options no longer Structs), httparty 0.25 (security fixes) still held by the hwf_hmrc_api/hwf-dwp-api pins; the flaky "Edit banner" JS spec signs in through the form (a queued `login_as` could be used up by another request) and Warden test logins are reset after each spec.
+## 2026-12-11 (rst-8887-dwp-message)
+
+- Evidence of benefits page title reads "WARNING: The application has failed the DWP evidence check." (no system error line) for failures the DWP monitor doesn't count as an outage (2001/1007, InvalidRequest, field validation errors, No, Undetermined); with that box the before proceeding hint asks about a passported benefit and Yes/No each carry an outcome hint.
 ## 2026-12-11 (rst-8953-fee-status-date-received)
 
 - A refund with a fee paid date but no date received shows the date received error instead of a 500 (Sentry HWF-STAFF-PROD-E1).

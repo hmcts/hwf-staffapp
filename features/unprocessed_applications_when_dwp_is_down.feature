@@ -6,6 +6,7 @@ Feature: Unprocessed applications when DWP is down
     When I add a jurisdiction
     And I click next
     Then I should be asked about paper evidence
+    And I should see the before proceeding hint
     And the applicant has not provided Evidence of benefits
     Then I should be redirected to home page
     And I should see a message that the DWP Checker is not available
@@ -16,10 +17,22 @@ Feature: Unprocessed applications when DWP is down
     When I add a jurisdiction
     And I click next
     Then I should be asked about paper evidence
+    And I should see that the application has failed the DWP evidence check
     And the applicant has not provided Evidence of benefits
     And I am on the summary page
     When I complete processing
     Then I should see that the application fails on benefits
+
+  @proof
+  Scenario: Processing an online application when DWP returns error 2001 (a DWP data problem, not an outage)
+    Given I am a staff member and I process an online benefit application
+    And the applicant is the DWP gem mock citizen Price with error code 2001
+    When I add a jurisdiction
+    And I click next
+    Then I should be asked about paper evidence
+    And I should see that the application has failed the DWP evidence check
+    And the applicant has not provided Evidence of benefits
+    And I am on the summary page
 
   Scenario: Complete processing of an application on the pending list after DWP checker is online by selecting 'Ready to process'
     Given There is an application pending

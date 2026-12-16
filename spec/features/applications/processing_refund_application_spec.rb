@@ -259,7 +259,7 @@ RSpec.feature 'Processing refund application with valid date received date' do
             expect(page).to have_no_text('This could be due to a system error and/or the applicant not being found from the details provided.')
 
             expect(page).to have_text('Has the applicant provided the correct supporting evidence of benefits received for the period they have declared on their application?')
-            choose('Yes, by selecting this option, the applicant will be issued with a full remission')
+            choose('benefit_override_evidence_true')
             click_button 'Next'
 
             expect(page).to have_text "Check details"
