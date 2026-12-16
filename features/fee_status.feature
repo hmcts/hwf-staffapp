@@ -19,6 +19,17 @@ Feature: Fee status page
       When I fill in discretion
       Then I should be on personal page
 
+    Scenario Outline: Refund with a missing or invalid date received
+      When I fill in date received as "<day>" "<month>" "<year>"
+      And I will in refund within range
+      Then I should see that I must fill in date received
+
+      Examples:
+        | day | month | year |
+        |     |       |      |
+        | 1   | 11    |      |
+        | 31  | 02    | 2026 |
+
     Scenario: Updated application detail page
       When I fill in date received
       And I will in refund within range
