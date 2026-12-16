@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-11 (rst-8887-dwp-message)
+
+- Evidence of benefits page title reads "WARNING: The application has failed the DWP evidence check." (no system error line) for failures the DWP monitor doesn't count as an outage (2001/1007, InvalidRequest, field validation errors, No, Undetermined); with that box the before proceeding hint asks about a passported benefit and Yes/No each carry an outcome hint.
 ## 2026-12-11 (rst-8953-fee-status-date-received)
 
 - A refund with a fee paid date but no date received shows the date received error instead of a 500 (Sentry HWF-STAFF-PROD-E1).

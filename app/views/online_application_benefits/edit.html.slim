@@ -7,6 +7,7 @@
     .govuk-grid-column-two-thirds
       h1.govuk-heading-xl.util_mb-small Evidence of benefits
 
+      - dwp_failed = dwp_checker_state != 'offline' && error_message_partial(@online_application) == 'dwp_failed'
       - if dwp_checker_state == 'offline'
         .page-error.util_mb-medium.govuk-error-summary__body
           h4.govuk-heading-s DWP evidence check is disabled
@@ -16,12 +17,18 @@
 
       - elsif error_message_partial(@online_application)
         .page-error.util_mb-medium.govuk-error-summary__body
-          h4.govuk-heading-s DWP evidence check has failed
-          = render('benefit_overrides/'+ error_message_partial(@online_application))
+          - if dwp_failed
+            h4.govuk-heading-s = t('benefit_override.errors.dwp_failed_html')
+          - else
+            h4.govuk-heading-s DWP evidence check has failed
+            = render('benefit_overrides/'+ error_message_partial(@online_application))
           - if show_dwp_retry_button?(@online_application)
             = link_to 'Retry benefit check', benefit_check_retry_online_application_path(@online_application), method: :post, class: 'govuk-button govuk-button--secondary'
         legend class= 'govuk-fieldset__legend govuk-!-font-weight-bold'
-          = t('evidence_override_hint_html', scope: 'activemodel.attributes.forms/benefits_evidence')
+          - if dwp_failed
+            = t('dwp_failed_evidence_override_hint_html', scope: 'activemodel.attributes.forms/benefits_evidence')
+          - else
+            = t('evidence_override_hint_html', scope: 'activemodel.attributes.forms/benefits_evidence')
 
       .govuk-form-group.group-level
         fieldset.govuk-fieldset
@@ -30,12 +37,22 @@
             span.govuk-error-message
               = f.label :benefits_override, @form.errors[:benefits_override].join(', '), class: 'error'
           .govuk-radios.govuk-radios--small
-            .govuk-radios__item
-              = f.radio_button :benefits_override, 'false', { class: 'govuk-radios__input' }
-              = f.label :benefits_override_false, t('benefits_override_false', scope: @form.i18n_scope), for: 'online_application_benefits_override_false', class: 'govuk-label govuk-radios__label'
-            .govuk-radios__item
-              = f.radio_button :benefits_override, 'true', { class: 'govuk-radios__input' }
-              = f.label :benefits_override_true, t('benefits_override_true_html', scope: @form.i18n_scope), for: 'online_application_benefits_override_true', class: 'govuk-label govuk-radios__label'
+            - if dwp_failed
+              .govuk-radios__item
+                = f.radio_button :benefits_override, 'false', { class: 'govuk-radios__input', aria: { describedby: 'online_application_benefits_override_false_hint' } }
+                = f.label :benefits_override_false, t('benefits_override_false', scope: @form.i18n_scope), for: 'online_application_benefits_override_false', class: 'govuk-label govuk-radios__label'
+                .govuk-hint.govuk-radios__hint id='online_application_benefits_override_false_hint' = t('benefits_override_false_hint', scope: @form.i18n_scope)
+              .govuk-radios__item
+                = f.radio_button :benefits_override, 'true', { class: 'govuk-radios__input', aria: { describedby: 'online_application_benefits_override_true_hint' } }
+                = f.label :benefits_override_true, t('benefits_override_true', scope: @form.i18n_scope), for: 'online_application_benefits_override_true', class: 'govuk-label govuk-radios__label'
+                .govuk-hint.govuk-radios__hint id='online_application_benefits_override_true_hint' = t('benefits_override_true_hint', scope: @form.i18n_scope)
+            - else
+              .govuk-radios__item
+                = f.radio_button :benefits_override, 'false', { class: 'govuk-radios__input' }
+                = f.label :benefits_override_false, t('benefits_override_false', scope: @form.i18n_scope), for: 'online_application_benefits_override_false', class: 'govuk-label govuk-radios__label'
+              .govuk-radios__item
+                = f.radio_button :benefits_override, 'true', { class: 'govuk-radios__input' }
+                = f.label :benefits_override_true, t('benefits_override_true_html', scope: @form.i18n_scope), for: 'online_application_benefits_override_true', class: 'govuk-label govuk-radios__label'
 
       = f.submit 'Next', class: 'govuk-button'
 

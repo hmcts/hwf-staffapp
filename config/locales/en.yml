@@ -220,6 +220,7 @@ en-GB:
       no_record: "This could be due to a system error and/or the applicant not being found from the details provided."
       out_of_time: "Fees paid more than 3 months ago can’t be checked with the DWP. The applicant must provide paper evidence to show they were receiving eligible benefits on the date they paid."
       rate_limit_error: "The benefits checker is temporarily busy. Please wait a minute and try again."
+      dwp_failed_html: "<strong>WARNING</strong>: The application has failed the DWP evidence check."
   shared:
     forms:
       approve:
@@ -877,7 +878,11 @@ en-GB:
       forms/benefits_evidence:
         evidence: 'Has the applicant provided the correct supporting evidence of benefits received for the period they have declared on their application?'
         evidence_override_hint_html: "BEFORE PROCEEDING FURTHER: you <u>must check</u> whether you have already received supporting evidence from the applicant to confirm they are receiving a qualifying benefit."
+        dwp_failed_evidence_override_hint_html: "BEFORE PROCEEDING FURTHER, you <u>must check</u> whether you already have supporting evidence from the applicant to confirm they are receiving a passported benefit?"
         evidence_false: 'No'
+        evidence_false_hint: "By selecting this option, the applicant will fail and no remission will be granted"
+        evidence_true: "Yes"
+        evidence_true_hint: "By selecting this option, the applicant will be issued with a full remission"
         evidence_true_html: Yes, by selecting this option, the applicant will be issued with a <strong>full remission</strong>
         correct: 'Is the evidence for the correct applicant and dated within 3 months of the fee being paid?'
         correct_false: 'No'
@@ -907,6 +912,9 @@ en-GB:
         month_date_fee_paid: Month
         year_date_fee_paid: Year
         benefits_override_false: 'No'
+        benefits_override_false_hint: "By selecting this option, the applicant will fail and no remission will be granted"
+        benefits_override_true: "Yes"
+        benefits_override_true_hint: "By selecting this option, the applicant will be issued with a full remission"
         benefits_override_true_html: "Yes, by selecting this option, the applicant will be issued with a <b>full remission.</b>"
         paper_evidence: Has the applicant provided the correct paper evidence of benefits received for the period they have declared in the application?
         discretion_applied_true: 'Yes'
