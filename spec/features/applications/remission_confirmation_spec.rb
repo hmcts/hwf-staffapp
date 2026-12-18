@@ -18,7 +18,6 @@ RSpec.feature 'Confirmation page for remission' do
 
   context 'as a signed in user' do
     before do
-      dwp_api_response 'Yes'
       login_as user
     end
 

@@ -9,7 +9,6 @@ RSpec.feature 'Application is evidence checked by the CCMCC frequency rule' do
   let(:user) { create(:user) }
 
   before do
-    dwp_api_response ''
     login_as user
   end
 

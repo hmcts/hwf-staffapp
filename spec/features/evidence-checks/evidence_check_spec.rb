@@ -12,7 +12,6 @@ RSpec.feature 'Evidence check' do
 
   before do
     login_as user
-    dwp_api_response ''
     create(:application_full_remission_ev, office: office)
     create_list(:application_part_remission, 9, office: office)
   end
