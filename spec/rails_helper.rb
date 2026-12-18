@@ -3,7 +3,6 @@ require "simplecov_json_formatter"
 
 # This file is copied to spec/ when you run 'rails generate rspec:install'
 ENV['RAILS_ENV'] ||= 'test'
-ENV['DWP_API_PROXY'] ||= 'http://localhost:9292'
 
 SimpleCov.formatter = SimpleCov::Formatter::JSONFormatter
 SimpleCov.start if ENV.fetch('ENABLE_COVERAGE', 'false').downcase == 'true'

@@ -9,7 +9,6 @@ RSpec.feature 'Skip evidence check for 15 and under' do
   let(:user) { create(:user) }
 
   before do
-    dwp_api_response ''
     login_as user
     create(:application_full_remission_ev, office: user.office)
     create_list(:application_part_remission, 9, office: user.office)

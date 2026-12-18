@@ -13,7 +13,7 @@ module BenefitCheckers
       attempt < MAX_DWP_ATTEMPTS && RETRY_DWP_ERROR_CODES.include?(BenefitCheck.dwp_error_code(error.message))
     end
 
-    # Maps HwfDwpApiError error_type to the exceptions process_proxy_api_call expects
+    # Maps HwfDwpApiError error_type to the exceptions process_api_call expects
     def raise_mapped_error(error)
       case error.error_type
       when :connection_error then raise Errno::ECONNREFUSED, error.message

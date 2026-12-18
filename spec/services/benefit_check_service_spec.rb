@@ -140,6 +140,12 @@ describe BenefitCheckService do
       described_class.new(check)
       expect(check.reload.checker).to eq('dwp')
     end
+
+    it 'still uses the DwpApiClient when DWP_API_ENABLED is off' do
+      allow(Settings).to receive(:dwp_api_enabled).and_return(false)
+      described_class.new(check)
+      expect(check.reload.checker).to eq('dwp')
+    end
   end
 
   context 'called with invalid params' do
