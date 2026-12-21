@@ -31,11 +31,11 @@ RSpec.describe PaperEvidenceHelper do
 
       context 'when dwp_result is not Yes but' do
         before { allow(application).to receive(:last_benefit_check).and_return last_benefit_check }
-        let(:last_benefit_check) { instance_double(BenefitCheck, dwp_result: dwp_result) }
+        let(:last_benefit_check) { build_stubbed(:benefit_check, dwp_result: dwp_result) }
 
         context 'No' do
           let(:dwp_result) { 'No' }
-          it { expect(template).to eql('no_record') }
+          it { expect(template).to eql('dwp_failed') }
         end
 
         context 'Bad Request' do
@@ -45,7 +45,7 @@ RSpec.describe PaperEvidenceHelper do
 
         context 'Undetermined' do
           let(:dwp_result) { 'undetermined' }
-          it { expect(template).to eql('no_record') }
+          it { expect(template).to eql('dwp_failed') }
         end
 
         context 'Deceased' do
@@ -101,7 +101,7 @@ RSpec.describe PaperEvidenceHelper do
     context 'when benefit_check_date is valid' do
       let(:benefit_check) { true }
       let(:outcome) { 'undetermined' }
-      let(:last_benefit_check) { instance_double(BenefitCheck, dwp_result: outcome) }
+      let(:last_benefit_check) { build_stubbed(:benefit_check, dwp_result: outcome) }
 
       context 'missing_details template' do
         it "when nil" do
@@ -112,7 +112,7 @@ RSpec.describe PaperEvidenceHelper do
         it "when undetermined" do
           allow(application).to receive(:last_benefit_check).and_return last_benefit_check
           allow(helper).to receive(:last_benefit_check_result).and_return 'undetermined'
-          expect(template).to eql('no_record')
+          expect(template).to eql('dwp_failed')
         end
       end
 
@@ -134,10 +134,57 @@ RSpec.describe PaperEvidenceHelper do
         it "when No dwp_result" do
           allow(application).to receive(:last_benefit_check).and_return last_benefit_check
           allow(helper).to receive(:last_benefit_check_result).and_return 'no'
-          expect(template).to eql('no_record')
+          expect(template).to eql('dwp_failed')
         end
       end
 
+    end
+  end
+
+  describe '#error_message_partial for a failed DWP check' do
+    before { allow(application).to receive(:last_benefit_check).and_return(last_benefit_check) }
+
+    def check(dwp_result, error_message = nil)
+      build_stubbed(:benefit_check, dwp_result: dwp_result, error_message: error_message)
+    end
+
+    context 'when DWP did not count the failure as an outage' do
+      {
+        'error code 2001' => ['Unspecified error', '{"errors":[{"code":"2001"}]}'],
+        'error code 1007' => ['Unspecified error', '{"errors":[{"code":"1007"}]}'],
+        'InvalidRequest' => ['InvalidRequest', 'Invalid request'],
+        'a BadRequest naming an invalid field' => ['BadRequest', 'nino is invalid'],
+        'No' => ['No', nil],
+        'Undetermined' => ['Undetermined', nil]
+      }.each do |name, (dwp_result, error_message)|
+        context "with #{name}" do
+          let(:last_benefit_check) { check(dwp_result, error_message) }
+
+          it { expect(template).to eql('dwp_failed') }
+        end
+      end
+    end
+
+    context 'when the failure is a DWP outage' do
+      {
+        'error code 2000' => ['Unspecified error', '{"errors":[{"code":"2000"}]}', 'technical_error'],
+        'Server unavailable' => ['Server unavailable', 'The benefits checker is not available at the moment',
+                                 'technical_error'],
+        'Technical fault' => ['Technical fault', 'Timeout', 'technical_error'],
+        'Rate limited' => ['Rate limited', 'Too many requests', 'rate_limit_error']
+      }.each do |name, (dwp_result, error_message, partial)|
+        context "with #{name}" do
+          let(:last_benefit_check) { check(dwp_result, error_message) }
+
+          it { expect(template).to eql(partial) }
+        end
+      end
+    end
+
+    context 'when DWP says Yes' do
+      let(:last_benefit_check) { check('Yes') }
+
+      it { expect(template).to be_nil }
     end
   end
 

@@ -11,7 +11,14 @@ RSpec.feature 'Admin can manage message info' do
   let(:manager) { create(:manager, office: office) }
 
   context 'admin' do
-    before { login_as admin }
+    # Sign in through the form: login_as can be used up by another request to the JS server - see CHANGELOG.md
+    before do
+      visit new_user_session_path
+      fill_in 'user_email', with: admin.email
+      fill_in 'user_password', with: admin.password
+      click_button 'Sign in'
+      expect(page).to have_link('Edit banner')
+    end
 
     scenario 'can edit and view the message', :js do
       visit '/'

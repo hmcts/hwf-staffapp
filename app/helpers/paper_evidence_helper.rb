@@ -38,7 +38,20 @@ module PaperEvidenceHelper
     application.detail.discretion_applied
   end
 
+  # A failure the DWP monitor doesn't count as an outage says the application failed - see CHANGELOG.md
   def last_benefit_check_result_partial(application)
+    partial = dwp_result_partial(application)
+    return 'dwp_failed' if ['no_record', 'technical_error'].include?(partial) && failed_without_outage?(application)
+
+    partial
+  end
+
+  def failed_without_outage?(application)
+    last_benefit_check = application.last_benefit_check
+    last_benefit_check.present? && !last_benefit_check.dwp_outage_failure?
+  end
+
+  def dwp_result_partial(application)
     case last_benefit_check_result(application)
     when "no", "undetermined", "deceased", "deleted", "superseded"
       'no_record'

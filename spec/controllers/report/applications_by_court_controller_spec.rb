@@ -15,7 +15,7 @@ RSpec.describe Report::ApplicationsByCourtController do
       entity_code: entity_code }
   }
   let(:entity_code) { office.id }
-  let(:office) { create(:office, entity_code: 'GE401', id: 164) }
+  let(:office) { create(:office, entity_code: 'GE401') }
   let(:hmrc_office) { create(:office, entity_code: Settings.evidence_check.hmrc.office_entity_code) }
 
   context 'as an admin' do

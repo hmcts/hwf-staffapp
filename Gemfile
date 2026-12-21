@@ -23,7 +23,7 @@ gem 'rails-i18n'
 
 # Azure key vault secrets to ENV variables
 gem 'azure_env_secrets', github: 'hmcts/azure_env_secrets', tag: 'v1.0.1'
-gem 'azure-blob', '~> 0.9.0'
+gem 'azure-blob', '~> 0.10.0'
 gem 'hwf_hmrc_api', github: 'hmcts/hwf_hmrc_api', tag: 'v0.4.0'
 
 # DWP API

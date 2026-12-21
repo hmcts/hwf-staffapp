@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-15 (gem-updates-v81)
+
+- Security and routine gem/npm updates, including transitive npm fixes that `yarn npm audit` misses; trix, crass and debug security fixes and approved fresh releases (puma, rexml, webmock, prism) applied under 7 days old, faraday 2.16 held (options no longer Structs), httparty 0.25 (security fixes) still held by the hwf_hmrc_api/hwf-dwp-api pins; the flaky "Edit banner" JS spec signs in through the form (a queued `login_as` could be used up by another request) and Warden test logins are reset after each spec.
+## 2026-12-11 (rst-8887-dwp-message)
+
+- Evidence of benefits page title reads "WARNING: The application has failed the DWP evidence check." (no system error line) for failures the DWP monitor doesn't count as an outage (2001/1007, InvalidRequest, field validation errors, No, Undetermined); with that box the before proceeding hint asks about a passported benefit and Yes/No each carry an outcome hint.
+## 2026-12-11 (rst-8953-fee-status-date-received)
+
+- A refund with a fee paid date but no date received shows the date received error instead of a 500 (Sentry HWF-STAFF-PROD-E1).
+
 ## 2026-12-09 (rst-8885-letter-template-fix)
 
 - Every letter with an applicant version on the letter templates pages now shows it when there is no representative with a name (online applications always save a blank representative, and the letter used to depend on who signed), on the complete, evidence request, evidence, part payment and processed application pages, and part payment and part refund letters to a representative say "The applicant's" income instead of "Your", and the due date is bold in the applicant evidence not received letters too, and the not proceeding letter has a representative version and is on the new scheme templates page, and the evidence request letter uses the newer wording from that page when the DWP API is on; new `spec/features/e2e_variations` processes paper and online applications through the UI for every outcome, covering every row of the QA sheet (tagged `qa:`), with the letter problems QA reported kept pending until they are fixed.
