@@ -584,6 +584,13 @@ en-GB:
         <p>If you still want to apply for Help with Fees, you will have to fill in a new application.</p>
         <p>From,</p>
         <p>%{user_name}</p>
+      citizen_not_processing_representative_html: |
+        <p>Dear %{greeting}</p>
+        <p><strong>Reference: %{reference}</strong></p>
+        <p>As you have explained that the applicant no longer wishes to proceed with their application for Help with Fees, we are returning this to you with the associated papers.</p>
+        <p>If the applicant still wants to apply for Help with Fees, they will have to fill in a new application.</p>
+        <p>From,</p>
+        <p>%{user_name}</p>
       no_evidence_received_html: |
         <p>Dear %{full_name}</p>
         <p><strong>Reference: %{reference}</strong></p>

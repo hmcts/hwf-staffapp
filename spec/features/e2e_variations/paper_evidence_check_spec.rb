@@ -220,8 +220,6 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
                                   says: "we're unable to process your application. You have to pay the full fee.",
                                   does_not_say: 'The applicant will have to pay the full fee.',
                                   letter: :return)
-
-          pending 'QA asked for the date in bold, as in the representative letter'
           expect_due_date_in_bold
         end
 
@@ -248,8 +246,6 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
                                   says: "we're unable to process your application and no refund will be issued",
                                   does_not_say: 'We wrote to you about the applicant’s Help with Fees application',
                                   letter: :return)
-
-          pending 'QA asked for the date in bold, as in the representative letter'
           expect_due_date_in_bold
         end
 
@@ -282,9 +278,9 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
         return_application_waiting_for_evidence(:citizen_not_processing)
 
         expect(page).to have_text('Processing complete')
-        pending 'no representative version: this letter is always addressed to the applicant'
         expect_representative_letter(applicant_name,
-                                     says: 'you no longer wish to proceed with your application',
+                                     says: 'the applicant no longer wishes to proceed with their application',
+                                     does_not_say: 'you no longer wish to proceed',
                                      letter: :return)
       end
     end

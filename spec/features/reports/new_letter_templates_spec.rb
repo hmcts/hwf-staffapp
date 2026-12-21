@@ -64,6 +64,19 @@ RSpec.feature 'New scheme letter templates page' do
     expect(letter).to have_no_text('We have received your refund')
   end
 
+  scenario 'shows the applicant not proceeding letter' do
+    expect(page).to have_link('applicant not proceeding', href: '#evidence-check-applicant-not-proceeding')
+    letter = letter_after('evidence-check-applicant-not-proceeding')
+    expect(letter).to have_text('you no longer wish to proceed with your application')
+  end
+
+  scenario 'shows the representative not proceeding letter' do
+    expect(page).to have_link('applicant not proceeding-representation',
+                              href: '#evidence-check-applicant-not-proceeding-representation')
+    letter = letter_after('evidence-check-applicant-not-proceeding-representation')
+    expect(letter).to have_text('the applicant no longer wishes to proceed with their application')
+  end
+
   def letter_after(anchor)
     find(:xpath, "//h2[@id='#{anchor}']/following-sibling::div[contains(@class, 'confirmation-letter')][1]")
   end

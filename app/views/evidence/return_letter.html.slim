@@ -16,9 +16,10 @@
     p: strong = link_to 'See the guides', guide_path, target: 'blank', class: 'govuk-link'
 
   .evidence-confirmation-letter
-    =t('letters.evidence.citizen_not_processing_html',
+    =t(@application.represented? ? 'new_letters.evidence.citizen_not_processing_representative_html' : 'letters.evidence.citizen_not_processing_html',
        reference: @application_view.reference,
        full_name: @applicant.full_name,
+       greeting: greeting_condition2(@representative, @applicant),
        user_name: current_user.name)
 
 - elsif evidence_not_received(@evidence) && !@application.detail.refund?
