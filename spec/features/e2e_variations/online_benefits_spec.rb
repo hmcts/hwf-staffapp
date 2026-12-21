@@ -51,7 +51,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
 
   context 'none outcome (DWP says no, no paper evidence)' do
     context 'not a refund' do
-      scenario 'signed by the applicant: applicant no benefits letter' do
+      scenario 'signed by the applicant: applicant no benefits letter', qa: 'H9-1' do
         process_online_application(benefits: :dwp_no, signed_by: :applicant)
 
         expect(page).to have_text('Not eligible for help with fees')
@@ -60,7 +60,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
                                 does_not_say: 'Unfortunately, the applicant is not eligible for help with paying the fee.')
       end
 
-      scenario 'signed by a representative: representative no benefits letter' do
+      scenario 'signed by a representative: representative no benefits letter', qa: 'I9-1' do
         process_online_application(benefits: :dwp_no, signed_by: :representative)
 
         expect(page).to have_text('Not eligible for help with fees')
@@ -71,7 +71,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
     end
 
     context 'refund' do
-      scenario 'signed by the applicant: applicant no benefits refund letter' do
+      scenario 'signed by the applicant: applicant no benefits refund letter', qa: 'H9-2' do
         process_online_application(benefits: :dwp_no, refund: true, signed_by: :applicant)
 
         expect(page).to have_text('Not eligible for help with fees')
@@ -80,7 +80,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
                                 does_not_say: 'Unfortunately, the applicant is not eligible for a refund of the fee paid.')
       end
 
-      scenario 'signed by a representative: representative no benefits refund letter' do
+      scenario 'signed by a representative: representative no benefits refund letter', qa: 'I9-2' do
         process_online_application(benefits: :dwp_no, refund: true, signed_by: :representative)
 
         expect(page).to have_text('Not eligible for help with fees')
@@ -136,7 +136,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
 
   context 'none outcome (DWP says no), then benefit evidence not received on the processed application page' do
     context 'not a refund' do
-      scenario 'signed by the applicant: applicant benefit evidence letter' do
+      scenario 'signed by the applicant: applicant benefit evidence letter', qa: 'E5' do
         process_online_application(benefits: :dwp_no, signed_by: :applicant)
         record_benefit_evidence_not_received
 
@@ -146,7 +146,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
                                 does_not_say: "relating to your applicant's Help with Fees application")
       end
 
-      scenario 'signed by a representative: representative benefit evidence letter' do
+      scenario 'signed by a representative: representative benefit evidence letter', qa: 'E7' do
         process_online_application(benefits: :dwp_no, signed_by: :representative)
         record_benefit_evidence_not_received
 
@@ -158,7 +158,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
     end
 
     context 'refund' do
-      scenario 'signed by the applicant: applicant benefit evidence refund letter' do
+      scenario 'signed by the applicant: applicant benefit evidence refund letter', qa: 'E6' do
         process_online_application(benefits: :dwp_no, refund: true, signed_by: :applicant)
         record_benefit_evidence_not_received
 
@@ -168,7 +168,7 @@ RSpec.feature 'E2E variations: online application, benefits route' do
                                 does_not_say: "relating to your applicant's refund Help with Fees application")
       end
 
-      scenario 'signed by a representative: representative benefit evidence refund letter' do
+      scenario 'signed by a representative: representative benefit evidence refund letter', qa: 'E8' do
         process_online_application(benefits: :dwp_no, refund: true, signed_by: :representative)
         record_benefit_evidence_not_received
 

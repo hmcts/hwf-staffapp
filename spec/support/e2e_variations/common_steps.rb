@@ -9,7 +9,7 @@ module E2eVariations
   # What the application form says.
   #   signed_by: :applicant, :representative (legal representative) or :litigation_friend
   #   refund:    true when the fee was paid 10 days ago
-  #   discretion: nil, or :granted / :refused when the refunded fee was paid 4 months ago (paper only)
+  #   discretion: nil, or :granted / :refused when the refunded fee was paid 4 months ago
   #   benefits:  nil (not on benefits), :dwp_yes, :dwp_no or :dwp_fault (DWP check failed with a technical fault)
   #   paper_evidence_of_benefits: staff answer when DWP did not say yes
   #   income:    monthly income, when not on benefits

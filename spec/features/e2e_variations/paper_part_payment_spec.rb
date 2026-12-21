@@ -13,7 +13,7 @@ RSpec.feature 'E2E variations: paper application, part payment' do
   before { sign_in_staff }
 
   context 'part payment correct' do
-    scenario 'signed by the applicant: processing complete, no letter' do
+    scenario 'signed by the applicant: processing complete, no letter', qa: 'D1' do
       process_paper_application(income: 1700, signed_by: :applicant)
       accept_part_payment
 
@@ -22,7 +22,7 @@ RSpec.feature 'E2E variations: paper application, part payment' do
       expect_no_letter
     end
 
-    scenario 'signed by a representative: processing complete, no letter' do
+    scenario 'signed by a representative: processing complete, no letter', qa: 'D4' do
       process_paper_application(income: 1700, signed_by: :representative)
       accept_part_payment
 
@@ -33,17 +33,22 @@ RSpec.feature 'E2E variations: paper application, part payment' do
   end
 
   context 'part payment incorrect' do
-    scenario 'signed by the applicant: applicant part payment problem letter' do
+    scenario 'signed by the applicant: applicant part payment problem letter', qa: 'D2' do
       process_paper_application(income: 1700, signed_by: :applicant)
       reject_part_payment
 
       expect(page).to have_text('Processing complete')
+      expect_applicant_letter(applicant_name, says: 'However, we are unable to accept it', letter: :return)
+
+      pending 'the applicant gets the representative letter'
       expect_applicant_letter(applicant_name,
-                              says: 'We have received the part-payment towards the fee. However, we are unable to accept it',
+                              says: ['We have received your part-payment towards your fee.',
+                                     "we're unable to process your application and you will have to pay the full fee"],
+                              does_not_say: 'the applicant will have to pay the full fee',
                               letter: :return)
     end
 
-    scenario 'signed by a representative: representative part payment problem letter' do
+    scenario 'signed by a representative: representative part payment problem letter', qa: 'D5' do
       process_paper_application(income: 1700, signed_by: :representative)
       reject_part_payment
 
@@ -55,7 +60,7 @@ RSpec.feature 'E2E variations: paper application, part payment' do
   end
 
   context 'part payment not received, application returned' do
-    scenario 'signed by the applicant: applicant part payment not received letter' do
+    scenario 'signed by the applicant: applicant part payment not received letter', qa: 'D3' do
       process_paper_application(income: 1700, signed_by: :applicant)
       return_application_waiting_for_part_payment
 
@@ -66,7 +71,7 @@ RSpec.feature 'E2E variations: paper application, part payment' do
                               letter: :return)
     end
 
-    scenario 'signed by a representative: representative part payment not received letter' do
+    scenario 'signed by a representative: representative part payment not received letter', qa: 'D6' do
       process_paper_application(income: 1700, signed_by: :representative)
       return_application_waiting_for_part_payment
 

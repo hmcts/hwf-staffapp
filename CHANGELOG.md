@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-09 (rst-8885-letter-template-fix)
 
-- Every letter with an applicant version on the letter templates pages now shows it when there is no representative with a name (online applications always save a blank representative, and the letter used to depend on who signed), on the complete, evidence, part payment and processed application pages; new `spec/features/e2e_variations` processes paper and online applications through the UI for every outcome, with the not-proceeding letter kept pending as it has no representative version.
+- Every letter with an applicant version on the letter templates pages now shows it when there is no representative with a name (online applications always save a blank representative, and the letter used to depend on who signed), on the complete, evidence, part payment and processed application pages; new `spec/features/e2e_variations` processes paper and online applications through the UI for every outcome, covering every row of the QA sheet (tagged `qa:`), with the letter problems QA reported kept pending until they are fixed.
 
 ## 2026-12-09 (jenkins-infrastructure-2.16.0)
 

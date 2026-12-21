@@ -13,7 +13,7 @@ RSpec.feature 'E2E variations: paper application, overrides and discretion' do
   before { sign_in_staff }
 
   context 'none outcome (income £5,000), manager grants help with fees' do
-    scenario 'signed by the applicant: granted, no letter' do
+    scenario 'signed by the applicant: granted, no letter', qa: 'F11' do
       process_paper_application(income: 5000, signed_by: :applicant)
       grant_help_with_fees_by_manager
 
@@ -22,7 +22,7 @@ RSpec.feature 'E2E variations: paper application, overrides and discretion' do
       expect_no_letter
     end
 
-    scenario 'signed by a representative: granted, no letter' do
+    scenario 'signed by a representative: granted, no letter', qa: 'G11' do
       process_paper_application(income: 5000, signed_by: :representative)
       grant_help_with_fees_by_manager
 
@@ -34,7 +34,7 @@ RSpec.feature 'E2E variations: paper application, overrides and discretion' do
 
   context 'refund paid 4 months before the application' do
     context 'discretion granted, full outcome (income £1,000)' do
-      scenario 'signed by the applicant: applicant full refund letter' do
+      scenario 'signed by the applicant: applicant full refund letter', qa: 'F10' do
         process_paper_application(income: 1000, refund: true, discretion: :granted, signed_by: :applicant)
 
         expect(page).to have_text('The amount to be refunded should be £300')
@@ -43,7 +43,7 @@ RSpec.feature 'E2E variations: paper application, overrides and discretion' do
                                 does_not_say: "We have received the applicant's refund")
       end
 
-      scenario 'signed by a representative: representative full refund letter' do
+      scenario 'signed by a representative: representative full refund letter', qa: 'G10' do
         process_paper_application(income: 1000, refund: true, discretion: :granted, signed_by: :representative)
 
         expect(page).to have_text('The amount to be refunded should be £300')
