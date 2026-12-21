@@ -47,6 +47,8 @@ ul.govuk-list.govuk-list--bullet
     li = link_to 'Letter 35: Benefit evidence received but not eligible-on issue-representation', '#benefit-evidence-received-but-not-eligible-on-issue-representation', class: 'govuk-link'
     li = link_to 'Letter 36: Benefit evidence received but not eligible-refund', '#benefit-evidence-received-but-not-eligible-refund', class: 'govuk-link'
     li = link_to 'Letter 37: Benefit evidence received but not eligible-refund-representation', '#benefit-evidence-received-but-not-eligible-refund-representation', class: 'govuk-link'
+  li = link_to 'Letter 38: Evidence check - applicant not proceeding', '#evidence-check-applicant-not-proceeding', class: 'govuk-link'
+  li = link_to 'Letter 39: Evidence check - applicant not proceeding-representation', '#evidence-check-applicant-not-proceeding-representation', class: 'govuk-link'
 
 br
 
@@ -366,7 +368,7 @@ h2.govuk-heading-m id="application-is-eligible-for-partial-refund-representation
 
 h2.govuk-heading-m id="application-is-eligible-for-full-refund-representation" Application is eligible for full refund-representation
 .confirmation-letter
-  = t('new_letters.refund.full_html',
+  = t('new_letters.refund.full_representative_html',
     reference: '{AUTO: APPLICATION REFERENCE}',
     full_name: '{AUTO: APPLICANTS NAME}',
     legal_rep: '{AUTO: THIRD PARTY NAME}',
@@ -511,3 +513,17 @@ h2.govuk-heading-m id="application-is-eligible-for-full-remission" Application i
             legal_rep: '{AUTO: THIRD PARTY NAME}',
             reference: '{AUTO: APPLICATION REFERENCE}',
             user_name: '{AUTO: CURRENT USERS NAME}')
+
+h2.govuk-heading-m id="evidence-check-applicant-not-proceeding" Evidence check - applicant not proceeding
+.confirmation-letter
+  = t('letters.evidence.citizen_not_processing_html',
+          reference: '{AUTO: APPLICATION REFERENCE}',
+          full_name: '{AUTO: APPLICANTS NAME}',
+          user_name: '{AUTO: CURRENT USERS NAME}')
+
+h2.govuk-heading-m id="evidence-check-applicant-not-proceeding-representation" Evidence check - applicant not proceeding-representation
+.confirmation-letter
+  = t('new_letters.evidence.citizen_not_processing_representative_html',
+          reference: '{AUTO: APPLICATION REFERENCE}',
+          greeting: '{AUTO: THIRD PARTY NAME} regarding {AUTO: APPLICANTS NAME}',
+          user_name: '{AUTO: CURRENT USERS NAME}')

@@ -24,33 +24,26 @@
 
     p: strong = link_to 'See the guides', guide_path, target: 'blank'
     .confirmation-letter
+      - letter = @confirm.represented? ? 'new_letters.new_letters.processed_application' : 'new_letters.evidence.send_evidence'
+      - other_income = @confirm.represented? ? 'other_income_header' : 'other_monthly_income'
+      - all_sections = @application.income_kind.blank?
 
-      - if @application.income_kind.blank?
-        =t('new_letters.new_letters.processed_application.header_html', reference: @application.reference, greeting: greeting_condition(@confirm, @application), evidence_due: @confirm.expires_at)
-        =t('new_letters.new_letters.processed_application.wages_html', wage_period: income_period(@application))
-        =t('new_letters.new_letters.processed_application.bank_statements_html', wage_period: income_period(@application))
-        =t('new_letters.new_letters.processed_application.child_maintenance_html')
-        =t('new_letters.new_letters.processed_application.benefits_and_credits_html')
-        =t('new_letters.new_letters.processed_application.rental_html')
-        =t('new_letters.new_letters.processed_application.goods_selling_html')
-        =t('new_letters.new_letters.processed_application.other_income_header_html')
-        =t('new_letters.new_letters.processed_application.prisoner_income_html', reference: @application.reference)
-        =t('new_letters.new_letters.processed_application.footer_html', user_name: current_user.name)
-      -else
-        =t('new_letters.new_letters.processed_application.header_html', reference: @application.reference, greeting: greeting_condition(@confirm, @application), evidence_due: @confirm.expires_at)
-        - if display_evidence_section?(@application, 'wages')
-          =t('new_letters.new_letters.processed_application.wages_html', wage_period: income_period(@application))
-        =t('new_letters.new_letters.processed_application.bank_statements_html', wage_period: income_period(@application))
-        - if display_evidence_section?(@application, 'child_maintenance')
-          =t('new_letters.new_letters.processed_application.child_maintenance_html')
-        - if display_evidence_section?(@application, 'benefits_and_credits')
-          =t('new_letters.new_letters.processed_application.benefits_and_credits_html')
-        - if display_evidence_section?(@application, 'rental')
-          =t('new_letters.new_letters.processed_application.rental_html')
-        - if display_evidence_section?(@application, 'goods_selling')
-          =t('new_letters.new_letters.processed_application.goods_selling_html')
-        =t('new_letters.new_letters.processed_application.other_income_header_html')
-        =t('new_letters.new_letters.processed_application.prisoner_income_html', reference: @application.reference)
-        =t('new_letters.new_letters.processed_application.footer_html', user_name: current_user.name)
+      =t("#{letter}.header_html",
+          reference: @application.reference,
+          full_name: @application.applicant.full_name,
+          greeting: greeting_condition(@confirm, @application),
+          evidence_due: @confirm.expires_at,
+          expiry_date: @confirm.expires_at)
+      - if all_sections || display_evidence_section?(@application, 'wages')
+        =evidence_letter_section(letter, 'wages', wage_period: income_period(@application))
+      =evidence_letter_section(letter, 'bank_statements', wage_period: income_period(@application))
+      - ['child_maintenance', 'benefits_and_credits', 'rental', 'goods_selling'].each do |section|
+        - if all_sections || display_evidence_section?(@application, section)
+          =evidence_letter_section(letter, section)
+      =evidence_letter_section(letter, other_income)
+      - if Settings.dwp_api_enabled
+        =t("#{letter}.dwp_cash_gifts_and_prizes_html")
+      =evidence_letter_section(letter, 'prisoner_income', reference: @application.reference)
+      =evidence_letter_section(letter, 'footer', user_name: current_user.name)
 
     =link_to t('evidence_check.back_to_start'), root_path, class: 'govuk-button'

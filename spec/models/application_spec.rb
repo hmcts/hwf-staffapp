@@ -335,4 +335,22 @@ RSpec.describe Application do
     end
   end
 
+  describe '#represented?' do
+    let(:application) { build(:application) }
+
+    it 'is true when the representative has a name' do
+      application.representative = build(:representative, first_name: 'John', last_name: 'Doe')
+      expect(application.represented?).to be true
+    end
+
+    it 'is false when the representative has no name, as saved for online applications' do
+      application.representative = build(:representative, first_name: nil, last_name: nil)
+      expect(application.represented?).to be false
+    end
+
+    it 'is false when there is no representative' do
+      application.representative = nil
+      expect(application.represented?).to be false
+    end
+  end
 end

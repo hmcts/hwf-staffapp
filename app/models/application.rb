@@ -68,6 +68,11 @@ class Application < ActiveRecord::Base
 
   validates :reference, uniqueness: true, allow_blank: true
 
+  # online applications always have a representative record, blank when there is none - see CHANGELOG.md
+  def represented?
+    "#{representative&.first_name} #{representative&.last_name}".strip.present?
+  end
+
   def last_benefit_check
     benefit_checks.where.not(benefits_valid: nil).where.not(dwp_result: nil).order(:id).last
   end

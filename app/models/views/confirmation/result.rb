@@ -13,7 +13,7 @@ module Views
         @application = application
       end
 
-      delegate :representative, to: :@application
+      delegate :representative, :represented?, to: :@application
 
       def representative_full_name
         return if representative.blank?

@@ -1,5 +1,5 @@
 .evidence-confirmation-letter
-  =t('new_letters.part-payment.part_payment_incorrect_html',
+  =t(@part_payment.application.represented? ? 'new_letters.part-payment.part_payment_incorrect_html' : 'letters.part-payment.part_payment_incorrect_html',
       reference: @application_view.reference,
       full_name: @applicant.full_name,
       legal_rep: @representative.full_name,

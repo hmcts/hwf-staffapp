@@ -36,6 +36,14 @@ module EvidenceCheckHelper
     SECTION_TO_INCOME_KIND_MAPPING[section_name].intersect?(list)
   end
 
+  # With the DWP API on the newer dwp_ wording is used, where a section has one - see CHANGELOG.md
+  def evidence_letter_section(letter, section_name, **values)
+    dwp_key = "#{letter}.dwp_#{section_name}_html"
+    return t(dwp_key, **values) if Settings.dwp_api_enabled && I18n.exists?(dwp_key)
+
+    t("#{letter}.#{section_name}_html", **values)
+  end
+
   def current_income_kind_list(application) # rubocop:disable Metrics/MethodLength
     return nil if application.income_kind.blank?
 
