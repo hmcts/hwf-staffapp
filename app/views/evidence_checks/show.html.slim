@@ -24,33 +24,39 @@
 
     p: strong = link_to 'See the guides', guide_path, target: 'blank'
     .confirmation-letter
+      - letter = @confirm.represented? ? 'new_letters.new_letters.processed_application' : 'new_letters.evidence.send_evidence'
+      - other_income = @confirm.represented? ? 'other_income_header_html' : 'other_monthly_income_html'
 
+      =t("#{letter}.header_html",
+          reference: @application.reference,
+          full_name: @application.applicant.full_name,
+          greeting: greeting_condition(@confirm, @application),
+          evidence_due: @confirm.expires_at,
+          expiry_date: @confirm.expires_at)
       - if @application.income_kind.blank?
-        =t('new_letters.new_letters.processed_application.header_html', reference: @application.reference, greeting: greeting_condition(@confirm, @application), evidence_due: @confirm.expires_at)
-        =t('new_letters.new_letters.processed_application.wages_html', wage_period: income_period(@application))
-        =t('new_letters.new_letters.processed_application.bank_statements_html', wage_period: income_period(@application))
-        =t('new_letters.new_letters.processed_application.child_maintenance_html')
-        =t('new_letters.new_letters.processed_application.benefits_and_credits_html')
-        =t('new_letters.new_letters.processed_application.rental_html')
-        =t('new_letters.new_letters.processed_application.goods_selling_html')
-        =t('new_letters.new_letters.processed_application.other_income_header_html')
-        =t('new_letters.new_letters.processed_application.prisoner_income_html', reference: @application.reference)
-        =t('new_letters.new_letters.processed_application.footer_html', user_name: current_user.name)
+        =t("#{letter}.wages_html", wage_period: income_period(@application))
+        =t("#{letter}.bank_statements_html", wage_period: income_period(@application))
+        =t("#{letter}.child_maintenance_html")
+        =t("#{letter}.benefits_and_credits_html")
+        =t("#{letter}.rental_html")
+        =t("#{letter}.goods_selling_html")
+        =t("#{letter}.#{other_income}")
+        =t("#{letter}.prisoner_income_html", reference: @application.reference)
+        =t("#{letter}.footer_html", user_name: current_user.name)
       -else
-        =t('new_letters.new_letters.processed_application.header_html', reference: @application.reference, greeting: greeting_condition(@confirm, @application), evidence_due: @confirm.expires_at)
         - if display_evidence_section?(@application, 'wages')
-          =t('new_letters.new_letters.processed_application.wages_html', wage_period: income_period(@application))
-        =t('new_letters.new_letters.processed_application.bank_statements_html', wage_period: income_period(@application))
+          =t("#{letter}.wages_html", wage_period: income_period(@application))
+        =t("#{letter}.bank_statements_html", wage_period: income_period(@application))
         - if display_evidence_section?(@application, 'child_maintenance')
-          =t('new_letters.new_letters.processed_application.child_maintenance_html')
+          =t("#{letter}.child_maintenance_html")
         - if display_evidence_section?(@application, 'benefits_and_credits')
-          =t('new_letters.new_letters.processed_application.benefits_and_credits_html')
+          =t("#{letter}.benefits_and_credits_html")
         - if display_evidence_section?(@application, 'rental')
-          =t('new_letters.new_letters.processed_application.rental_html')
+          =t("#{letter}.rental_html")
         - if display_evidence_section?(@application, 'goods_selling')
-          =t('new_letters.new_letters.processed_application.goods_selling_html')
-        =t('new_letters.new_letters.processed_application.other_income_header_html')
-        =t('new_letters.new_letters.processed_application.prisoner_income_html', reference: @application.reference)
-        =t('new_letters.new_letters.processed_application.footer_html', user_name: current_user.name)
+          =t("#{letter}.goods_selling_html")
+        =t("#{letter}.#{other_income}")
+        =t("#{letter}.prisoner_income_html", reference: @application.reference)
+        =t("#{letter}.footer_html", user_name: current_user.name)
 
     =link_to t('evidence_check.back_to_start'), root_path, class: 'govuk-button'

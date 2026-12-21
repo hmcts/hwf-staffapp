@@ -14,7 +14,7 @@ Feature: Processing part payments
     When the payment is not ready to process
     Then I should see my reason on the part payments summary page
     And I can see that the applicant needs to make a new application
-    When processing is complete I should see a letter template
+    When processing is complete I should see the applicant part payment problem letter
     And I should see Next steps
     And I should see a Back to start link
 

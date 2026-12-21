@@ -38,9 +38,6 @@ RSpec.feature 'E2E variations: paper application, part payment' do
       reject_part_payment
 
       expect(page).to have_text('Processing complete')
-      expect_applicant_letter(applicant_name, says: 'However, we are unable to accept it', letter: :return)
-
-      pending 'the applicant gets the representative letter'
       expect_applicant_letter(applicant_name,
                               says: ['We have received your part-payment towards your fee.',
                                      "we're unable to process your application and you will have to pay the full fee"],

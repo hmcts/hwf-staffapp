@@ -40,9 +40,9 @@ Then("I can see that the applicant needs to make a new application") do
   expect(processed_applications_page.content.result.text).to have_text 'The applicant will need to make a new application'
 end
 
-Then("processing is complete I should see a letter template") do
+Then("processing is complete I should see the applicant part payment problem letter") do
   complete_processing
-  expect(part_payment_page.content).to have_evidence_confirmation_letter
+  expect(part_payment_page.content).to have_applicant_part_payment_problem_letter
 end
 
 When("I go to the part payment application") do

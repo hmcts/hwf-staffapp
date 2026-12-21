@@ -84,11 +84,17 @@ RSpec.feature 'Part Payments flow' do
       end
 
       describe 'clicking on the Complete processing button' do
-        before do
+        scenario 'without a representative: the confirmation page shows the applicant part payment problem letter' do
           click_button 'Complete processing'
+
+          expect(page).to have_text 'Processing complete'
+          expect(page).to have_text 'We have received your part-payment towards your fee. However, we are unable to accept it because:'
         end
 
-        scenario 'redirects to the confirmation page with the correct content' do
+        scenario 'with a representative: the confirmation page shows the representative part payment problem letter' do
+          create(:representative, application: application)
+          click_button 'Complete processing'
+
           expect(page).to have_text 'Processing complete'
           expect(page).to have_text 'We have received the part-payment towards the fee. However, we are unable to accept it because:'
         end

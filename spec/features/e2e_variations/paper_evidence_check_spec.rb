@@ -89,9 +89,6 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
         process_paper_application(income: 1000, income_evidence: :paper, signed_by: :applicant)
 
         expect(page).to have_text('Evidence of income needs to be checked')
-        expect_applicant_letter(applicant_name, says: 'we need more information about')
-
-        pending 'the applicant gets the representative letter'
         expect_applicant_letter(applicant_name,
                                 says: ['we need more information about your income', 'If you are employed'],
                                 does_not_say: 'the applicant')
