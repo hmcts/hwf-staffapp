@@ -57,4 +57,38 @@ RSpec.feature 'Evidence check page displays letter to be sent' do
       end
     end
   end
+  context 'when the DWP API is on' do
+    let(:always_shown) { ['Bank statements', 'Financial support from others', 'Cash gifts and prizes', 'Any other income', "Prisoner's income (if applicable)"] }
+    let(:declared_only) { ['Wages', 'Child maintenance', 'Benefits and tax credits', 'Rental income', 'Income from selling goods'] }
+
+    before { allow(Settings).to receive(:dwp_api_enabled).and_return(true) }
+
+    { 'without a representative: the applicant' => false, 'with a representative: the representative' => true }.each do |letter, represented|
+      context "#{letter} evidence request letter" do
+        before { create(:representative, application: application) if represented }
+
+        scenario 'uses the newer wording and only the sections for the declared income' do
+          application.update(income_kind: { applicant: [:maintenance_payments], partner: [:other_income] })
+          visit evidence_check_path(evidence_check)
+
+          within '.confirmation-letter' do
+            (always_shown + ['Child maintenance', 'Income from selling goods']).each { |section| expect(page).to have_text(section) }
+            expect(page).to have_text('Child Maintenance Service assessment')
+            expect(page).to have_text('eBay, Vinted or Paypal')
+            ['Wages', 'Benefits and tax credits', 'Rental income'].each { |section| expect(page).to have_no_text(section) }
+            expect(page).to have_no_text('Money from friends and family or any other income')
+          end
+        end
+
+        scenario 'has every section when no income types were declared' do
+          application.update(income_kind: nil)
+          visit evidence_check_path(evidence_check)
+
+          within '.confirmation-letter' do
+            (always_shown + declared_only).each { |section| expect(page).to have_text(section) }
+          end
+        end
+      end
+    end
+  end
 end

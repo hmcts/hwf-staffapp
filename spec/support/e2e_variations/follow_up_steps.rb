@@ -92,7 +92,6 @@ module E2eVariations
 
     # A failed benefits application, later: staff record that the benefit evidence did not arrive
     def record_benefit_evidence_not_received
-      allow(Settings).to receive(:dwp_api_enabled).and_return(true) # the form only shows with the DWP API on, as in production
       visit root_path
       click_link 'Processed applications'
       within('main table tbody') { first('a').click } # the only application in this test

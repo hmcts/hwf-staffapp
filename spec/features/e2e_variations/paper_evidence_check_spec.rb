@@ -91,7 +91,7 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
         expect(page).to have_text('Evidence of income needs to be checked')
         expect_applicant_letter(applicant_name,
                                 says: ['we need more information about your income', 'If you are employed'],
-                                does_not_say: 'the applicant')
+                                does_not_say: 'the applicant is')
       end
 
       scenario 'signed by a representative: representative evidence request letter', qa: 'C13' do
@@ -113,12 +113,10 @@ RSpec.feature 'E2E variations: paper application, evidence check' do
           end
         end
 
-        scenario "signed by the #{signed_by}: template wording used with the DWP API on", qa: qa_id do
-          allow(Settings).to receive(:dwp_api_enabled).and_return(true) # as in production
+        scenario "signed by the #{signed_by}: same wording as the letter templates page", qa: qa_id do
           process_paper_application(income: 1000, income_evidence: :paper, signed_by: signed_by)
 
           expect_letter_to_say('Prisoner\'s income')
-          pending 'the letter never uses the newer wording shown on the letter templates page'
           ['Financial support from others', 'Cash gifts and prizes'].each { |section| expect_letter_to_say(section) }
         end
       end

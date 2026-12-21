@@ -53,13 +53,18 @@ module E2eVariations
       entity_code = evidence_checks ? 'MA105' : 'NB243'
       office = create(:office, jurisdictions: [create(:jurisdiction)], entity_code: entity_code)
       user = create(:user, office: office)
-      FeatureSwitching.create!(feature_key: 'band_calculation', enabled: true) # the calculation production uses
+      use_production_settings
 
       visit new_user_session_path
       fill_in 'user_email', with: user.email
       fill_in 'user_password', with: user.password
       click_button 'Sign in'
       expect(page).to have_text('Find an application') # waits for the dashboard in a real browser
+    end
+
+    def use_production_settings
+      allow(Settings).to receive(:dwp_api_enabled).and_return(true) # always on in production
+      FeatureSwitching.create!(feature_key: 'band_calculation', enabled: true) # the calculation production uses
     end
 
     # rubocop:disable Metrics/ParameterLists
