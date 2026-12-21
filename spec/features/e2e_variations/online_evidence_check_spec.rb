@@ -54,7 +54,6 @@ RSpec.feature 'E2E variations: online application, evidence check' do
         expect_representative_letter(applicant_name,
                                      says: 'The applicant is eligible to get some money taken off the full fee')
 
-        pending "the representative letter says 'Your total monthly income'"
         expect_letter_to_say("The applicant's total monthly income")
       end
     end
@@ -165,7 +164,6 @@ RSpec.feature 'E2E variations: online application, evidence check' do
         expect_representative_letter(applicant_name,
                                      says: 'The applicant is eligible to get some money taken off the full fee')
 
-        pending "the representative letter says 'Your total monthly income'"
         expect_letter_to_say("The applicant's total monthly income")
       end
     end

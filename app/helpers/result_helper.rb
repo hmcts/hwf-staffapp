@@ -27,7 +27,7 @@ module ResultHelper
     end
   end
 
-  def income_failed_letter_income_type(application)
+  def letter_income_type(application)
     owner = application.represented? ? "The applicant's" : 'Your'
     income_duration_type(application, owner: owner)
   end

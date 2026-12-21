@@ -249,7 +249,7 @@ RSpec.describe ResultHelper do
     end
   end
 
-  describe '#income_failed_letter_income_type' do
+  describe '#letter_income_type' do
     let(:application) do
       build(:application, evidence_check: build(:evidence_check, income: 5000), income_period: 'last_month',
                           detail: build(:complete_detail, :post_ucd))
@@ -259,12 +259,12 @@ RSpec.describe ResultHelper do
 
     context 'applicant letter' do
       let(:representative) { nil }
-      it { expect(helper.income_failed_letter_income_type(application)).to eq 'Your total monthly income' }
+      it { expect(helper.letter_income_type(application)).to eq 'Your total monthly income' }
     end
 
     context 'representation letter' do
       let(:representative) { build(:representative) }
-      it { expect(helper.income_failed_letter_income_type(application)).to eq "The applicant's total monthly income" }
+      it { expect(helper.letter_income_type(application)).to eq "The applicant's total monthly income" }
     end
   end
 

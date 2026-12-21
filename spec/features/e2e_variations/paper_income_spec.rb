@@ -66,7 +66,6 @@ RSpec.feature 'E2E variations: paper application, income route' do
         expect_representative_letter(applicant_name,
                                      says: 'The applicant is eligible to get some money taken off the full fee')
 
-        pending "the representative letter says 'Your total monthly income'"
         expect_letter_to_say("The applicant's total monthly income")
       end
     end
@@ -89,7 +88,6 @@ RSpec.feature 'E2E variations: paper application, income route' do
                                      says: 'the applicant is entitled to a partial refund',
                                      does_not_say: 'the amount to be refunded back to you')
 
-        pending "the representative letter says 'Your total monthly income'"
         expect_letter_to_say("The applicant's total monthly income")
       end
     end
