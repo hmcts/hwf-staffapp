@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-18 (rst-8963-remove-laa-proxy)
 
-- The LAA benefit check proxy client, `DWP_API_PROXY` and the `DWP_API_ENABLED` switch are removed: checks always go to DWP directly (or the fake checker) and everything behind the switch is always on; exports still show 'LAA' for old checks, and the letter templates page keeps its old wording, unused, until RST-8885.
+- The LAA benefit check proxy client, `DWP_API_PROXY` and the `DWP_API_ENABLED` switch are removed: checks always go to DWP directly (or the fake checker) and everything behind the switch is always on; exports still show 'LAA' for old checks, and the letter templates page keeps its old wording, unused, until RST-8885; Cucumber's LAA response stubs are replaced by the DWP gem mock.
 
 ## 2026-12-15 (gem-updates-v81)
 

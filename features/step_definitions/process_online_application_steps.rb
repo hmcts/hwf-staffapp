@@ -63,7 +63,7 @@ When("I processed the applications until benefit paper evidence page") do
   process_online_application_page.content.form_input.set 'ABC123'
   process_online_application_page.content.jurisdiction.click
   process_online_application_page.fill_in_date_application_received
-  stub_dwp_response_as_dwp_down_request
+  make_online_application_dwp_gem_mock_citizen(OnlineApplication.last, :times_out)
   process_online_application_page.click_next
 end
 
@@ -136,5 +136,5 @@ When("I click next after entering a reason") do
 end
 
 When('Benefit Check is ok') do
-  stub_dwp_response_as_ok_request
+  make_online_application_dwp_gem_mock_citizen(OnlineApplication.last, :passes)
 end

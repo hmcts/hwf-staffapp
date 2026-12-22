@@ -142,16 +142,6 @@ Given("I see a link 'Pending applications to be processed' under the heading") d
   expect(dashboard_page.content).to have_pending_applications_link
 end
 
-When("I press Complete processing and the DWP response is 'LSCBC959: Service unavailable'") do
-  stub_dwp_response_as_dwp_down_request
-  complete_processing
-end
-
-When("I press 'Next' and the DWP response is 'LSCBC959: Service unavailable'") do
-  stub_dwp_response_as_dwp_down_request
-  benefits_page.click_button 'Next'
-end
-
 When("I click on the application 'Ready to process' link") do
   RSpec::Mocks.with_temporary_scope do
     dwp_monitor_state_as('online')
