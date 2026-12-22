@@ -1,7 +1,7 @@
 require 'rails_helper'
 
-# The UK postcode field on the paper "Personal details" page is part of the
-# DWP API work, so it is only shown when DWP_API_ENABLED is on. See CHANGELOG.md
+# The UK postcode field on the paper "Personal details" page, used
+# for the DWP check. See CHANGELOG.md
 RSpec.feature 'Personal details - UK postcode' do
   include Warden::Test::Helpers
 
@@ -13,72 +13,59 @@ RSpec.feature 'Personal details - UK postcode' do
   let(:application) { create(:application, office: office) }
 
   before do
-    allow(Settings).to receive(:dwp_api_enabled).and_return(dwp_api_enabled)
     login_as user
     visit application_personal_informations_path(application)
   end
 
-  context 'when the DWP API is enabled' do
-    let(:dwp_api_enabled) { true }
-
-    scenario 'the postcode field is shown between last name and date of birth' do
-      expect(page).to have_field('UK postcode')
-      expect(page.body.index('application_last_name')).to be < page.body.index('application_postcode')
-      expect(page.body.index('application_postcode')).to be < page.body.index('application_day_date_of_birth')
-    end
-
-    scenario 'the postcode is optional' do
-      fill_personal_details(postcode: '')
-      expect(page).to have_text('Application details')
-      expect(application.applicant.reload.postcode).to be_nil
-    end
-
-    scenario 'a valid postcode is saved' do
-      fill_personal_details(postcode: 'tw141uh')
-      expect(page).to have_text('Application details')
-      expect(application.applicant.reload.postcode).to eq 'TW141UH'
-    end
-
-    scenario 'a postcode with a space in the middle is saved without the space' do
-      fill_personal_details(postcode: 'AB12 5AJ')
-      expect(page).to have_text('Application details')
-      expect(application.applicant.reload.postcode).to eq 'AB125AJ'
-    end
-
-    scenario 'the summary page shows the postcode row (post-UCD)' do
-      fill_personal_details(postcode: 'TW14 1UH')
-      visit application_summary_path(application)
-      expect(page).to have_css('.govuk-summary-list__key', text: 'UK postcode')
-      expect(page).to have_css('.govuk-summary-list__value', text: 'TW141UH')
-    end
-
-    scenario 'the summary page shows the postcode row (pre-UCD)' do
-      application.detail.update(calculation_scheme: FeatureSwitching::CALCULATION_SCHEMAS[0])
-      fill_personal_details(postcode: 'TW14 1UH')
-      visit application_summary_path(application)
-      expect(page).to have_css('.govuk-summary-list__key', text: 'UK postcode')
-      expect(page).to have_css('.govuk-summary-list__value', text: 'TW141UH')
-    end
-
-    scenario 'the summary page hides the postcode row when none was entered' do
-      fill_personal_details(postcode: '')
-      visit application_summary_path(application)
-      expect(page).to have_no_css('.govuk-summary-list__key', text: 'UK postcode')
-    end
-
-    scenario 'an invalid postcode shows the GDS error message' do
-      fill_personal_details(postcode: 'not a postcode')
-      expect(page).to have_text('Enter a valid UK postcode, with or without a space')
-      expect(page).to have_field('UK postcode', with: 'NOT A POSTCODE')
-    end
+  scenario 'the postcode field is shown between last name and date of birth' do
+    expect(page).to have_field('UK postcode')
+    expect(page.body.index('application_last_name')).to be < page.body.index('application_postcode')
+    expect(page.body.index('application_postcode')).to be < page.body.index('application_day_date_of_birth')
   end
 
-  context 'when the DWP API is disabled' do
-    let(:dwp_api_enabled) { false }
+  scenario 'the postcode is optional' do
+    fill_personal_details(postcode: '')
+    expect(page).to have_text('Application details')
+    expect(application.applicant.reload.postcode).to be_nil
+  end
 
-    scenario 'the postcode field is not shown' do
-      expect(page).to have_no_field('UK postcode')
-    end
+  scenario 'a valid postcode is saved' do
+    fill_personal_details(postcode: 'tw141uh')
+    expect(page).to have_text('Application details')
+    expect(application.applicant.reload.postcode).to eq 'TW141UH'
+  end
+
+  scenario 'a postcode with a space in the middle is saved without the space' do
+    fill_personal_details(postcode: 'AB12 5AJ')
+    expect(page).to have_text('Application details')
+    expect(application.applicant.reload.postcode).to eq 'AB125AJ'
+  end
+
+  scenario 'the summary page shows the postcode row (post-UCD)' do
+    fill_personal_details(postcode: 'TW14 1UH')
+    visit application_summary_path(application)
+    expect(page).to have_css('.govuk-summary-list__key', text: 'UK postcode')
+    expect(page).to have_css('.govuk-summary-list__value', text: 'TW141UH')
+  end
+
+  scenario 'the summary page shows the postcode row (pre-UCD)' do
+    application.detail.update(calculation_scheme: FeatureSwitching::CALCULATION_SCHEMAS[0])
+    fill_personal_details(postcode: 'TW14 1UH')
+    visit application_summary_path(application)
+    expect(page).to have_css('.govuk-summary-list__key', text: 'UK postcode')
+    expect(page).to have_css('.govuk-summary-list__value', text: 'TW141UH')
+  end
+
+  scenario 'the summary page hides the postcode row when none was entered' do
+    fill_personal_details(postcode: '')
+    visit application_summary_path(application)
+    expect(page).to have_no_css('.govuk-summary-list__key', text: 'UK postcode')
+  end
+
+  scenario 'an invalid postcode shows the GDS error message' do
+    fill_personal_details(postcode: 'not a postcode')
+    expect(page).to have_text('Enter a valid UK postcode, with or without a space')
+    expect(page).to have_field('UK postcode', with: 'NOT A POSTCODE')
   end
 
   def fill_personal_details(postcode:)

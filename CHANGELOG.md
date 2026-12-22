@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-18 (rst-8963-remove-laa-proxy)
+
+- The LAA benefit check proxy client, `DWP_API_PROXY` and the `DWP_API_ENABLED` switch are removed: checks always go to DWP directly (or the fake checker) and everything behind the switch is always on; exports still show 'LAA' for old checks, and the letter templates page keeps its old wording, unused, until RST-8885; Cucumber's LAA response stubs are replaced by the DWP gem mock; preview uses the DWP gem mock; rubyzip security fix.
+
 ## 2026-12-15 (gem-updates-v81)
 
 - Security and routine gem/npm updates, including transitive npm fixes that `yarn npm audit` misses; trix, crass and debug security fixes and approved fresh releases (puma, rexml, webmock, prism) applied under 7 days old, faraday 2.16 held (options no longer Structs), httparty 0.25 (security fixes) still held by the hwf_hmrc_api/hwf-dwp-api pins; the flaky "Edit banner" JS spec signs in through the form (a queued `login_as` could be used up by another request) and Warden test logins are reset after each spec.

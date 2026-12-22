@@ -112,14 +112,13 @@ describe BenefitCheckService do
 
   end
 
-  context 'when dwp_api_enabled is true' do
+  context 'when the fake checker is off' do
     let(:user) { create(:user) }
     let(:check) { create(:benefit_check, user_id: user.id, date_of_birth: '19800101', ni_number: 'AB123456C', last_name: 'LAST_NAME') }
     let(:dwp_client) { instance_double(BenefitCheckers::DwpApiClient) }
 
     before do
       allow(Settings.dwp_mock).to receive(:fake_api_enabled).and_return(false)
-      allow(Settings).to receive(:dwp_api_enabled).and_return(true)
       allow(BenefitCheckers::DwpApiClient).to receive(:new).and_return(dwp_client)
       allow(dwp_client).to receive(:check).and_return(
         { 'benefit_checker_status' => 'Yes', 'confirmation_ref' => 'guid-123' }.with_indifferent_access
@@ -183,7 +182,6 @@ describe BenefitCheckService do
 
     before do
       allow(Settings.dwp_mock).to receive(:fake_api_enabled).and_return(false)
-      allow(Settings).to receive(:dwp_api_enabled).and_return(true)
       allow(BenefitCheckers::DwpApiClient).to receive(:new).and_raise(
         Exceptions::TechnicalFaultDwpCheck, 'Connection attributes validation: EXPIRES IN is in past'
       )
@@ -216,7 +214,6 @@ describe BenefitCheckService do
 
     before do
       allow(Settings.dwp_mock).to receive(:fake_api_enabled).and_return(false)
-      allow(Settings).to receive(:dwp_api_enabled).and_return(true)
       allow(BenefitCheckers::DwpApiClient).to receive(:new).and_return(dwp_client)
       allow(dwp_client).to receive(:check).and_raise(Exceptions::DwpRateLimitError, 'API rate limit exceeded')
       described_class.new(check)

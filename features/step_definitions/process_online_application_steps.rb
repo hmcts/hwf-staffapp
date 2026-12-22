@@ -63,7 +63,7 @@ When("I processed the applications until benefit paper evidence page") do
   process_online_application_page.content.form_input.set 'ABC123'
   process_online_application_page.content.jurisdiction.click
   process_online_application_page.fill_in_date_application_received
-  stub_dwp_response_as_dwp_down_request
+  make_online_application_dwp_gem_mock_citizen(OnlineApplication.last, :times_out)
   process_online_application_page.click_next
 end
 
@@ -97,7 +97,7 @@ Then("I see digital check the fee") do
   expect(application_details_digital_page.content.guidance.guidance_sub_heading[1].text).to eq 'Check the fee:'
   expect(application_details_digital_page.content.guidance.guidance_list[1].text).to have_text 'was not processed through the money claim online (MCOL)'
   expect(application_details_digital_page.content.guidance.guidance_text[1].text).to eq 'What to do if the fee is one of these'
-  expect(application_details_digital_page.content.guidance.guidance_link[1]['href']).to include 'sourcedoc=%7BB62AF5DB-DF50-4415-A261-A4598E61B298%7D'
+  expect(application_details_digital_page.content.guidance.guidance_link[1]['href']).to include 'd=w16e76ffee0614a44b9e095196dd137c3'
 
 end
 
@@ -115,7 +115,7 @@ Then("I see digital examples of emergency cases") do
   expect(application_details_digital_page.content.guidance.guidance_sub_heading[3].text).to eq 'Example of emergency cases:'
   expect(application_details_digital_page.content.text).to have_text 'suspending an eviction debtor insolvency petition children or vulnerable adults domestic violence injunctions ‘out of hours’ provisions at the Royal Courts of Justice'
   expect(application_details_digital_page.content.text).to have_text 'What to do if the application can’t be processed before the emergency application is heard'
-  expect(application_details_digital_page.content.guidance.guidance_link[2]['href']).to include 'sourcedoc=%7BB62AF5DB-DF50-4415-A261-A4598E61B298%7D'
+  expect(application_details_digital_page.content.guidance.guidance_link[2]['href']).to include 'd=w16e76ffee0614a44b9e095196dd137c3'
 end
 
 When("I click emergency checkbox") do
@@ -136,5 +136,5 @@ When("I click next after entering a reason") do
 end
 
 When('Benefit Check is ok') do
-  stub_dwp_response_as_ok_request
+  make_online_application_dwp_gem_mock_citizen(OnlineApplication.last, :passes)
 end

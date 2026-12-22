@@ -74,11 +74,6 @@ module ApplicationHelper
     Settings.freg_enabled
   end
 
-  # Shows or hides the Evidence Received (appeal) section only; follows the DWP API switch - see CHANGELOG.md
-  def appeal_available?
-    Settings.dwp_api_enabled
-  end
-
   def online_application_error_anchor(attribute)
     case attribute
     when :fee

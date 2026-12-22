@@ -8,20 +8,13 @@ module Views
       BENEFIT_CHECK_KEYS = [:benefit_checker_response, :benefit_checker_errors, :date_of_death,
                             :benefit_type, :benefit_status, :take_home_pay].freeze
 
-      # The columns are left out of every export until the DWP check is switched on. See CHANGELOG.md
-      def benefit_check_columns?
-        Settings.dwp_api_enabled
-      end
-
       private
 
-      # The six columns closing a select list (comma included), or nothing when they are switched off.
+      # The six columns closing a select list (comma included).
       # Take home pay is stored in pence and exported in whole pounds. See CHANGELOG.md
       # not_applicable: SQL that is true when the row gets 'N/A' in every column;
       # the latest check must be joined as "bc".
       def benefit_check_columns(not_applicable)
-        return '' unless benefit_check_columns?
-
         ", #{benefit_check_columns_sql(not_applicable)}"
       end
 

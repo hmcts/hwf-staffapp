@@ -22,7 +22,7 @@ class BenefitCheckService
 
   def check_remote_api
     @check_item.save!
-    process_proxy_api_call
+    process_api_call
     if @result
       @check_item.dwp_result = @response['benefit_checker_status']
       @check_item.dwp_api_token = @response['confirmation_ref']
@@ -31,8 +31,8 @@ class BenefitCheckService
     @check_item.save!
   end
 
-  def process_proxy_api_call
-    query_proxy_api
+  def process_api_call
+    query_api
   rescue BenefitCheckers::BadRequestError => e
     process_bad_request_error(e)
   rescue Exceptions::TechnicalFaultDwpCheck, Errno::ECONNREFUSED => e
@@ -47,12 +47,12 @@ class BenefitCheckService
     error.is_a?(Errno::ECONNREFUSED) ? 'Server unavailable' : 'Technical fault'
   end
 
-  def query_proxy_api
+  def query_api
     @response = client.check(params)
     @result = true
   end
 
-  # Built here, inside process_proxy_api_call's rescue, so a failed connection is logged like any other fault
+  # Built here, inside process_api_call's rescue, so a failed connection is logged like any other fault
   def client
     @client ||= default_client
   end
@@ -61,12 +61,9 @@ class BenefitCheckService
     if Settings.dwp_mock.fake_api_enabled
       @check_item.checker = BenefitCheck::CHECKERS[:mock]
       BenefitCheckers::MockApiClient.new
-    elsif Settings.dwp_api_enabled
+    else
       @check_item.checker = BenefitCheck::CHECKERS[:dwp]
       BenefitCheckers::DwpApiClient.new(@check_item)
-    else
-      @check_item.checker = BenefitCheck::CHECKERS[:laa]
-      BenefitCheckers::LaaProxyApiClient.new
     end
   end
 

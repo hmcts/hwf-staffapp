@@ -425,26 +425,25 @@ def create_application_with_ok_request_result_with(user)
   application.applicant
 end
 
-def stub_dwp_response_as_bad_request
-  allow_any_instance_of(Faraday::Connection).to receive(:post).and_raise(
-    Faraday::TimeoutError.new("Request Timeout")
-  )
+# The hwf-dwp-api gem mock (DWP_API_CONNECTION=mock_dwp) in place of the fake checker.
+# Applicant details that match no mock citizen get DWP's no match answer.
+def use_dwp_gem_mock
+  allow(Settings.dwp_mock).to receive(:fake_api_enabled).and_return(false)
+  allow(ENV).to receive(:fetch).and_call_original
+  allow(ENV).to receive(:fetch).with('DWP_API_CONNECTION', nil).and_return(HwfDwpApi::MOCK_CONNECTION)
 end
 
-def stub_dwp_response_as_dwp_down_request
-  allow_any_instance_of(Faraday::Connection).to receive(:post).and_raise(
-    BenefitCheckers::BadRequestError.new({ error: "LSCBC998: Service unavailable." }.to_json)
-  )
-end
+# Gem mock citizens: michael_clarke is on Universal Credit, error_timeout's match call times out.
+DWP_GEM_MOCK_CITIZENS = {
+  passes: { first_name: 'Michael', last_name: 'Clarke', date_of_birth: Date.new(1990, 1, 15),
+            ni_number: 'JC113456A', postcode: 'NE6 1EA' },
+  times_out: { first_name: 'Oliver', last_name: 'Grant', date_of_birth: Date.new(1983, 5, 19),
+               ni_number: 'JC127801A', postcode: 'BA1 1LZ' }
+}.freeze
 
-def stub_dwp_response_as_ok_request
-  response = double('response', body: { benefit_checker_status: "Yes", confirmation_ref: 1234 }.to_json)
-  allow_any_instance_of(Faraday::Connection).to receive(:post).and_return(response)
-end
-
-def stub_dwp_response_as_not_eligible_request
-  response = double('response', body: { benefit_checker_status: "No", confirmation_ref: 1234 }.to_json)
-  allow_any_instance_of(Faraday::Connection).to receive(:post).and_return(response)
+def make_online_application_dwp_gem_mock_citizen(online_application, citizen)
+  use_dwp_gem_mock
+  online_application.update!(DWP_GEM_MOCK_CITIZENS.fetch(citizen))
 end
 
 def create_online_application(reference = nil)

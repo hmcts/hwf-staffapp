@@ -24,7 +24,6 @@ withPipeline(type, product, component) {
     env.ACTIVE_JOB_ENABLED='false'
     env.PROCESSED_DELETED_PER_PAGE='20'
     env.DWP_NOTIFICATION_ALERT_EMAILS=['dan@test.com', 'petr@test.gov.uk']
-    env.DWP_API_PROXY='http://localhost:9292'
 
     env.ENV='test'
     env.HMRC_SECRET='LIOAIHSDFSDFSDFIRSH'
@@ -52,7 +51,6 @@ withPipeline(type, product, component) {
     env.SENTRY_DSN=''
     env.SENTRY_SSL_VERIFICATION=''
     env.NEW_LEGISLATION_ACTIVE_DATE='27-10-2023'
-    env.DWP_API_ENABLED='false'
 
 
     def installRuby = {

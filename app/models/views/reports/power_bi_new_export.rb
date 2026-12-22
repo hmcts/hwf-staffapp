@@ -40,13 +40,8 @@ module Views
 
       HEADERS = ColumnLabels.for(HEADER_KEYS).freeze
 
-      # HEADER_KEYS without the six DWP benefit check columns while the DWP check is switched off
-      def header_keys
-        benefit_check_columns? ? HEADER_KEYS : HEADER_KEYS - BENEFIT_CHECK_KEYS
-      end
-
       def headers
-        ColumnLabels.for(header_keys)
+        HEADERS
       end
 
       EXCLUDED_OFFICES = "('Digital', 'HMCTS HQ Team')"
@@ -534,7 +529,7 @@ module Views
           row['income_processed'],
           format_hmrc_date_range(row['hmrc_request_date_range'])
         ]
-        columns += row.values_at(*BENEFIT_CHECK_KEYS) if benefit_check_columns?
+        columns += row.values_at(*BENEFIT_CHECK_KEYS)
         columns
       end
       # rubocop:enable Metrics/AbcSize, Metrics/MethodLength

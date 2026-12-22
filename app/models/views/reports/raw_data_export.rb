@@ -91,11 +91,11 @@ module Views
       end
 
       def headers
-        fields.values
+        FIELDS.values
       end
 
       def attributes
-        fields.keys
+        FIELDS.keys
       end
 
       def to_csv
@@ -158,11 +158,6 @@ module Views
       end
 
       # Not a benefit application, staff said no benefits, or no check
-      # FIELDS without the six DWP benefit check columns while the DWP check is switched off
-      def fields
-        benefit_check_columns? ? FIELDS : FIELDS.except(*BENEFIT_CHECK_KEYS)
-      end
-
       def not_a_dwp_benefit_check
         "applications.application_type <> 'benefit' OR applications.benefits = FALSE OR bc.id IS NULL"
       end

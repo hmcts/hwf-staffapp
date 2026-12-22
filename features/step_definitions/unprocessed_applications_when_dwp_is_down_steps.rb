@@ -29,7 +29,6 @@ end
 # hwf-dwp-api gem mock citizen error_code_2001_price: DWP answers code 2001, not an outage
 Given("the applicant is the DWP gem mock citizen Price with error code 2001") do
   allow(Settings.dwp_mock).to receive(:fake_api_enabled).and_return(false)
-  allow(Settings).to receive(:dwp_api_enabled).and_return(true)
   allow(ENV).to receive(:fetch).and_call_original
   allow(ENV).to receive(:fetch).with('DWP_API_CONNECTION', nil).and_return(HwfDwpApi::MOCK_CONNECTION)
   online_application = OnlineApplication.find_by(reference: 'HWF-ABC-123')
@@ -141,16 +140,6 @@ end
 
 Given("I see a link 'Pending applications to be processed' under the heading") do
   expect(dashboard_page.content).to have_pending_applications_link
-end
-
-When("I press Complete processing and the DWP response is 'LSCBC959: Service unavailable'") do
-  stub_dwp_response_as_dwp_down_request
-  complete_processing
-end
-
-When("I press 'Next' and the DWP response is 'LSCBC959: Service unavailable'") do
-  stub_dwp_response_as_dwp_down_request
-  benefits_page.click_button 'Next'
 end
 
 When("I click on the application 'Ready to process' link") do

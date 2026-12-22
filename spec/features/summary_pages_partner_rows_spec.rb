@@ -12,8 +12,6 @@ RSpec.feature 'Partner rows on every summary page' do
   let(:user) { create(:user, office: office) }
 
   before do
-    # Partner details without an applicant NI number are only kept when the DWP API is on.
-    allow(Settings).to receive(:dwp_api_enabled).and_return(true)
     login_as user
   end
 
