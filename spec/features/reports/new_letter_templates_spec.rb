@@ -21,7 +21,6 @@ RSpec.feature 'New scheme letter templates page' do
   end
 
   before do
-    allow(Settings).to receive(:dwp_api_enabled).and_return(true)
     login_as(user)
     visit new_letter_templates_path
   end

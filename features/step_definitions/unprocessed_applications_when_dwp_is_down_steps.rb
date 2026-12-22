@@ -29,7 +29,6 @@ end
 # hwf-dwp-api gem mock citizen error_code_2001_price: DWP answers code 2001, not an outage
 Given("the applicant is the DWP gem mock citizen Price with error code 2001") do
   allow(Settings.dwp_mock).to receive(:fake_api_enabled).and_return(false)
-  allow(Settings).to receive(:dwp_api_enabled).and_return(true)
   allow(ENV).to receive(:fetch).and_call_original
   allow(ENV).to receive(:fetch).with('DWP_API_CONNECTION', nil).and_return(HwfDwpApi::MOCK_CONNECTION)
   online_application = OnlineApplication.find_by(reference: 'HWF-ABC-123')

@@ -21,7 +21,7 @@ module Applications
       private
 
       def path_to_next_page
-        if ucd_changes_applies? && application.applicant.partner_details_allowed?
+        if ucd_changes_applies? && application.applicant.married?
           application_partner_informations_path(application)
         else
           application_details_path(application)

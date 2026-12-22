@@ -280,10 +280,10 @@ RSpec.describe Forms::Application::Partner do
         applicant.reload
       end
 
-      it 'clears partner details' do
-        expect(applicant.partner_first_name).to be_nil
-        expect(applicant.partner_last_name).to be_nil
-        expect(applicant.partner_ni_number).to be_nil
+      it 'keeps partner details' do
+        expect(applicant.partner_first_name).to eq('John')
+        expect(applicant.partner_last_name).to eq('Doe')
+        expect(applicant.partner_ni_number).to eq('AB123456C')
       end
     end
 

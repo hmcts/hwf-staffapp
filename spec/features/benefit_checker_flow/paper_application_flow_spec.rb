@@ -149,13 +149,15 @@ RSpec.feature 'Benefit checker flow - paper application' do
     then_declaration_page_is_displayed
   end
 
-  # No NI number: the check cannot run, so the evidence page must still be
-  # offered instead of failing the application outright.
+  # No NI number: DWP is still asked, by name and date of birth. When it finds
+  # nobody the evidence page is offered.
   describe 'applicant without an NI number' do
+    before { use_dwp_gem_mock }
+
     scenario 'paper evidence provided' do
       drive_to_benefits_question(ni_number: '')
       answer_on_benefits_yes
-      then_evidence_page_explains_missing_details
+      then_dwp_was_asked_and_found_nobody
       answer_paper_evidence(provided: true)
       expect(Application.last.outcome).to eq('full')
       then_summary_shows_both_rows(dwp: 'No', evidence: 'Yes')
@@ -166,7 +168,7 @@ RSpec.feature 'Benefit checker flow - paper application' do
     scenario 'no paper evidence' do
       drive_to_benefits_question(ni_number: '')
       answer_on_benefits_yes
-      then_evidence_page_explains_missing_details
+      then_dwp_was_asked_and_found_nobody
       answer_paper_evidence(provided: false)
       expect(Application.last.outcome).to eq('none')
       then_summary_shows_both_rows(dwp: 'No', evidence: 'No')
@@ -262,10 +264,9 @@ RSpec.feature 'Benefit checker flow - paper application' do
     expect(summary_row('Correct evidence provided')).to have_link('Change')
   end
 
-  def then_evidence_page_explains_missing_details
-    expect(page).to have_xpath('//h1', text: 'Evidence of benefits')
-    expect(BenefitCheck.count).to eq(0)
-    expect(page).to have_text('There’s a problem with the applicant’s surname, date of birth or National Insurance number')
+  def then_dwp_was_asked_and_found_nobody
+    expect(BenefitCheck.last).to have_attributes(checker: 'dwp', dwp_result: 'No')
+    then_evidence_page_explains_dwp_failure(outage: false)
   end
 
   def correct_ni_number_and_recheck(ni_number)
@@ -325,7 +326,7 @@ RSpec.feature 'Benefit checker flow - paper application' do
 
   # Gem mock citizen error_code_2001_price
   def drive_gem_mock_citizen_to_benefits_question(citizen)
-    visit current_path # the postcode field only shows with the DWP API on
+    visit current_path
     fill_gem_mock_citizen_details(citizen)
     fill_application_details
     choose 'application_min_threshold_exceeded_false'

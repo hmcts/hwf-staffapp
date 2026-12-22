@@ -119,6 +119,9 @@ RSpec.feature 'Application stores correct data' do
 
       click_button 'Next'
 
+      expect(page).to have_text "Partner's details"
+      click_button 'Next'
+
       fill_in 'application_fee', with: 2200
       select_jurisdiction
       fill_in 'application_form_name', with: 'ABC123'
@@ -158,10 +161,8 @@ RSpec.feature 'Application stores correct data' do
       expect(application.amount_to_pay).to eq(2200)
     end
 
-    # The scenario above skips the partner details page because the applicant
-    # has no NI number. With the DWP API on that limit is lifted. See CHANGELOG.md
-    scenario 'Married without NI number - partner details when DWP API is enabled' do
-      allow(Settings).to receive(:dwp_api_enabled).and_return(true)
+    # The partner details page does not need an applicant NI number. See CHANGELOG.md
+    scenario 'Married without NI number - partner details' do
       start_new_application
 
       fill_in 'application_day_date_received', with: '01'

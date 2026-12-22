@@ -22,7 +22,6 @@ module DwpSetup
   # The hwf-dwp-api gem mock (DWP_API_CONNECTION=mock_dwp) instead of FAKE_BENEFIT_CHECK
   def use_dwp_gem_mock
     allow(Settings.dwp_mock).to receive(:fake_api_enabled).and_return(false)
-    allow(Settings).to receive(:dwp_api_enabled).and_return(true)
     stub_dwp_connection_env
   end
 

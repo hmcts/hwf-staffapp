@@ -1,5 +1,7 @@
 - content_for :page_title
   = "Letters"
+/ Pinned to the DWP wording, old wording kept for RST-8885. See CHANGELOG.md
+- dwp_wording = true
 
 h1.govuk-heading-m.util_mt-medium New scheme letter templates
 
@@ -42,7 +44,7 @@ ul.govuk-list.govuk-list--bullet
   li = link_to 'Letter 31: Compulsory information missing from new application-representation', '#compulsory-information-missing-from-new-application-representation', class: 'govuk-link'
   li = link_to 'Letter 32: Application is eligible for full remission-representation', '#application-is-eligible-for-full-remission-representation', class: 'govuk-link'
   li = link_to 'Letter 33: Application is eligible for full remission', '#application-is-eligible-for-full-remission', class: 'govuk-link'
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     li = link_to 'Letter 34: Benefit evidence received but not eligible-on issue', '#benefit-evidence-received-but-not-eligible-on-issue', class: 'govuk-link'
     li = link_to 'Letter 35: Benefit evidence received but not eligible-on issue-representation', '#benefit-evidence-received-but-not-eligible-on-issue-representation', class: 'govuk-link'
     li = link_to 'Letter 36: Benefit evidence received but not eligible-refund', '#benefit-evidence-received-but-not-eligible-refund', class: 'govuk-link'
@@ -95,14 +97,14 @@ h2.govuk-heading-m id="processed-application-results-in-evidence-check" Processe
   =t('new_letters.evidence.send_evidence.header_html', reference: '{AUTO: APPLICATION REFERENCE}', full_name: '{AUTO: APPLICANTS NAME}',
           user_name: '{AUTO: CURRENT USERS NAME}',
           expiry_date: '{AUTO: DATE EVIDENCE DUE}')
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     =t('new_letters.evidence.send_evidence.dwp_wages_html', wage_period: '{AUTO: LAST CALENDAR MONTH} {AUTO: LAST THREE MONTHS}')
   - else
     =t('new_letters.evidence.send_evidence.wages_html', wage_period: '{AUTO: LAST CALENDAR MONTH} {AUTO: LAST THREE MONTHS}')
 
   =t('new_letters.evidence.send_evidence.bank_statements_html', wage_period: '{AUTO: LAST CALENDAR MONTH} {AUTO: LAST THREE MONTHS}')
 
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     =t('new_letters.evidence.send_evidence.dwp_child_maintenance_html')
     =t('new_letters.evidence.send_evidence.dwp_benefits_and_credits_html')
     =t('new_letters.evidence.send_evidence.dwp_rental_html')
@@ -162,7 +164,7 @@ h2.govuk-heading-m id="application-rejected-because-income-threshold-exceeded" A
 
 h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-issue" Application rejected because benefits not received-on issue
 .confirmation-letter
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     = t('new_letters.reject.dwp_reject_no_benefits_html',
             greeting: '{AUTO: APPLICANTS NAME}',
             reference: '{AUTO: APPLICATION REFERENCE}',
@@ -182,7 +184,7 @@ h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-iss
 
 h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund" Application rejected because benefits not received-refund
 .confirmation-letter
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     = t('new_letters.reject.dwp_reject_no_benefits_refund_html',
             greeting: '{AUTO: APPLICANTS NAME}',
             reference: '{AUTO: APPLICATION REFERENCE}',
@@ -201,7 +203,7 @@ h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund
 
 h2.govuk-heading-m id="application-rejected-because-benefits-not-received-refund-representation" Application rejected because benefits not received-refund-representation
 .confirmation-letter
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     = t('new_letters.reject.dwp_reject_no_benefits_refund_representation_html',
             greeting: '{AUTO: THIRD PARTY NAME} regarding {AUTO: APPLICANTS NAME}',
             legal_rep: '{AUTO: THIRD PARTY NAME}',
@@ -320,7 +322,7 @@ h2.govuk-heading-m id="application-rejected-because-income-threshold-exceeded-re
 
 h2.govuk-heading-m id="application-rejected-because-benefits-not-received-on-issue-representation" Application rejected because benefits not received-on issue-representation
 .confirmation-letter
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     = t('new_letters.reject.dwp_reject_no_benefits_representation_html',
             reference: '{AUTO: APPLICATION REFERENCE}',
             full_name: '{AUTO: APPLICANTS NAME}',
@@ -399,14 +401,14 @@ h2.govuk-heading-m id="processed-application-results-in-evidence-check-represent
           greeting: '{AUTO: THIRD PARTY NAME} regarding {AUTO: APPLICANTS NAME}',
           evidence_due: '{AUTO: DATE EVIDENCE DUE}')
 
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     = t('new_letters.new_letters.processed_application.dwp_wages_html', wage_period: '{AUTO: LAST CALENDAR MONTH} {AUTO: LAST THREE MONTHS}')
   - else
     = t('new_letters.new_letters.processed_application.wages_html', wage_period: '{AUTO: LAST CALENDAR MONTH} {AUTO: LAST THREE MONTHS}')
 
   = t('new_letters.new_letters.processed_application.bank_statements_html', wage_period: '{AUTO: LAST CALENDAR MONTH} {AUTO: LAST THREE MONTHS}')
 
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     = t('new_letters.new_letters.processed_application.dwp_child_maintenance_html')
     = t('new_letters.new_letters.processed_application.dwp_benefits_and_credits_html')
   - else
@@ -415,7 +417,7 @@ h2.govuk-heading-m id="processed-application-results-in-evidence-check-represent
 
   = t('new_letters.new_letters.processed_application.rental_html')
 
-  - if Settings.dwp_api_enabled
+  - if dwp_wording
     = t('new_letters.new_letters.processed_application.dwp_goods_selling_html')
     = t('new_letters.new_letters.processed_application.dwp_other_income_header_html')
     = t('new_letters.new_letters.processed_application.dwp_cash_gifts_and_prizes_html')
@@ -473,7 +475,7 @@ h2.govuk-heading-m id="application-is-eligible-for-full-remission" Application i
           reference: '{AUTO: APPLICATION REFERENCE}',
           user_name: '{AUTO: CURRENT USERS NAME}')
 
-- if Settings.dwp_api_enabled
+- if dwp_wording
   h2.govuk-heading-m id="benefit-evidence-received-but-not-eligible-on-issue" Benefit evidence received but not eligible-on issue
   .confirmation-letter
     = t('new_letters.new_letters.benefit_evidence_received_not_eligible_issue_html',
