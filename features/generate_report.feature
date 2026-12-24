@@ -35,3 +35,13 @@ Feature: Generate report page
       Given I am on the finance transactional report page
       When I enter a date range that exceeds two years
       Then I should see date range exceeds two years error message
+
+    Scenario: Raw data extract without an office
+      Given I am on the raw data extract page
+      When I generate an office report with dates but no office
+      Then I should see select a court name error message
+
+    Scenario: Applications by court without an office
+      Given I am on the applications by court page
+      When I generate an office report with dates but no office
+      Then I should see select a court name error message

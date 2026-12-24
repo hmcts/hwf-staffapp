@@ -55,7 +55,32 @@ RSpec.describe Forms::FinanceReport do
       context 'when entity_code is empty string' do
         let(:entity_code) { "" }
 
-        it { is_expected.not_to be_valid }
+        it { is_expected.to be_valid }
+      end
+
+      context 'when the report is for an office' do
+        let(:error) { report.errors[:entity_code] }
+
+        it 'is invalid without an office' do
+          expect(report).not_to be_valid(:office_export)
+          expect(error).to eq ['Please select a court name']
+        end
+
+        it 'is valid with an office' do
+          report.entity_code = '2'
+          expect(report).to be_valid(:office_export)
+        end
+
+        it 'is valid with all offices' do
+          report.all_offices = true
+          expect(report).to be_valid(:office_export)
+        end
+
+        it 'still validates the dates' do
+          report.entity_code = '2'
+          report.day_date_from = nil
+          expect(report).not_to be_valid(:office_export)
+        end
       end
     end
 

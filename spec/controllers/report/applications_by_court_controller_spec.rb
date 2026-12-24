@@ -50,6 +50,17 @@ RSpec.describe Report::ApplicationsByCourtController do
         it { is_expected.to render_template 'reports/applications_by_court_report' }
       end
 
+      context 'when neither an office nor all offices is selected' do
+        before {
+          allow(Views::Reports::ApplicationsByCourtExport).to receive(:new)
+          put :data_export, params: { forms_finance_report: dates.merge(all_offices: '0', entity_code: '') }
+        }
+
+        it { is_expected.to render_template 'reports/applications_by_court_report' }
+        it { expect(assigns(:form).errors[:entity_code]).to eq ['Please select a court name'] }
+        it { expect(Views::Reports::ApplicationsByCourtExport).not_to have_received(:new) }
+      end
+
       context 'income claims builder' do
         let(:dates) {
           { day_date_from: '01',

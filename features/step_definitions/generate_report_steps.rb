@@ -63,3 +63,21 @@ end
 Then("I can filter refund cases") do
   generate_report_page.content.refund.click
 end
+
+Given("I am on the raw data extract page") do
+  visit report_raw_data_path
+  expect(generate_report_page.content).to have_raw_data_extract_header
+end
+
+Given("I am on the applications by court page") do
+  visit report_applications_by_court_path
+  expect(generate_report_page.content).to have_applications_by_court_header
+end
+
+When("I generate an office report with dates but no office") do
+  generate_report_page.enter_office_report_dates
+end
+
+Then("I should see select a court name error message") do
+  expect(generate_report_page.content).to have_blank_court_name_error
+end

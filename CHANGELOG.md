@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-24 (rst-8924-extract-fix)
+
+- Raw data extract and Applications by court show "Please select a court name" when neither an office nor "All offices?" is chosen; before, they ran the export for every office; bootsnap, rdoc and rubyzip security fixes, applied under 7 days old.
+
 ## 2026-12-15 (gem-updates-v81)
 
 - Security and routine gem/npm updates, including transitive npm fixes that `yarn npm audit` misses; trix, crass and debug security fixes and approved fresh releases (puma, rexml, webmock, prism) applied under 7 days old, faraday 2.16 held (options no longer Structs), httparty 0.25 (security fixes) still held by the hwf_hmrc_api/hwf-dwp-api pins; the flaky "Edit banner" JS spec signs in through the form (a queued `login_as` could be used up by another request) and Warden test logins are reset after each spec.
