@@ -29,9 +29,8 @@ module Forms
 
     validates :date_to, comparison: { greater_than: :date_from }, allow_blank: true
 
-    validates :entity_code, presence: true, unless: proc { |form|
-      form.all_offices || form.entity_code.nil?
-    }
+    # Only for the reports with an office field, the finance report and purge audit have none
+    validates :entity_code, presence: true, on: :office_export, unless: :all_offices
 
     before_validation :format_dates
 

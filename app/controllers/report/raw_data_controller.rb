@@ -10,7 +10,7 @@ module Report
     def data_export
       authorize :report, :raw_data?
       @form = form
-      if @form.valid?
+      if @form.valid?(:office_export)
         delay_job_export
         flash[:notice] = I18n.t('.forms/report/raw_data.notice')
         redirect_to reports_path

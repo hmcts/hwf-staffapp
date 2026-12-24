@@ -11,7 +11,7 @@ module Report
     # rubocop:disable Metrics/MethodLength
     def data_export
       @form = form
-      if @form.valid?
+      if @form.valid?(:office_export)
         if @form.all_offices
           delay_job_export
 

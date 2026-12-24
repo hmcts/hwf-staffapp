@@ -98,6 +98,14 @@ RSpec.describe Report::RawDataController do
           end
         end
 
+        context 'when neither an office nor all offices is selected' do
+          before { put :data_export, params: { forms_finance_report: dates.merge(all_offices: '0', entity_code: '') } }
+
+          it { is_expected.to render_template :raw_data }
+          it { expect(assigns(:form).errors[:entity_code]).to eq ['Please select a court name'] }
+          it { expect(RawDataExportJob).not_to have_received(:perform_later) }
+        end
+
         context 'when exporting for one office' do
           before { put :data_export, params: { forms_finance_report: dates.merge(all_offices: false, entity_code: '2') } }
 

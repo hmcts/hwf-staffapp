@@ -4,6 +4,7 @@ class GenerateReportPage < BasePage
     element :transactional_header, 'h1', text: 'Generate finance transactional report'
     element :public_application_stats_header, 'h1', text: 'Public application stats'
     element :raw_data_extract_header, 'h1', text: 'Raw data extract'
+    element :applications_by_court_header, 'h1', text: 'Applications by court'
     element :generate_report_button, 'input[value="Generate report"]'
     element :date_from_label, 'label', text: 'Date From'
     elements :date_hint, '.hint', text: 'Use this format DD/MM/YYYY'
@@ -18,6 +19,7 @@ class GenerateReportPage < BasePage
     element :transactional_year_date_to, '#forms_report_finance_transactional_report_year_date_to'
     element :blank_start_date_error, '.error', text: 'Please enter a start date'
     element :blank_end_date_error, '.error', text: 'Please enter an end date'
+    element :blank_court_name_error, '.error', text: 'Please select a court name'
     element :date_range_error, '.error', text: 'The date range can\'t be longer than 2 years'
     element :filter_header, 'h2', text: 'Filters'
     element :jurisdiction, '.govuk-label', text: 'Jurisdiction'
@@ -41,6 +43,14 @@ class GenerateReportPage < BasePage
   def enter_valid_transactional_date
     content.transactional_date_from.set Time.zone.today - 22.months
     content.transactional_date_to.set Time.zone.today
+    generate_report
+  end
+
+  def enter_office_report_dates
+    { day_date_from: 1, month_date_from: 1, year_date_from: 2026,
+      day_date_to: 31, month_date_to: 1, year_date_to: 2026 }.each do |field, value|
+      fill_in "forms_finance_report_#{field}", with: value
+    end
     generate_report
   end
 
