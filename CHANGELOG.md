@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-24 (rst-8924-extract-fix)
 
-- Raw data extract and Applications by court show "Please select a court name" when neither an office nor "All offices?" is chosen; before, they ran the export for every office.
+- Raw data extract and Applications by court show "Please select a court name" when neither an office nor "All offices?" is chosen; before, they ran the export for every office; bootsnap, rdoc and rubyzip security fixes, applied under 7 days old.
 
 ## 2026-12-15 (gem-updates-v81)
 
