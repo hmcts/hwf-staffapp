@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with entries grouped by branch and date rather than release version.
 
+## 2026-12-29 (gem-updates-v82)
+
+- Security and routine gem/npm updates, with approved fresh releases and majors (sass 2, webpack-cli 8, webmock 6, Playwright 1.66); stylesheets divide with `math.div` as sass 2 drops `/`; devise_invitable held at 2.0.13 (2.0.14 breaks invitations sent through NotifyMailer), rubyzip at 3.9 (3.10 fails under a frozen clock), faraday and webpack 5.114 held; the simplecov advisory is ignored in bundle-audit as the fix needs 1.x, which gives SonarCloud 0% coverage.
+
 ## 2026-12-15 (gem-updates-v81)
 
 - Security and routine gem/npm updates, including transitive npm fixes that `yarn npm audit` misses; trix, crass and debug security fixes and approved fresh releases (puma, rexml, webmock, prism) applied under 7 days old, faraday 2.16 held (options no longer Structs), httparty 0.25 (security fixes) still held by the hwf_hmrc_api/hwf-dwp-api pins; the flaky "Edit banner" JS spec signs in through the form (a queued `login_as` could be used up by another request) and Warden test logins are reset after each spec.
