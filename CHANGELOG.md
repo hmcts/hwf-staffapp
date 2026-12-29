@@ -7,7 +7,7 @@ with entries grouped by branch and date rather than release version.
 
 ## 2026-12-29 (gem-updates-v82)
 
-- Security and routine gem/npm updates, with approved fresh releases and majors (sass 2, webpack-cli 8, webmock 6, Playwright 1.66); stylesheets divide with `math.div` as sass 2 drops `/`; devise_invitable held at 2.0.13 (2.0.14 breaks invitations sent through NotifyMailer), rubyzip at 3.9 (3.10 fails under a frozen clock), faraday and webpack 5.114 held.
+- Security and routine gem/npm updates, with approved fresh releases and majors (sass 2, webpack-cli 8, webmock 6, Playwright 1.66); stylesheets divide with `math.div` as sass 2 drops `/`; devise_invitable held at 2.0.13 (2.0.14 breaks invitations sent through NotifyMailer), rubyzip at 3.9 (3.10 fails under a frozen clock), faraday and webpack 5.114 held; the simplecov advisory is ignored in bundle-audit as the fix needs 1.x, which gives SonarCloud 0% coverage.
 
 ## 2026-12-15 (gem-updates-v81)
 
