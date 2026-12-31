@@ -32,3 +32,4 @@ import './fee_codes'
 
 import "trix"
 import "@rails/actiontext"
+import './disable_editor_uploads'

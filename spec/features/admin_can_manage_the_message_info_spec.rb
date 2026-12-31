@@ -39,6 +39,19 @@ RSpec.feature 'Admin can manage message info' do
       visit '/'
       expect(page).to have_text 'This is message from admin, hear, hear.'
     end
+
+    scenario 'can not add files to the message', :js do
+      visit '/'
+      click_link 'Edit banner'
+      expect(page).to have_css('trix-toolbar')
+
+      file_accepted = page.evaluate_script(<<~JS)
+        document.querySelector('trix-editor').dispatchEvent(
+          new Event('trix-file-accept', { bubbles: true, cancelable: true })
+        )
+      JS
+      expect(file_accepted).to be false
+    end
   end
 
   context 'manager' do

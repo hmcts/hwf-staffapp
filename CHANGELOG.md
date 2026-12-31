@@ -16,6 +16,7 @@ Security audit fixes:
 - Staff names, emails and office names are escaped in page messages; messages can only contain links.
 - Staff accounts are locked for 30 minutes after 10 failed sign in attempts in a row.
 - Readers can't change their own office or jurisdiction.
+- File uploads are switched off, including pasting files into the banner editor; the banner is text only.
 
 ## 2026-12-15 (gem-updates-v81)
 
