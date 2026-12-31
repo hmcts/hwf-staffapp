@@ -50,6 +50,27 @@ RSpec.describe UserFilters do
             expect(res).to eq 1
           end
         end
+
+        context 'for a value that is not an activity filter' do
+          let(:filters) { { activity: 'destroy_all' } }
+
+          it 'does not call the method on the users' do
+            expect { filtered_users }.not_to change(User, :count)
+          end
+
+          it 'returns all users' do
+            expect(filtered_users).to match_array(User.all)
+          end
+        end
+
+        context 'for a value that would remove the office scope' do
+          let(:users) { User.where(office_id: User.first.office_id) }
+          let(:filters) { { activity: 'unscoped' } }
+
+          it 'keeps the original scope' do
+            expect(filtered_users).to match_array(users)
+          end
+        end
       end
 
       context 'office filter' do

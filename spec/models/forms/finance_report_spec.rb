@@ -6,7 +6,7 @@ RSpec.describe Forms::FinanceReport do
   let(:report) { described_class.new }
   let(:date_from) { Time.zone.today - 1.month }
   let(:date_to) { Time.zone.today }
-  let(:entity_code) { nil }
+  let(:office_id) { nil }
 
   describe 'validations' do
     before do
@@ -16,7 +16,7 @@ RSpec.describe Forms::FinanceReport do
       report.day_date_to = date_to.day
       report.month_date_to = date_to.month
       report.year_date_to = date_to.year
-      report.entity_code = entity_code
+      report.office_id = office_id
     end
 
     describe 'date_from' do
@@ -49,11 +49,11 @@ RSpec.describe Forms::FinanceReport do
       end
     end
 
-    describe 'entity_code' do
+    describe 'office_id' do
       it { is_expected.to be_valid }
 
-      context 'when entity_code is empty string' do
-        let(:entity_code) { "" }
+      context 'when office_id is empty string' do
+        let(:office_id) { "" }
 
         it { is_expected.not_to be_valid }
       end

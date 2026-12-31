@@ -21,6 +21,20 @@ RSpec.describe BusinessEntitiesController do
     end
   end
 
+  describe 'GET #index with HTML in the email of a manager' do
+    render_views
+
+    it 'escapes the email' do
+      create(:business_entity, office: office, jurisdiction: office.jurisdictions.first)
+      create(:manager, office: office, email: "'><svg/onload=x>@justice.gov.uk")
+      sign_in admin
+      get :index, params: { office_id: office.id }
+
+      expect(response.body).to have_css('.govuk-warning-text a', text: 'Managers')
+      expect(response.body).to have_no_css('.govuk-warning-text svg')
+    end
+  end
+
   describe 'GET #new' do
     subject { response }
 

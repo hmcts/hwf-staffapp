@@ -17,6 +17,7 @@ RSpec.describe "home/index" do
   let(:report_index?) { false }
   let(:office_index?) { false }
   let(:dwp_state) { 'online' }
+  let(:search_errors) { {} }
 
   before do
     allow(view).to receive(:policy).with(:application).and_return(instance_double(ApplicationPolicy, new?: application_new?, index?: application_index?))
@@ -27,9 +28,19 @@ RSpec.describe "home/index" do
 
     sign_in user
     assign(:state, dwp_state)
-    assign(:online_search_form, instance_double(Forms::Search, errors: {}, reference: nil))
-    assign(:completed_search_form, instance_double(Forms::Search, errors: {}, reference: nil))
+    assign(:online_search_form, instance_double(Forms::Search, errors: search_errors, reference: nil))
+    assign(:completed_search_form, instance_double(Forms::Search, errors: search_errors, reference: nil))
     render
+  end
+
+  describe 'search errors' do
+    let(:application_new?) { true }
+    let(:search_errors) { { reference: ['Processed by <img src=x>, <a href="/applications/1">view application</a>'] } }
+
+    it 'keeps links and removes all other HTML' do
+      is_expected.to have_link('view application', href: '/applications/1', count: 2)
+      is_expected.to have_no_css('.error img')
+    end
   end
 
   describe 'Generate reports box' do

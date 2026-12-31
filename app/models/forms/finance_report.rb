@@ -17,7 +17,7 @@ module Forms
     attribute :refund, :boolean
     attribute :application_type, :string
     attribute :jurisdiction_id, :integer
-    attribute :entity_code, :string
+    attribute :office_id, :string
     attribute :all_offices, :boolean
 
     def initialize(attrs = {})
@@ -29,8 +29,8 @@ module Forms
 
     validates :date_to, comparison: { greater_than: :date_from }, allow_blank: true
 
-    validates :entity_code, presence: true, unless: proc { |form|
-      form.all_offices || form.entity_code.nil?
+    validates :office_id, presence: true, unless: proc { |form|
+      form.all_offices || form.office_id.nil?
     }
 
     before_validation :format_dates
@@ -42,7 +42,7 @@ module Forms
     private
 
     def nullify_blanks
-      [:sop_code, :application_type, :entity_code].each do |attr|
+      [:sop_code, :application_type, :office_id].each do |attr|
         value = send(attr)
         send(:"#{attr}=", nil) if value.is_a?(String) && value.blank?
       end

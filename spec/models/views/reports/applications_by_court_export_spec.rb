@@ -1091,6 +1091,14 @@ RSpec.describe Views::Reports::ApplicationsByCourtExport do
     end
   end
 
+  describe 'office id that is not a number' do
+    let(:office_id) { "#{cardiff_office.id} OR 1=1" }
+
+    it 'is rejected' do
+      expect { export.to_csv }.to raise_error ArgumentError
+    end
+  end
+
   describe 'golden row (fully populated application)' do
     let(:office_id) { cardiff_office.id }
     let(:jurisdiction) { create(:jurisdiction, name: 'County Court') }

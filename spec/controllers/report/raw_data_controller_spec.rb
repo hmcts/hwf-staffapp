@@ -99,7 +99,10 @@ RSpec.describe Report::RawDataController do
         end
 
         context 'when exporting for one office' do
-          before { put :data_export, params: { forms_finance_report: dates.merge(all_offices: false, entity_code: '2') } }
+          let(:office) { create(:office) }
+          let(:office_id) { office.id }
+
+          before { put :data_export, params: { forms_finance_report: dates.merge(all_offices: false, office_id: office_id) } }
 
           it { is_expected.to have_http_status(:redirect) }
           it { expect(flash[:notice]).to eq('Raw data export in progress. You should receive an email with a download link in a few minutes. If not received, please contact technical support.') }
@@ -108,8 +111,23 @@ RSpec.describe Report::RawDataController do
             from = { day: "01", month: "01", year: "2020" }
             to = { day: "31", month: "12", year: "2022" }
 
-            expect(RawDataExportJob).to have_received(:perform_later).with(from: from, to: to, user_id: admin.id, court_id: '2')
+            expect(RawDataExportJob).to have_received(:perform_later).with(from: from, to: to, user_id: admin.id, court_id: office.id)
           end
+
+          context 'when the office id has extra text' do
+            let(:office_id) { "#{office.id} OR 1=1" }
+
+            it 'passes only the id of the office to the job' do
+              expect(RawDataExportJob).to have_received(:perform_later).with(hash_including(court_id: office.id))
+            end
+          end
+        end
+
+        it 'does not export for an office that does not exist' do
+          expect {
+            put :data_export, params: { forms_finance_report: dates.merge(office_id: '0') }
+          }.to raise_error ActiveRecord::RecordNotFound
+          expect(RawDataExportJob).not_to have_received(:perform_later)
         end
       end
     end

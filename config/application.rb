@@ -61,6 +61,9 @@ module FrStaffapp
     # We only attach CSV exports, never image variants - the default :vips would demand ruby-vips at boot
     config.active_storage.variant_processor = :disabled
 
+    # The built-in upload and file addresses do not check for a login - see CHANGELOG.md
+    config.active_storage.draw_routes = false
+
   end
   WillPaginate.per_page = 20
 end

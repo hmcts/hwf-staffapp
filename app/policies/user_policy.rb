@@ -32,6 +32,8 @@ class UserPolicy < BasePolicy
   end
 
   def update?
+    return false if reader? && different_office_or_jurisdiction?
+
     (user_themselves? && allowed_role?) ||
       manager_update? ||
       admin?
@@ -91,6 +93,10 @@ class UserPolicy < BasePolicy
 
   def allowed_role?
     allowed_role_changes[@user.role].include?(@record.role)
+  end
+
+  def different_office_or_jurisdiction?
+    @record.office_id != @user.office_id || @record.jurisdiction_id != @user.jurisdiction_id
   end
 
   def upgrade_from_user_role?

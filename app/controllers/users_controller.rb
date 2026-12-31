@@ -2,8 +2,6 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   respond_to :html
   before_action :populate_lookups, only: [:edit, :update]
 
-  include FlashMessageHelper
-
   def index
     authorize :user
 
@@ -113,10 +111,10 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   def user_transfer_notice
     office = @user.office
-    t('error_messages.user.moved_offices',
+    t('error_messages.user.moved_offices_html',
       user: @user.name,
       office: office.name,
-      contact: format_managers_contacts(office.managers))
+      contact: helpers.format_managers_contacts(office.managers))
   end
 
   def populate_lookups

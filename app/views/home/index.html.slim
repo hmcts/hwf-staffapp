@@ -46,7 +46,7 @@
               = f.label :reference, class: 'govuk-label'
               - if @online_search_form.errors[:reference].present?
                 span.govuk-error-message
-                  = f.label :reference, @online_search_form.errors[:reference].join('').html_safe, class: 'error'
+                  = f.label :reference, message_with_links(@online_search_form.errors[:reference].join('')), class: 'error'
               div#reference-hint_process.govuk-hint
                 = t('index.process.digital.hint')
               = f.text_field :reference, { class: 'govuk-input govuk-!-width-one-half', autocomplete: 'off' }
@@ -67,7 +67,7 @@
                 = t('index.search.hint')
               - if @completed_search_form.errors[:reference].present?
                 span.govuk-error-message
-                  = f.label :reference, @completed_search_form.errors[:reference].join('').html_safe, class: 'error'
+                  = f.label :reference, message_with_links(@completed_search_form.errors[:reference].join('')), class: 'error'
 
             .govuk-grid-column-one-half
               = f.text_field :reference, { class: 'govuk-input', autocomplete: 'off', pattern: "^(?!.*[^a-zA-Z0-9\s][^a-zA-Z0-9\s]).*$" }

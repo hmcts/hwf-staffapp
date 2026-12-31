@@ -5,7 +5,7 @@
 
     .govuk-form-group
       = f.label :message, class: 'govuk-label', id: 'notification_message_label'
-      = f.rich_textarea :message, aria: { labelledby: 'notification_message_label' }
+      = f.rich_textarea :message, aria: { labelledby: 'notification_message_label' }, data: { direct_upload_url: '', blob_url_template: '' }
 
     .govuk-form-group
       .govuk-checkboxes.govuk-checkboxes--small

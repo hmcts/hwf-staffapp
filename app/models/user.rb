@@ -11,7 +11,7 @@ class User < ActiveRecord::Base
   ROLES = ['user', 'manager', 'admin', 'mi', 'reader'].freeze
 
   # Include default devise modules. Others available are:
-  # :confirmable, :lockable, :timeoutable, :registerable, :rememberable and :omniauthable
+  # :confirmable, :timeoutable, :registerable, :rememberable and :omniauthable
   devise :database_authenticatable,
          :recoverable,
          :trackable,
@@ -20,6 +20,7 @@ class User < ActiveRecord::Base
          :registerable,
          :confirmable,
          :timeoutable,
+         :lockable,
          :session_limitable
 
   scope :active, -> { where('current_sign_in_at >= ?', inactivate_date) }

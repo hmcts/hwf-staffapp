@@ -47,7 +47,7 @@ module Report
     end
 
     def court_id
-      report_params[:entity_code]
+      @court_id ||= selected_office_id
     end
 
     def export_file_prefix

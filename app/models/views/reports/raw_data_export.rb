@@ -84,7 +84,7 @@ module Views
       def initialize(start_date, end_date, court_id = nil)
         @date_from = format_dates(start_date)
         @date_to = format_dates(end_date).end_of_day
-        @court_id = court_id
+        @court_id = Integer(court_id.to_s, 10) if court_id.present?
 
         @csv_file_name = "raw_data-#{start_date.values.join('-')}-#{end_date.values.join('-')}.csv"
         @zipfile_path = "tmp/#{@csv_file_name}.zip"

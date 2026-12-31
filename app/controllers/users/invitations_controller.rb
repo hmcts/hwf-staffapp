@@ -14,12 +14,14 @@ module Users
     end
 
     def create
-      authorize user_for_authorization
-      if @user.deleted?
-        flash[:alert] = t('devise.invitations.user_exists', email: Settings.mail.tech_support)
+      @user = User.new(invite_params)
+      authorize @user
+
+      if existing_user && !existing_user.deleted?
+        @user.errors.add(:email, :taken)
         render :new
       else
-        new_user_invite
+        send_invitation
 
         redirect_to users_path
       end
@@ -27,12 +29,25 @@ module Users
 
     private
 
-    def new_user_invite
-      @user = User.invite!(invite_params, current_user) do |u|
+    def send_invitation
+      @user = existing_user ? invite_deleted_user : invite_new_user
+
+      if @user.errors.any?
+        flash[:alert] = t('devise.invitations.invitation_failed')
+      else
+        NotifyMailer.user_invite(@user).deliver_now
+        update_invitation_time
+      end
+    end
+
+    def invite_new_user
+      User.invite!(invite_params, current_user) do |u|
         u.skip_invitation = true
       end
-      NotifyMailer.user_invite(@user).deliver_now
-      update_invitation_time
+    end
+
+    def invite_deleted_user
+      DeletedUserInvitation.new(existing_user, invite_params, current_user).call
     end
 
     def update_invitation_time
@@ -56,12 +71,12 @@ module Users
       params.require(:user).permit(:email, :role, :name, :office_id)
     end
 
-    def user_for_authorization
-      @user ||= deleted_user_exists? || User.new(invite_params)
+    def existing_user
+      @existing_user ||= User.with_deleted.find_by(email: normalised_email)
     end
 
-    def deleted_user_exists?
-      User.with_deleted.find_by(email: invite_params[:email].downcase)
+    def normalised_email
+      invite_params[:email].to_s.strip.downcase
     end
   end
 end

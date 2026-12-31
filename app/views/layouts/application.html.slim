@@ -37,7 +37,7 @@
               ul.govuk-list.govuk-error-summary__list
                 - flash.each do |key, value|
                   - next unless value.is_a? String
-                  li class="#{key}" data-alert='' #{value.html_safe}
+                  li class="#{key}" data-alert='' #{message_with_links(value)}
 
 
         = yield

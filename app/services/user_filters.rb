@@ -3,6 +3,7 @@ class UserFilters
     :activity,
     :office
   ].freeze
+  ACTIVITIES = ['active', 'inactive'].freeze
 
   def initialize(users, filters)
     @users = users
@@ -23,6 +24,7 @@ class UserFilters
   end
 
   def activity(value)
+    return unless ACTIVITIES.include?(value)
     @users = @users.public_send(value)
   end
 

@@ -52,6 +52,26 @@ RSpec.describe 'layouts/application' do
     end
   end
 
+  describe 'flash message' do
+    let(:message) do
+      "Please <a href='mailto:help@example.com' onclick='x()'>contact us</a><script>x()</script><img src=x>"
+    end
+
+    before do
+      flash[:alert] = message
+      render
+    end
+
+    it 'keeps links' do
+      expect(rendered).to have_link('contact us', href: 'mailto:help@example.com')
+    end
+
+    it 'removes all other HTML' do
+      summary = Capybara.string(rendered).find('.govuk-error-summary__body')
+      expect(summary).to have_no_css('script, img, [onclick]', visible: :all)
+    end
+  end
+
   describe 'DWP notification' do
     context 'when the service is online' do
       it 'displays the restored message' do
