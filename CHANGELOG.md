@@ -15,6 +15,7 @@ Security audit fixes:
 - The raw data and applications by court reports only accept the id of an existing office.
 - Staff names, emails and office names are escaped in page messages; messages can only contain links.
 - Staff accounts are locked for 30 minutes after 10 failed sign in attempts in a row.
+- Readers can't change their own office or jurisdiction.
 
 ## 2026-12-15 (gem-updates-v81)
 
