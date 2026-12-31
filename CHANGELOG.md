@@ -13,6 +13,7 @@ Security audit fixes:
 - Staff invitations are refused for emails that already have an active account.
 - Inviting a deleted user restores their account with the newly submitted name, role and office, and their old password stops working.
 - The raw data and applications by court reports only accept the id of an existing office.
+- Staff names, emails and office names are escaped in page messages; messages can only contain links.
 
 ## 2026-12-15 (gem-updates-v81)
 

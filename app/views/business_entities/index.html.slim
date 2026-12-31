@@ -9,7 +9,7 @@ h1.govuk-heading-l Business entities for #{office.name}
       span.govuk-warning-text__icon aria-hidden="true" !
       strong.govuk-warning-text__text
         span.govuk-warning-text__assistive Warning
-        = t('business_entities.remove_warning_html', managers: format_managers_combined_contacts(office.managers, true).html_safe, office: office.name)
+        = t('business_entities.remove_warning_html', managers: format_managers_combined_contacts(office.managers, true), office: office.name)
 
 .govuk-grid-row
   .govuk-grid-column-full.table_data
