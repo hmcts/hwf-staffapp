@@ -12,6 +12,7 @@ Security audit fixes:
 - The staff list activity filter only accepts its two listed values.
 - Staff invitations are refused for emails that already have an active account.
 - Inviting a deleted user restores their account with the newly submitted name, role and office, and their old password stops working.
+- The raw data and applications by court reports only accept the id of an existing office.
 
 ## 2026-12-15 (gem-updates-v81)
 

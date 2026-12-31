@@ -24,6 +24,24 @@ RSpec.describe Views::Reports::RawDataExport do
     it { is_expected.to be_a described_class }
   end
 
+  describe 'office filter' do
+    let!(:application) { create(:application_full_remission, :processed_state, shared_parameters) }
+
+    before { create(:application_full_remission, :processed_state, shared_parameters.merge(office: create(:office))) }
+
+    it 'returns only applications from the office' do
+      export = described_class.new(start_date_params, end_date_params, office.id.to_s)
+      references = CSV.parse(export.to_csv, headers: true).pluck('HwF reference number')
+      expect(references).to eq [application.reference]
+    end
+
+    it 'rejects an office id that is not a number' do
+      expect {
+        described_class.new(start_date_params, end_date_params, "#{office.id} OR 1=1").to_csv
+      }.to raise_error ArgumentError
+    end
+  end
+
   describe '#to_csv' do
     before { create_list(:application_full_remission, 7, :processed_state, shared_parameters) }
 

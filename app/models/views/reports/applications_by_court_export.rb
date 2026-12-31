@@ -14,7 +14,7 @@ module Views
       def initialize(start_date, end_date, office_id, all_offices: false)
         @date_from = format_dates(start_date)
         @date_to = format_dates(end_date).end_of_day
-        @office_id = office_id
+        @office_id = Integer(office_id.to_s, 10) if office_id.present?
         @all_offices = all_offices
 
         @csv_file_name = "help-with-fees-applications-by-court-extract-" \

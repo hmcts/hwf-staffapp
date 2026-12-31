@@ -649,7 +649,7 @@ en-GB:
         application_type_income: Income
         jurisdiction: Jurisdiction
         sop_code: SOP code
-        entity_code: 'Court name'
+        office_id: 'Court name'
       forms/report/finance_transactional_report:
         date_from: 'Date from'
         date_to: 'Date to'
@@ -935,7 +935,7 @@ en-GB:
               after: 'Enter a date that is after the date from'
               not_a_date: 'Please enter a valid date'
               date_after: 'Enter a date that is after the date from'
-            entity_code:
+            office_id:
               blank: "Please select a court name"
         forms/report/finance_transactional_report:
           date_range_length: "The date range can't be longer than 2 years"

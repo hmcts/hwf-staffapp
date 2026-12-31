@@ -12,9 +12,9 @@ RSpec.describe Report::ApplicationsByCourtController do
       day_date_to: '31',
       month_date_to: '12',
       year_date_to: '2015',
-      entity_code: entity_code }
+      office_id: office_id }
   }
-  let(:entity_code) { office.id }
+  let(:office_id) { office.id }
   let(:office) { create(:office, entity_code: 'GE401') }
   let(:hmrc_office) { create(:office, entity_code: Settings.evidence_check.hmrc.office_entity_code) }
 
@@ -58,17 +58,23 @@ RSpec.describe Report::ApplicationsByCourtController do
             day_date_to: '31',
             month_date_to: '12',
             year_date_to: '2015',
-            entity_code: office.id }
+            office_id: office.id }
         }
         it 'does something' do
           allow(Views::Reports::ApplicationsByCourtExport).to receive(:new).and_return([])
           put :data_export, params: { forms_finance_report: dates }
-          expect(Views::Reports::ApplicationsByCourtExport).to have_received(:new).with(date_from, date_to, office.id.to_s)
+          expect(Views::Reports::ApplicationsByCourtExport).to have_received(:new).with(date_from, date_to, office.id)
+        end
+
+        it 'passes only the id of the office when it has extra text' do
+          allow(Views::Reports::ApplicationsByCourtExport).to receive(:new).and_return([])
+          put :data_export, params: { forms_finance_report: dates.merge(office_id: "#{office.id} OR 1=1") }
+          expect(Views::Reports::ApplicationsByCourtExport).to have_received(:new).with(date_from, date_to, office.id)
         end
       end
 
       context 'HMRC export with valid data - both from and to dates' do
-        let(:entity_code) { hmrc_office.id }
+        let(:office_id) { hmrc_office.id }
         before {
           allow(Views::Reports::ApplicationsByCourtExport).to receive(:new).and_return([])
           put :data_export, params: { forms_finance_report: dates }
@@ -87,7 +93,7 @@ RSpec.describe Report::ApplicationsByCourtController do
 
         context 'ccmcc office' do
           it 'sets the filename' do
-            expect(response.headers['Content-Disposition']).to include("help-with-fees-#{entity_code}-applications-by-court-extract-")
+            expect(response.headers['Content-Disposition']).to include("help-with-fees-#{office_id}-applications-by-court-extract-")
           end
         end
 
@@ -110,7 +116,7 @@ RSpec.describe Report::ApplicationsByCourtController do
           day_date_to: '31',
           month_date_to: '12',
           year_date_to: '2022',
-          entity_code: office.id,
+          office_id: office.id,
           all_offices: true }
       }
 
@@ -119,7 +125,7 @@ RSpec.describe Report::ApplicationsByCourtController do
       it "run export in delayed job" do
         from = { day: "01", month: "01", year: "2020" }
         to = { day: "31", month: "12", year: "2022" }
-        expect(ApplicationsByCourtExportJob).to have_received(:perform_later).with(from: from, to: to, user_id: admin.id, court_id: office.id.to_s, all_offices: "true")
+        expect(ApplicationsByCourtExportJob).to have_received(:perform_later).with(from: from, to: to, user_id: admin.id, court_id: office.id, all_offices: "true")
       end
     end
   end

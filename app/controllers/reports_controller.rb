@@ -78,6 +78,11 @@ class ReportsController < ApplicationController
     form_params(:forms_finance_report)
   end
 
+  def selected_office_id
+    office_id = report_params[:office_id]
+    Office.find(office_id).id if office_id.present?
+  end
+
   def ftr_form
     Forms::Report::FinanceTransactionalReport.new(ftr_params)
   end
@@ -89,7 +94,7 @@ class ReportsController < ApplicationController
   def form_params(form_name)
     params.require(form_name).
       permit(:day_date_from, :month_date_from, :year_date_from, :day_date_to,
-             :month_date_to, :year_date_to, :sop_code, :refund, :application_type, :jurisdiction_id, :entity_code,
+             :month_date_to, :year_date_to, :sop_code, :refund, :application_type, :jurisdiction_id, :office_id,
              :all_offices)
   end
 

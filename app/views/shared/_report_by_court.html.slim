@@ -6,11 +6,11 @@ h1.govuk-heading-xl = header
 = form_for @form, url: path, method: :put, html: { autocomplete: 'off' } do |f|
 
   .govuk-form-group
-    = f.label :entity_code, t('entity_code', scope: @form.i18n_scope), class: 'govuk-label', for: "#{form_name}_entity_code"
-    - if @form.errors[:entity_code].present?
+    = f.label :office_id, t('office_id', scope: @form.i18n_scope), class: 'govuk-label', for: "#{form_name}_office_id"
+    - if @form.errors[:office_id].present?
       span.govuk-error-message
-        = f.label :entity_code, @form.errors[:entity_code].join(', '), class: 'error'
-    = f.collection_select :entity_code, courts, :id, :name, { prompt: 'Enter a court name' }, class: 'govuk-select court-picker'
+        = f.label :office_id, @form.errors[:office_id].join(', '), class: 'error'
+    = f.collection_select :office_id, courts, :id, :name, { prompt: 'Enter a court name' }, class: 'govuk-select court-picker'
 
   .govuk-form-group
     fieldset.govuk-fieldset
