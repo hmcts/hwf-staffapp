@@ -47,8 +47,9 @@ RSpec.feature 'User management,' do
         click_button 'Send an invitation'
       end
 
-      scenario 'the deleted user warning is shown' do
-        expect(page).to have_text('That user has previously been deleted')
+      scenario 'the user is restored and invited' do
+        expect(page).to have_text("An invitation email has been sent to #{deleted_user.email}")
+        expect(page).to have_xpath('//a', text: deleted_user.name)
       end
     end
   end
