@@ -1,0 +1,3 @@
+---
+ignore:
+  - GHSA-v34c-wjr3-v6v9 # simplecov, test only, pinned to 0.22: see CHANGELOG.md
